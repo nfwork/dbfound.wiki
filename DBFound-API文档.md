@@ -46,35 +46,35 @@
 <p style="line-height: 22.5px; white-space: normal;">
     实现代码如下：
 </p>
-<pre class="brush:xml;toolbar: true; auto-links: false;">&lt;d:form id=&quot;queryForm&quot; title=&quot;角色查询&quot; labelWidth=&quot;80&quot;&gt;
-    &lt;d:line columnWidth=&quot;0.33&quot;&gt;
-        &lt;d:field name=&quot;role_code&quot; upper=&quot;true&quot; width=&quot;180&quot; editor=&quot;textfield&quot; prompt=&quot;角色编号&quot;/&gt;
-        。 。 。 。 。 。 。 。 。 。 。 。 。
-    &lt;/d:line&gt;
-    &lt;d:line columnWidth=&quot;0.33&quot;&gt;
-        &lt;d:field name=&quot;timefrom&quot; width=&quot;180&quot; editor=&quot;datefield&quot; prompt=&quot;创建日期从&quot; /&gt;
-        &lt;d:field name=&quot;timeto&quot; width=&quot;180&quot; editor=&quot;datefield&quot; prompt=&quot;创建日期到&quot; /&gt;
-    &lt;/d:line&gt;
-&lt;/d:form&gt;
+`<pre class="brush:xml;toolbar: true; auto-links: false;">&lt;d:form id=&quot;queryForm&quot; title=&quot;角色查询&quot; labelWidth=&quot;80&quot;&gt;`
+    `&lt;d:line columnWidth=&quot;0.33&quot;&gt;`
+        `&lt;d:field name=&quot;role_code&quot; upper=&quot;true&quot; width=&quot;180&quot; editor=&quot;textfield&quot; prompt=&quot;角色编号&quot;/&gt;`
+        `。 。 。 。 。 。 。 。 。 。 。 。 。`
+    `&lt;/d:line&gt;`
+    `&lt;d:line columnWidth=&quot;0.33&quot;&gt;`
+        `&lt;d:field name=&quot;timefrom&quot; width=&quot;180&quot; editor=&quot;datefield&quot; prompt=&quot;创建日期从&quot; /&gt;`
+        `&lt;d:field name=&quot;timeto&quot; width=&quot;180&quot; editor=&quot;datefield&quot; prompt=&quot;创建日期到&quot; /&gt;`
+    `&lt;/d:line&gt;`
+`&lt;/d:form&gt;`
 
-&lt;d:buttonGroup&gt;
-    &lt;d:button id=&quot;query&quot; title=&quot;查询&quot; click=&quot;query&quot; /&gt;
-    &lt;d:button title=&quot;重置&quot; click=&quot;reset&quot; /&gt;
-&lt;/d:buttonGroup&gt;
+`&lt;d:buttonGroup&gt;`
+    `&lt;d:button id=&quot;query&quot; title=&quot;查询&quot; click=&quot;query&quot; /&gt;`
+    `&lt;d:button title=&quot;重置&quot; click=&quot;reset&quot; /&gt;`
+`&lt;/d:buttonGroup&gt;`
 
-&lt;d:grid id=&quot;roleGrid&quot; isCellEditable=&quot;isCellEditable&quot; queryForm=&quot;queryForm&quot; model=&quot;sys/role&quot; &gt;
-    &lt;d:toolBar&gt;
-        &lt;d:gridButton type=&quot;add&quot;/&gt;
-        &lt;d:gridButton type=&quot;save&quot;/&gt;
-        &lt;d:gridButton type=&quot;delete&quot; /&gt;
-    &lt;/d:toolBar&gt;
-    &lt;d:columns&gt;
-        。 。 。 。 。
-        &lt;d:column name=&quot;create_date&quot; prompt=&quot;创建时间&quot; width=&quot;120&quot; /&gt;
-        &lt;d:column name=&quot;last_update_date&quot; prompt=&quot;最后修改时间&quot; width=&quot;120&quot; /&gt;
-        &lt;d:column name=&quot;last_update_user&quot; prompt=&quot;最后经手人&quot; width=&quot;150&quot; /&gt;
-    &lt;/d:columns&gt;
-&lt;/d:grid&gt;</pre>
+`&lt;d:grid id=&quot;roleGrid&quot; isCellEditable=&quot;isCellEditable&quot; queryForm=&quot;queryForm&quot; model=&quot;sys/role&quot; &gt;`
+    `&lt;d:toolBar&gt;`
+        `&lt;d:gridButton type=&quot;add&quot;/&gt;`
+        `&lt;d:gridButton type=&quot;save&quot;/&gt;`
+        `&lt;d:gridButton type=&quot;delete&quot; /&gt;`
+    `&lt;/d:toolBar&gt;`
+    `&lt;d:columns&gt;`
+        `。 。 。 。 。`
+        `&lt;d:column name=&quot;create_date&quot; prompt=&quot;创建时间&quot; width=&quot;120&quot; /&gt;`
+        `&lt;d:column name=&quot;last_update_date&quot; prompt=&quot;最后修改时间&quot; width=&quot;120&quot; /&gt;`
+        `&lt;d:column name=&quot;last_update_user&quot; prompt=&quot;最后经手人&quot; width=&quot;150&quot; /&gt;`
+    `&lt;/d:columns&gt;`
+`&lt;/d:grid&gt;</pre>`
 <p></p>
 <p style="line-height: 22.5px; white-space: normal;">
     界面效果预览
