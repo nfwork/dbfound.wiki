@@ -46,36 +46,35 @@
 <p style="line-height: 22.5px; white-space: normal;">
     实现代码如下：
 </p>
-`<pre class="brush:xml;toolbar: true; auto-links: false;">&lt;d:form id=&quot;queryForm&quot; title=&quot;角色查询&quot; labelWidth=&quot;80&quot;&gt;`
-    `&lt;d:line columnWidth=&quot;0.33&quot;&gt;`
-        `&lt;d:field name=&quot;role_code&quot; upper=&quot;true&quot; width=&quot;180&quot; editor=&quot;textfield&quot; prompt=&quot;角色编号&quot;/&gt;`
-        `。 。 。 。 。 。 。 。 。 。 。 。 。`
-    `&lt;/d:line&gt;`
-    `&lt;d:line columnWidth=&quot;0.33&quot;&gt;`
-        `&lt;d:field name=&quot;timefrom&quot; width=&quot;180&quot; editor=&quot;datefield&quot; prompt=&quot;创建日期从&quot; /&gt;`
-        `&lt;d:field name=&quot;timeto&quot; width=&quot;180&quot; editor=&quot;datefield&quot; prompt=&quot;创建日期到&quot; /&gt;`
-    `&lt;/d:line&gt;`
-`&lt;/d:form&gt;`
+<pre class="brush:xml;toolbar: true; auto-links: false;">&lt;d:form id=&quot;queryForm&quot; title=&quot;角色查询&quot; labelWidth=&quot;80&quot;&gt;
+    &lt;d:line columnWidth=&quot;0.33&quot;&gt;
+        &lt;d:field name=&quot;role_code&quot; upper=&quot;true&quot; width=&quot;180&quot; editor=&quot;textfield&quot; prompt=&quot;角色编号&quot;/&gt;
+        。 。 。 。 。 。 。 。 。 。 。 。 。
+    &lt;/d:line&gt;
+    &lt;d:line columnWidth=&quot;0.33&quot;&gt;
+        &lt;d:field name=&quot;timefrom&quot; width=&quot;180&quot; editor=&quot;datefield&quot; prompt=&quot;创建日期从&quot; /&gt;
+        &lt;d:field name=&quot;timeto&quot; width=&quot;180&quot; editor=&quot;datefield&quot; prompt=&quot;创建日期到&quot; /&gt;
+    &lt;/d:line&gt;
+&lt;/d:form&gt;
 
-`&lt;d:buttonGroup&gt;`
-    `&lt;d:button id=&quot;query&quot; title=&quot;查询&quot; click=&quot;query&quot; /&gt;`
-    `&lt;d:button title=&quot;重置&quot; click=&quot;reset&quot; /&gt;`
-`&lt;/d:buttonGroup&gt;`
+&lt;d:buttonGroup&gt;
+    &lt;d:button id=&quot;query&quot; title=&quot;查询&quot; click=&quot;query&quot; /&gt;
+    &lt;d:button title=&quot;重置&quot; click=&quot;reset&quot; /&gt;
+&lt;/d:buttonGroup&gt;
 
-`&lt;d:grid id=&quot;roleGrid&quot; isCellEditable=&quot;isCellEditable&quot; queryForm=&quot;queryForm&quot; model=&quot;sys/role&quot; &gt;`
-    `&lt;d:toolBar&gt;`
-        `&lt;d:gridButton type=&quot;add&quot;/&gt;`
-        `&lt;d:gridButton type=&quot;save&quot;/&gt;`
-        `&lt;d:gridButton type=&quot;delete&quot; /&gt;`
-    `&lt;/d:toolBar&gt;`
-    `&lt;d:columns&gt;`
-        `。 。 。 。 。`
-        `&lt;d:column name=&quot;create_date&quot; prompt=&quot;创建时间&quot; width=&quot;120&quot; /&gt;`
-        `&lt;d:column name=&quot;last_update_date&quot; prompt=&quot;最后修改时间&quot; width=&quot;120&quot; /&gt;`
-        `&lt;d:column name=&quot;last_update_user&quot; prompt=&quot;最后经手人&quot; width=&quot;150&quot; /&gt;`
-    `&lt;/d:columns&gt;`
-`&lt;/d:grid&gt;</pre>`
-<p></p>
+&lt;d:grid id=&quot;roleGrid&quot; isCellEditable=&quot;isCellEditable&quot; queryForm=&quot;queryForm&quot; model=&quot;sys/role&quot; &gt;
+    &lt;d:toolBar&gt;
+        &lt;d:gridButton type=&quot;add&quot;/&gt;
+        &lt;d:gridButton type=&quot;save&quot;/&gt;
+        &lt;d:gridButton type=&quot;delete&quot; /&gt;
+    &lt;/d:toolBar&gt;
+    &lt;d:columns&gt;
+        。 。 。 。 。
+        &lt;d:column name=&quot;create_date&quot; prompt=&quot;创建时间&quot; width=&quot;120&quot; /&gt;
+        &lt;d:column name=&quot;last_update_date&quot; prompt=&quot;最后修改时间&quot; width=&quot;120&quot; /&gt;
+        &lt;d:column name=&quot;last_update_user&quot; prompt=&quot;最后经手人&quot; width=&quot;150&quot; /&gt;
+    &lt;/d:columns&gt;
+&lt;/d:grid&gt;</pre>
 <p style="line-height: 22.5px; white-space: normal;">
     界面效果预览
 </p>
@@ -114,7 +113,6 @@
 		&lt;filter name=&quot;status_code&quot; express=&quot;status = ${@status_code}&quot; /&gt;
 	&lt;/query&gt;
 &lt;/model&gt;</pre>
-<p></p>
 <p>
     上述为一个查询 表 fnd_teacher 的一个 model 文件,目录：model/sys/user.xml，有六<span style="font-size: 12.5px;">个过滤条件 timefrom、timeto、user_code、user_name、role_id、status_code。当前台传入这些参数时，过滤条件生效。</span>
 </p>
@@ -162,7 +160,6 @@
         &lt;/sqls&gt;
     &lt;/execute&gt;
 &lt;/model&gt;</pre>
-<p></p>
 <p>
     上述为一个添加表 fnd_teacher 的一个 model 文件,目录： model/fnd/teacherAdd.xml，参<span style="font-size: 12.5px;">数前台传入，用${@参数名}获取。我们可以通过 http://localhost:8080/dbfound/fnd/teacherAdd.execute!add 访问。得到一个 json 的反馈对象，告知是否操作成功。</span>
 </p>
@@ -209,7 +206,6 @@
 		&lt;d:column name=&quot;last_update_user&quot; prompt=&quot;最后经手人&quot; width=&quot;110&quot; /&gt;
 	&lt;/d:columns&gt;
 &lt;/d:grid&gt;</pre>
-<p></p>
 <p>
     <span style="font-size: 14px;">Grid效果预览：</span>
 </p>
@@ -231,7 +227,6 @@ function userGrid.getModifiedData(returnJson);
 //发生修改的行记录，当参数为 true 时返回 Object 数组，false 返回 String 字符串
 function userGrid.getSelectionsModifiedData(returnJson);
 //选中并且修改的记录，当参数为 true 时返回 Object 数组，false 返回 String 字符串</pre>
-<p></p>
 <p>
     <br/>
 </p>
@@ -320,7 +315,6 @@ function userGrid.getSelectionsModifiedData(returnJson);
 //grid 当前grid对象
 //button 当前点击的button对象
 }</pre>
-<p></p>
 <p>
     其它类型
 </p>
@@ -329,7 +323,6 @@ function userGrid.getSelectionsModifiedData(returnJson);
 //grid 当前grid对象
 //button 当前点击的button对象
 }</pre>
-<p></p>
 <p>
     afterAction：响应之后调用的 js 函数，return true 继续执行
 </p>
@@ -341,7 +334,6 @@ function userGrid.getSelectionsModifiedData(returnJson);
 //grid 当前grid对象
 //button 当前点击的button对象
 }</pre>
-<p></p>
 <p>
     其它 类型
 </p>
@@ -350,7 +342,6 @@ function userGrid.getSelectionsModifiedData(returnJson);
 //服务器反馈的ResponseObject对象
 //button 当前点击的button对象
 }</pre>
-<p></p>
 <p>
     <span style="font-size: 16px;"><strong><br/></strong></span>
 </p>
@@ -429,7 +420,6 @@ function userGrid.getSelectionsModifiedData(returnJson);
 <pre class="brush:js;toolbar: true; auto-links: false;">function(value, cellmeta, record, row, col, store){
 //value 对应的值，record 对应行记录
 }</pre>
-<p></p>
 <p>
     vtype: 校验类型 dbfound 内置五种类型。课根据 Ext 接口自定义。
 </p>
@@ -505,7 +495,6 @@ function userGrid.getSelectionsModifiedData(returnJson);
 		    &lt;d:formButton title=&quot;重置&quot; beforeAction=&quot;reset&quot; action=&quot;&quot; /&gt;
 		&lt;/d:toolBar&gt;
 	&lt;/d:form&gt;</pre>
-<p></p>
 <p>
     Form效果预览：
 </p>
@@ -520,7 +509,6 @@ function viewForm.getData(); //得到 formPanel 的数据，包括隐藏域
 function viewForm.reset(); //重置 formPanel
 function viewForm.clear(); //清空 formPanel
 function $D.setFieldReadOnly(filedId, status); //设置字段是否只读</pre>
-<p></p>
 <p>
     <br/>
 </p>
@@ -664,7 +652,6 @@ function $D.setFieldReadOnly(filedId, status); //设置字段是否只读</pre>
     //form 当前form对象
     //button 当前点击的button对象
 }</pre>
-<p></p>
 <p>
     afterAction：响应之后调用的 js 函数
 </p>
@@ -674,7 +661,6 @@ function $D.setFieldReadOnly(filedId, status); //设置字段是否只读</pre>
     //grid 当前grid对象
     //button 当前点击的button对象
 }</pre>
-<p></p>
 <p>
     <br/>
 </p>
@@ -684,7 +670,6 @@ function $D.setFieldReadOnly(filedId, status); //设置字段是否只读</pre>
 <pre class="brush:xml;toolbar: true; auto-links: false;">&lt;d:dataSet id=&quot;treedata&quot; modelName=&quot;test/tree&quot;&gt;&lt;/d:dataSet&gt;
 &lt;d:tree id=&quot;tree&quot; title=&quot;树测试&quot; bindTarget=&quot;treedata&quot; idField=&quot;id&quot; parentField=&quot;pid&quot;
 displayField=&quot;text&quot; width=&quot;300&quot; height=&quot;600&quot; /&gt;</pre>
-<p></p>
 <p>
     &nbsp;Tree效果预览：
 </p>
@@ -699,7 +684,6 @@ function tree.refresh(); //刷新树
 function tree.getCurrentNode(); //得到当前节点
 function tree.getSelectedText(); //在有 checkbox 的情况下，得到选中节点描述。
 function tree.getSelectedId(); //在有 checkbox 的情况下，得到选中节点 id。</pre>
-<p></p>
 <p>
     Dataset：数据集，modelName 对应后台的 model 文件。
 </p>
@@ -743,7 +727,6 @@ function tree.getSelectedId(); //在有 checkbox 的情况下，得到选中节�
 		&lt;d:column name=&quot;priority&quot; prompt=&quot;优先级&quot; width=&quot;100&quot;&gt;&lt;/d:column&gt;
 	&lt;/d:columns&gt;
 &lt;/d:treeGrid&gt;</pre>
-<p></p>
 <p>
     TreeGrid效果预览：
 </p>
@@ -760,7 +743,6 @@ function tree.getCurrentNodeData(); //得到当前节点数据，返回 json
 function tree.setCurrentNodeData(json); //设置当前节点数据
 function tree.getSelectedText(); //在有 checkbox 的情况下，得到选中节点描述。
 function tree.getSelectedId(); //在有 checkbox 的情况下，得到选中节点 id。</pre>
-<p></p>
 <p>
     <strong><span style="font-size: 14px;">属 性：</span></strong>
 </p>
@@ -833,7 +815,6 @@ function tree.getSelectedId(); //在有 checkbox 的情况下，得到选中节�
    &lt;/d:tab&gt;
    &lt;d:tab height=&quot;480&quot; id=&quot;userDefine&quot; title=&quot;用户定义&quot; url=&quot;modules/sys/user.jsp&quot;&gt;&lt;/d:tab&gt;
 &lt;/d:tabs&gt;</pre>
-<p></p>
 <p>
     Tab预览效果：
 </p>
@@ -844,7 +825,6 @@ function tree.getSelectedId(); //在有 checkbox 的情况下，得到选中节�
     js函数扩展：
 </p>
 <pre class="brush:js;toolbar: true; auto-links: false;">function $D.getTab(tabId); //得到 tab 中 iframe 对象，用于访问 ifrme 的内容</pre>
-<p></p>
 <p>
     <br/>
 </p>
@@ -857,7 +837,6 @@ function tree.getSelectedId(); //在有 checkbox 的情况下，得到选中节�
     &lt;d:grid style=&quot;width:76.5%;position:absolute;left:22.4%&quot; id=&quot;roleGrid&quot;&gt;
     &lt;/d:grid&gt;
 &lt;/d:panel&gt;</pre>
-<p></p>
 <p>
     Panel 为容器组件，可以在里面放在 form、grid、buttongroup、tree 等组件。
 </p>
@@ -871,7 +850,6 @@ function tree.getSelectedId(); //在有 checkbox 的情况下，得到选中节�
     &lt;d:button id=&quot;query&quot; title=&quot;查询&quot; icon=&quot;&quot; click=&quot;query&quot; /&gt;
     &lt;d:button title=&quot;重置&quot; click=&quot;reset&quot; /&gt;
 &lt;/d:buttonGroup&gt;</pre>
-<p></p>
 <p>
     使用方法如上例
 </p>
@@ -885,11 +863,9 @@ function tree.getSelectedId(); //在有 checkbox 的情况下，得到选中节�
 &lt;d:menuItem title=&quot;添加子节点&quot; icon=&quot;DBFoundUI/images/add.gif&quot; click=&quot;say&quot;&gt;&lt;/d:menuItem&gt;
 &lt;d:menuItem title=&quot;修改&quot;&gt;&lt;/d:menuItem&gt;
 &lt;/d:menu&gt;</pre>
-<p></p>
 <pre class="brush:js;toolbar: true; auto-links: false;">function rootmenu(tree,e){
 menu.showAt([e.getPageX(),e.getPageY()]);
 }</pre>
-<p></p>
 <p>
     <br/>
 </p>
@@ -898,7 +874,6 @@ menu.showAt([e.getPageX(),e.getPageY()]);
 </h2>
 <pre class="brush:xml;toolbar: true; auto-links: false;">&lt;d:dataSet id=&quot;roleStore&quot; modelName=&quot;sys/role&quot; name=&quot;combo&quot; /&gt;
 &lt;d:dataStore id=&quot;useStore&quot; fields=&quot;user_name,user_id&quot; url=&quot;user.do&quot; /&gt;</pre>
-<p></p>
 <p>
     Dataset 和 datastore 都是数据存取的容器。
 </p>
@@ -923,7 +898,6 @@ menu.showAt([e.getPageX(),e.getPageY()]);
 <pre class="brush:xml;toolbar: true; auto-links: false;">&lt;d:dataSet id=&quot;pieStore&quot; modelName=&quot;test/chart&quot; name=&quot;pie&quot; /&gt;
 &lt;d:pieChart title=&quot;月考成绩饼图&quot; dataLabel=&quot;true&quot; bindTarget=&quot;pieStore&quot; height=&quot;450&quot;
 valueField=&quot;totalnum&quot; displayField=&quot;grade&quot; /&gt;</pre>
-<p></p>
 <p>
     柱状图：
 </p>
@@ -951,7 +925,6 @@ height=&quot;450&quot; /&gt;
 柱状图：
 &lt;d:lineChart title=&quot;月考分析折线图&quot; yAxis=&quot;yAxis&quot; xAxis=&quot;xAxis&quot; bindTarget=&quot;barStore&quot;
 height=&quot;350&quot; /&gt;</pre>
-<p></p>
 <p>
     图像chart效果预览：
 </p>
@@ -973,14 +946,12 @@ height=&quot;350&quot; /&gt;</pre>
 <pre class="brush:html;toolbar: true; auto-links: false;">&lt;d:field name=&quot;user_name&quot; editor=&quot;lov&quot; lovUrl=&quot;modules/sys/userLov.jsp&quot; &gt;
     &lt;d:event name=&quot;commit&quot; handle=&quot;commit&quot;&gt;&lt;/d:event&gt;
 &lt;/d:field&gt;</pre>
-<p></p>
 <p>
     例二、树的节点点击时触发
 </p>
 <pre class="brush:html;toolbar: true; auto-links: false;">&lt;d:tree bindTarget=&quot;treedata&quot; idField=&quot;id&quot;parentField=&quot;pid&quot; &gt;
     &lt;d:event name=&quot;click&quot; handle=&quot;sayHello&quot;&gt;&lt;/d:event&gt;
 &lt;/d:tree&gt;</pre>
-<p></p>
 <p>
     同时我们可以用 js 对 UI 对象添加事件：
 </p>
@@ -1039,7 +1010,6 @@ height=&quot;350&quot; /&gt;</pre>
     方式一：
 </p>
 <pre class="brush:js;toolbar: true; auto-links: false;"> $D.request(url,param,callback,mask,maskTitle);</pre>
-<p></p>
 <p>
     方式二：
 </p>
@@ -1055,7 +1025,6 @@ height=&quot;350&quot; /&gt;</pre>
 //callback(resObj,response,action);回调函数 resObj 为服务器反馈对象
 //mask 是否需要 mask 锁屏，默认为 false
 //maskTitle 锁屏标题</pre>
-<p></p>
 <p>
     <br/>
 </p>
@@ -1069,13 +1038,11 @@ height=&quot;350&quot; /&gt;</pre>
     在 dbfound 标签内的多语言：采用 i18n:user.define 方式获取，如
 </p>
 <pre class="brush:xml;toolbar: true; auto-links: false;">&lt;d:form id=&quot;queryForm&quot; title=&quot;i18n:user.define&quot; width=&quot;750&quot; labelWidth=&quot;80&quot;&gt;</pre>
-<p></p>
 <p>
     其它区域的多语言的实现方式如下：&lt;d:text value=&quot;user.define&quot;/&gt;方式获取，如
 </p>
 <pre class="brush:js;toolbar: true; auto-links: false;">var a =&#39;&lt;d:text value=&quot;user.define&quot;/&gt;&#39;;
 &lt;div&gt;&lt;d:text value=&quot;user.define&quot;/&gt;&lt;/div&gt;</pre>
-<p></p>
 <p>
     <br/>
 </p>
@@ -1096,7 +1063,6 @@ height=&quot;350&quot; /&gt;</pre>
 </p>
 <pre class="brush:html;toolbar: true; auto-links: false;">&lt;d:tree style=&quot;width:49.9%;position:absolute;left:50%;top:0px&quot; id=&quot;menuTree&quot;&gt;
 &lt;/d:tree&gt;</pre>
-<p></p>
 <p>
     二、div 绝对路径布局。这样达到和上面同样的效果，一般情况下我们的宽度不要达到
 </p>
@@ -1107,7 +1073,6 @@ height=&quot;350&quot; /&gt;</pre>
     &lt;d:tree id=&quot;menuTree&quot; &gt;
     &lt;/d:tree&gt;
 &lt;/div&gt;</pre>
-<p></p>
 <p>
     三、混合布局。我们先用两个 div 先屏幕划分为左右两个区域。然后分别添入两个 grid。
 </p>
@@ -1129,7 +1094,6 @@ height=&quot;350&quot; /&gt;</pre>
     &lt;d:grid id=&quot;userGrid3&quot; style=&quot;margin-left:0px&quot; &gt;
     &lt;/d:grid&gt;
 &lt;/div&gt;</pre>
-<p></p>
 <p>
     <br/>
 </p>
@@ -1140,17 +1104,14 @@ height=&quot;350&quot; /&gt;</pre>
 &lt;d:controlBody&gt;
     &lt;d:batchExecute modelName=&quot;sys/role&quot; sourcePath=&quot;table&quot;&gt;&lt;/d:batchExecute&gt;
 &lt;/d:controlBody&gt;</pre>
-<p></p>
 <pre class="brush:html;toolbar: true; auto-links: false;">&lt;!--上述为一个简单的 jsp 控制标签实例。controlBody 声明一个独立的事务处理。在带展现层的 jsp，应该用下面这种方式声明事务。--&gt;
 &lt;d:initProcedure&gt;
     &lt;d:query modelName=&quot;sys/role&quot; name=&quot;load&quot; rootPath=&quot;user_ds&quot; /&gt;
 &lt;/d:initProcedure&gt;</pre>
-<p></p>
 <h2>
     3.1 execute标签
 </h2>
 <pre class="brush:xml;toolbar: true; auto-links: false;">&lt;d:execute modelName=&quot;sys/role&quot; name=&quot;add&quot; sourcePath=&quot;user_ds&quot; /&gt;</pre>
-<p></p>
 <p style="line-height: 22.5px; white-space: normal;">
     描 述：execute 标签用于 JSP 中调用 model 实体中定义的 execute 对象。
 </p>
@@ -1170,7 +1131,6 @@ height=&quot;350&quot; /&gt;</pre>
     3.2 query 标签
 </h2>
 <pre class="brush:xml;toolbar: true; auto-links: false;">&lt;d:query modelName=&quot;sys/role&quot; name=&quot;load&quot; rootPath=&quot;user_ds&quot; /&gt;</pre>
-<p></p>
 <p style="line-height: 22.5px; white-space: normal;">
     描 述：query 标签用于 JSP 中调用 model 实体中定义的 query 对象。
 </p>
@@ -1193,7 +1153,6 @@ height=&quot;350&quot; /&gt;</pre>
     3.3 batchExecute 标签
 </h2>
 <pre class="brush:xml;toolbar: true; auto-links: false;">&lt;d:batchExecute modelName=&quot;sys/role&quot; sourcePath=&quot;table&quot;&gt;</pre>
-<p></p>
 <p style="line-height: 22.5px; white-space: normal;">
     描 述：batchExecute 标签用于 JSP 中批量执行 model 实体中定义的 execute 对象。
 </p>
@@ -1219,7 +1178,6 @@ height=&quot;350&quot; /&gt;</pre>
     3.4 forward 标签
 </h2>
 <pre class="brush:xml;toolbar: true; auto-links: false;">&lt;d:forward modelName=&quot;sys/role&quot; name=&quot;load&quot; /&gt;</pre>
-<p></p>
 <p style="line-height: 22.5px; white-space: normal;">
     描 述：forward标签用于 JSP 中跳转到实体中定义的 query 对象。
 </p>
@@ -1246,7 +1204,6 @@ height=&quot;350&quot; /&gt;</pre>
     &lt;d:when test=&quot;&quot;&gt;&lt;/d:when&gt;
     &lt;d:otherwise&gt;&lt;/d:otherwise&gt;
 &lt;/d:choose&gt;</pre>
-<p></p>
 <p style="line-height: 22.5px; white-space: normal;">
     等等其它标签。
 </p>
@@ -1257,7 +1214,6 @@ height=&quot;350&quot; /&gt;</pre>
     4.1 model 标签
 </h2>
 <pre class="brush:xml;toolbar: true; auto-links: false;">&lt;model persistenceUnit=&quot;mysql&quot; xmlns=&quot;http://dbfound.googlecode.com/model&quot;&gt;</pre>
-<p></p>
 <p style="line-height: 22.5px; white-space: normal;">
     描 述：Model 为最顶层 root标签 命名空间为 http://dbfound.googlecode.com/model
 </p>
@@ -1277,7 +1233,6 @@ height=&quot;350&quot; /&gt;</pre>
     4.2param标签
 </h2>
 <pre class="brush:xml;toolbar: true; auto-links: false;">&lt;param name=&quot;user_id&quot; dataType=&quot;number&quot; scope=&quot;session&quot; /&gt;</pre>
-<p></p>
 <p style="line-height: 22.5px; white-space: normal;">
     描 述：param 标签可以在&lt;model&gt;、&lt;execute&gt;、&lt;query&gt;中定义,作为 sql 执行的参数，
 </p>
@@ -1324,7 +1279,6 @@ height=&quot;350&quot; /&gt;</pre>
     4.3 query标签
 </h2>
 <pre class="brush:xml;toolbar: true; auto-links: false;">&lt;query name=&quot;load&quot; pagerSize=&quot;10&quot;&gt;</pre>
-<p></p>
 <p style="line-height: 22.5px; white-space: normal;">
     描 述：query 为 model 标签的子标签，在 model 中可以定义多个 query，用 name
 </p>
@@ -1343,7 +1297,6 @@ height=&quot;350&quot; /&gt;</pre>
 <pre class="brush:xml;toolbar: true; auto-links: false;">&lt;sql&gt;
     select * from sys_user where user_id = ${@user_id}
 &lt;/sql&gt;</pre>
-<p></p>
 <p style="line-height: 22.5px; white-space: normal;">
     描 述：sql 为 query 的子标签，用于定义 query 中对应的 sql 语句；
 </p>
@@ -1357,7 +1310,6 @@ height=&quot;350&quot; /&gt;</pre>
     4.4 filter标签
 </h2>
 <pre class="brush:xml;toolbar: true; auto-links: false;">&lt;filter name=&quot;user_id&quot; express=&quot;user_id = ${@user_id}&quot; &gt;</pre>
-<p></p>
 <p style="line-height: 22.5px; white-space: normal;">
     描 述：sql 为 query 的子标签，用于定义 query 中对应的过滤条件
 </p>
@@ -1386,7 +1338,6 @@ height=&quot;350&quot; /&gt;</pre>
     4.5 execute标签
 </h2>
 <pre class="brush:xml;toolbar: true; auto-links: false;">&lt;execute name=&quot;add&quot;&gt;</pre>
-<p></p>
 <p style="line-height: 22.5px; white-space: normal;">
     描 述：execute 为 model 标签的子标签，在 model 中可以定义多个 execute，
 </p>
@@ -1412,7 +1363,6 @@ height=&quot;350&quot; /&gt;</pre>
     &lt;executeSql&gt;&lt;/executeSql&gt;
     ...子标签...
 &lt;/sqls&gt;</pre>
-<p></p>
 <p style="line-height: 22.5px; white-space: normal;">
     描 述：sqls 为 execute 中需要执行的 sql 集合
 </p>
@@ -1434,7 +1384,6 @@ height=&quot;350&quot; /&gt;</pre>
 <pre class="brush:xml;toolbar: true; auto-links: false;">&lt;executeSql&gt;
     insert into sys_user(user_id)values(${@user_id})
 &lt;/executeSql&gt;</pre>
-<p></p>
 <p style="line-height: 22.5px; white-space: normal;">
     描 述：executeSql 为 sqls 的子标签，用于定义 execute 执行对应的 sql 语句；
 </p>
@@ -1457,7 +1406,6 @@ height=&quot;350&quot; /&gt;</pre>
     &lt;executeSql&gt;&lt;/executeSql&gt;
     ...子标签...
 &lt;/batchSql&gt;</pre>
-<p></p>
 <p style="line-height: 22.5px; white-space: normal;">
     描 述：把 cursor 作为查询游标，查询出多行记录，然后循环的执行其子标签。
 </p>
@@ -1483,7 +1431,6 @@ height=&quot;350&quot; /&gt;</pre>
     &lt;executeSql&gt;&lt;/executeSql&gt;
     ...子标签...
 &lt;/whenSql&gt;</pre>
-<p></p>
 <p style="line-height: 22.5px; white-space: normal;">
     描 述：把 when 作为条件，当成立的时候执行其子标签。
 </p>
@@ -1505,7 +1452,6 @@ height=&quot;350&quot; /&gt;</pre>
 <pre class="brush:xml;toolbar: true; auto-links: false;">&lt;querySql&gt;
     Select * from sys_user
 &lt;/querySql&gt;</pre>
-<p></p>
 <p style="line-height: 22.5px; white-space: normal;">
     描 述：querySql 为 sqls 的子标签，用于定义 execute 执行对应的 sql 语句；
 </p>
@@ -1522,7 +1468,6 @@ height=&quot;350&quot; /&gt;</pre>
     4.11 collisionSql标签
 </h2>
 <pre class="brush:xml;toolbar: true; auto-links: false;">&lt;collisionSql where=&quot;${@user_id} = 1&quot; message=&quot;user_id 为 1 的数据已存在！&quot;&gt;</pre>
-<p></p>
 <p style="line-height: 22.5px; white-space: normal;">
     描 述：把 where 作为条件，当成立的时候抛出 message 定义的消息。
 </p>
@@ -1539,7 +1484,6 @@ height=&quot;350&quot; /&gt;</pre>
     4.12 java 标签
 </h2>
 <pre class="brush:xml;toolbar: true; auto-links: false;">&lt;java className=&quot;com.nfwork.test&quot; method=&quot;sayHello&quot;&gt;</pre>
-<p></p>
 <p style="line-height: 22.5px; white-space: normal;">
     描 述：调用 java 方法，对应的 class 要继承 ActionSupport 类。从来可以得到
 </p>
@@ -1569,7 +1513,6 @@ height=&quot;350&quot; /&gt;</pre>
         &lt;d:field name=&quot;file&quot; id=&quot;file_cmp&quot; required=&quot;true&quot; prompt=&quot;附 件&quot; editor=&quot;file&quot;/&gt;
     &lt;/d:line&gt;
 &lt;/d:form&gt;</pre>
-<p></p>
 <p>
     2、调用下面 JavaScript 进行 form 提交，代码如下
 </p>
@@ -1578,7 +1521,6 @@ height=&quot;350&quot; /&gt;</pre>
     &amp;table_name=${param.table_name}&#39;,
     method:&#39;post&#39;
 });</pre>
-<p></p>
 <p>
     3 、服务器端 model 写法，代码如下
 </p>
@@ -1610,7 +1552,6 @@ height=&quot;350&quot; /&gt;</pre>
         &lt;/executeSql&gt;
     &lt;/sqls&gt;
 &lt;/execute&gt;</pre>
-<p></p>
 <p>
     这样就轻松的实现了 将文件上传到数据库。同时 dbfound 支持上传文档到文件夹。只需要设置 param 的
 </p>
@@ -1655,7 +1596,6 @@ height=&quot;350&quot; /&gt;</pre>
         &lt;/querySql&gt;
     &lt;/sqls&gt;
 &lt;/execute&gt;</pre>
-<p></p>
 <p>
     下面为从文件系统取的例子
 </p>
@@ -1672,7 +1612,6 @@ height=&quot;350&quot; /&gt;</pre>
     &lt;/querySql&gt;
     &lt;/sqls&gt;
 &lt;/execute&gt;</pre>
-<p></p>
 <p>
     <br/>
 </p>
@@ -1690,7 +1629,6 @@ height=&quot;350&quot; /&gt;</pre>
     &lt;param name=&quot;content&quot; dataType=&quot;file&quot; ioType=&quot;out&quot; fileSaveType=&quot;disk&quot; value=&quot;AQEYDSHID.doc&quot;
 fileNameParam=&quot;file_name&quot; /&gt;
 &lt;/execute&gt;</pre>
-<p></p>
 <p>
     这样我们就实现了轻松下载。 我们根据参数content的value可以就到对应的文件， 然后根据fileNameParam
 </p>
@@ -1726,7 +1664,6 @@ fileNameParam=&quot;file_name&quot; /&gt;
         &lt;d:field name=&quot;file&quot; width=&quot;280&quot; required=&quot;true&quot; prompt=&quot;excel文件&quot; editor=&quot;file&quot;/&gt;
     &lt;/d:line&gt;
 &lt;/d:form&gt;</pre>
-<p></p>
 <p>
     B、提交 js 函数与文件上传一致。
 </p>
@@ -1734,7 +1671,6 @@ fileNameParam=&quot;file_name&quot; /&gt;
     url:&#39;upload.execute!batch_add&#39;,
     method:&#39;post&#39;
 });</pre>
-<p></p>
 <p>
     C、后台 model 写法： excelReader 将 excel 内容转化为 list&lt;map&gt;
 </p>
@@ -1767,7 +1703,6 @@ fileNameParam=&quot;file_name&quot; /&gt;
         &lt;/batchSql&gt;
     &lt;/sqls&gt;
 &lt;/execute&gt;</pre>
-<p></p>
 <h2>
     6.2、excel导出
 </h2>
@@ -1786,7 +1721,6 @@ fileNameParam=&quot;file_name&quot; /&gt;
         &lt;d:column name=&quot;total_price&quot; width=&quot;100&quot; prompt=&quot;含税金额&quot; /&gt;
     &lt;/d:columns&gt;
 &lt;/d:grid&gt;</pre>
-<p></p>
 <p>
     <br/>
 </p>
@@ -1831,7 +1765,6 @@ fileNameParam=&quot;file_name&quot; /&gt;
         $D.showMessage(resObj.message);
     });
 }</pre>
-<p></p>
 <p>
     DBFound 框架（暖枫工作室）
 </p>
@@ -1851,7 +1784,6 @@ fileNameParam=&quot;file_name&quot; /&gt;
     ro.setSuccess(true);
     return ro;
 }</pre>
-<p></p>
 <p>
     打印出来的数据：
 </p>
@@ -1859,7 +1791,6 @@ fileNameParam=&quot;file_name&quot; /&gt;
 2013-06-02 16:16:41,270 INFO [dbfound] - path /param:{role={name=管理员, code=ADMIN}, user={name=黄炯, code=10000}}
 2013-06-02 16:16:41,270 INFO [dbfound] - path /param/user:{name=黄炯, code=10000}
 2013-06-02 16:16:41,270 INFO [dbfound] - path /param/user/name:黄炯</pre>
-<p></p>
 <p>
     三、在服务器端 new 一个ResponseObject 对象返回到客户端。客户端接收到服
 </p>
