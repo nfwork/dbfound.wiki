@@ -6,13 +6,6 @@
 
     面对如此场景，一款新的快速应用开发平台应运而生--dbfound快递应用开发平台。
 
-**    Google CODE开源地址：[https://code.google.com/p/dbfound/](https://code.google.com/p/dbfound/)**
-
-**    GitHub开源地址：[https://github.com/nfwork/dbfound](https://github.com/nfwork/dbfound)**
-
-**    演示环境： [演示demo下载](http://www.oschina.net/code/snippet_448179_38994)**
-
-**    详细api ： [http://my.oschina.net/nfwork/blog/322892](http://my.oschina.net/nfwork/blog/322892)**
 
 ## DBFound简介：
 
