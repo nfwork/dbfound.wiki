@@ -1,5 +1,3 @@
-**GitHub开源地址：[https://github.com/nfwork/dbfound](https://github.com/nfwork/dbfound)**
-
 # 一、平台介绍 案例演示
 
 ## 1.1 UI界面实例 
@@ -134,7 +132,7 @@ UI布局提供八大UI组件：grid、form、buttonGroup、tab、panel、tree、
 
 ## 2.1 网格容器grid
 
-```
+```xml
 <d:grid id="userGrid" title="用户列表" height="365" queryUrl="sys/user.do!query" isCellEditable="isCellEditable" queryForm="queryForm" autoQuery="true" >
 	<d:toolBar>
 		<d:gridButton type="add" afterAction="initDefaultValue"/>
@@ -305,7 +303,7 @@ function afterAction(records,resObj,button){
 
                 renderer：渲染，调用 js 函数，返回显示的值.
 
-```
+```javascript
 function(value, cellmeta, record, row, col, store){
 //value 对应的值，record 对应行记录
 }
@@ -325,7 +323,7 @@ function(value, cellmeta, record, row, col, store){
 
 ## 2.2 表单容器form
 
-```
+```xml
     <d:form id="queryForm" title="表单元素" labelWidth="120">
 		<d:line columnWidth="0.33">
 			<d:field name="function_code" editor="textfield" prompt="文本输入框" />
@@ -385,7 +383,7 @@ Form效果预览：
 
 扩展对象函数：
 
-```
+```javascript
 function viewForm.setData(json); //给 formPanel 设置数据，扩展了隐藏域
 function viewForm.getData(); //得到 formPanel 的数据，包括隐藏域
 function viewForm.reset(); //重置 formPanel
@@ -481,7 +479,7 @@ function $D.setFieldReadOnly(filedId, status); //设置字段是否只读
 
                 beforeAction：响应之前调用的 js 函数，return true 继续执行
 
-```
+```javascript
 function beforeAction(data,form,button){
     //data form中的数据
     //form 当前form对象
@@ -491,7 +489,7 @@ function beforeAction(data,form,button){
 
                 afterAction：响应之后调用的 js 函数
 
-```
+```javascript
 function afterAction(res,data,form,button){
     //res服务器返回对象
     //record 选择的当前行记录
@@ -502,7 +500,7 @@ function afterAction(res,data,form,button){
 
 ## 2.3 树tree
 
-```
+```xml
 <d:dataSet id="treedata" modelName="test/tree"></d:dataSet>
 <d:tree id="tree" title="树测试" bindTarget="treedata" idField="id" parentField="pid"
 displayField="text" width="300" height="600" />
@@ -514,7 +512,7 @@ displayField="text" width="300" height="600" />
 
 扩展对象函数：
 
-```
+```javascript
 function tree.init(); //初始化树
 function tree.refresh(); //刷新树
 function tree.getCurrentNode(); //得到当前节点
@@ -542,7 +540,7 @@ function click(node){
 
 treeGrid 继承 tree，对 grid 部分特性做了的相关实现。
 
-```
+```xml
 <d:treeGrid id="treegrid" style="width:650px;position:absolute;left:0px;margin-top:0px"  autoQuery="true" viewForm="viewForm" queryForm="queryForm" title="功能树表" idField="id" parentField="pid" showCheckBox="true" queryUrl="menu.query" height="$D.getFullHeight('treegrid')">
 	<d:toolBar>
 	    <d:gridButton icon="DBFoundUI/images/add.gif" title="添加模块" beforeAction="add" />
@@ -564,7 +562,7 @@ TreeGrid效果预览：
 
 扩展对象函数：
 
-```
+```javascript
 function tree.init(); //初始化树
 function tree.refresh(); //刷新树
 function tree.getCurrentNode(); //得到当前节点
@@ -600,7 +598,7 @@ function tree.getSelectedId(); //在有 checkbox 的情况下，得到选中
 
 ## 2.5 组件tabs
 
-```
+```xml
 <d:tabs> 
    <d:tab height="450" title="功能定义">
        ........
@@ -645,7 +643,7 @@ function $D.getTab(tabId); //得到 tab 中 iframe 对象，用于访问 
 
 ## 2.6 组件panel
 
-```
+```xml
 <d:panel height="480" title="panel测试">
     <d:tree style="width:22%;position:absolute;" id="menuTree" >
     </d:tree>
@@ -658,7 +656,7 @@ function $D.getTab(tabId); //得到 tab 中 iframe 对象，用于访问 
 
 ## 2.7 按钮button
 
-```
+```xml
 <d:buttonGroup>
     <d:button id="query" title="查询" icon="" click="query" />
     <d:button title="重置" click="reset" />
@@ -669,14 +667,14 @@ function $D.getTab(tabId); //得到 tab 中 iframe 对象，用于访问 
 
 ## 2.8 菜单menu
 
-```
+```xml
 <d:menu id="menu">
 <d:menuItem title="添加子节点" icon="DBFoundUI/images/add.gif" click="say"></d:menuItem>
 <d:menuItem title="修改"></d:menuItem>
 </d:menu>
 ```
 
-```
+```javascript
 function rootmenu(tree,e){
 menu.showAt([e.getPageX(),e.getPageY()]);
 }
@@ -684,7 +682,7 @@ menu.showAt([e.getPageX(),e.getPageY()]);
 
 ## 2.9 数据集 dataStore与dataSet
 
-```
+```xml
 <d:dataSet id="roleStore" modelName="sys/role" name="combo" />
 <d:dataStore id="useStore" fields="user_name,user_id" url="user.do" />
 ```
@@ -701,7 +699,7 @@ menu.showAt([e.getPageX(),e.getPageY()]);
 
 饼图：
 
-```
+```xml
 <d:dataSet id="pieStore" modelName="test/chart" name="pie" />
 <d:pieChart title="月考成绩饼图" dataLabel="true" bindTarget="pieStore" height="450"
 valueField="totalnum" displayField="grade" />
@@ -709,7 +707,7 @@ valueField="totalnum" displayField="grade" />
 
 柱状图：
 
-```
+```html
 <script type="text/javascript">
     var yAxis = [ {
         name : '10月份',
@@ -746,7 +744,7 @@ height="350" />
 
 例一、Lov 编辑器提交时触发 commit 事件。
 
-```
+```xml
 <d:field name="user_name" editor="lov" lovUrl="modules/sys/userLov.jsp" >
     <d:event name="commit" handle="commit"></d:event>
 </d:field>
@@ -754,7 +752,7 @@ height="350" />
 
 例二、树的节点点击时触发
 
-```
+```xml
 <d:tree bindTarget="treedata" idField="id"parentField="pid" >
     <d:event name="click" handle="sayHello"></d:event>
 </d:tree>
@@ -834,13 +832,13 @@ dbfound 提供了国际化标签接口。
 
 在 dbfound 标签内的多语言：采用 i18n:user.define 方式获取，如
 
-```
+```xml
 <d:form id="queryForm" title="i18n:user.define" width="750" labelWidth="80">
 ```
 
 其它区域的多语言的实现方式如下：<d:text value="user.define"/>方式获取，如
 
-```
+```javascript
 var a ='<d:text value="user.define"/>';
 <div><d:text value="user.define"/></div>
 ```
@@ -855,7 +853,7 @@ div 混用，对应复杂的可以先用 div 布局好，然后填充。
 
 边距为 0 像素。
 
-```
+```xml
 <d:tree style="width:49.9%;position:absolute;left:50%;top:0px" id="menuTree">
 </d:tree>
 ```
@@ -864,7 +862,7 @@ div 混用，对应复杂的可以先用 div 布局好，然后填充。
 
 100%，留一点点缓冲区对应不同浏览器的兼容性好一些。
 
-```
+```xml
 <div style="width:49.9%;position:absolute;left:50%;top:0px">
     <d:tree id="menuTree" >
     </d:tree>
@@ -894,14 +892,14 @@ div 混用，对应复杂的可以先用 div 布局好，然后填充。
 
 # 三、jsp控制标签
 
-```
+```html
 <%@ taglib uri="dbfound-tags" prefix="d"%>
 <d:controlBody>
     <d:batchExecute modelName="sys/role" sourcePath="table"></d:batchExecute>
 </d:controlBody>
 ```
 
-```
+```html
 <!--上述为一个简单的 jsp 控制标签实例。controlBody 声明一个独立的事务处理。在带展现层的 jsp，应该用下面这种方式声明事务。-->
 <d:initProcedure>
     <d:query modelName="sys/role" name="load" rootPath="user_ds" />
@@ -910,7 +908,7 @@ div 混用，对应复杂的可以先用 div 布局好，然后填充。
 
 ## 3.1 execute标签
 
-```
+```html
 <d:execute modelName="sys/role" name="add" sourcePath="user_ds" />
 ```
 
@@ -924,7 +922,7 @@ sourcePath：取数据的路径
 
 ## 3.2 query 标签
 
-```
+```html
 <d:query modelName="sys/role" name="load" rootPath="user_ds" />
 ```
 
@@ -940,7 +938,7 @@ sourcePath：取数据的路径
 
 ## 3.3 batchExecute 标签
 
-```
+```html
 <d:batchExecute modelName="sys/role" sourcePath="table">
 ```
 
@@ -954,7 +952,7 @@ sourcePath：取数据的路径
 
 ## 3.4 forward 标签
 
-```
+```html
 <d:forward modelName="sys/role" name="load" />
 ```
 
@@ -968,7 +966,7 @@ sourcePath：取数据的路径
 
 dbfound 继承了 jstl 标签，并做了扩展 使其支持解析 json 数据格式。
 
-```
+```html
 <d:forEach items="" var="" sourcePath="" ></d:forEach>
 
 <d:if test=""></d:if>
@@ -985,7 +983,7 @@ dbfound 继承了 jstl 标签，并做了扩展 使其支持解析 json 数据�
 
 ## 4.1 model 标签
 
-```
+```html
 <model persistenceUnit="mysql" xmlns="http://dbfound.googlecode.com/model">
 ```
 
@@ -999,7 +997,7 @@ dbfound 继承了 jstl 标签，并做了扩展 使其支持解析 json 数据�
 
 ## 4.2param标签
 
-```
+```html
 <param name="user_id" dataType="number" scope="session" />
 ```
 
@@ -1031,7 +1029,7 @@ Value： 指定默认值
 
 ## 4.3 query标签
 
-```
+```html
 <query name="load" pagerSize="10">
 ```
 
@@ -1045,7 +1043,7 @@ pagerSize：设置分页大小
 
 子标签：<param>、 <sql> 、<filter>
 
-```
+```html
 <sql>
     select * from sys_user where user_id = ${@user_id}
 </sql>
@@ -1057,7 +1055,7 @@ pagerSize：设置分页大小
 
 ## 4.4 filter标签
 
-```
+```html
 <filter name="user_id" express="user_id = ${@user_id}" >
 ```
 
@@ -1077,7 +1075,7 @@ Express：按照值进行过滤，express中可以遵循${@变量名}取值
 
 ## 4.5 execute标签
 
-```
+```html
 <execute name="add">
 ```
 
@@ -1093,7 +1091,7 @@ Express：按照值进行过滤，express中可以遵循${@变量名}取值
 
 ## 4.6 sqls标签
 
-```
+```xml
 <sqls>
     <executeSql></executeSql>
     ...子标签...
@@ -1110,7 +1108,7 @@ Express：按照值进行过滤，express中可以遵循${@变量名}取值
 
 ## 4.7 executeSql标签
 
-```
+```xml
 <executeSql>
     insert into sys_user(user_id)values(${@user_id})
 </executeSql>
@@ -1126,7 +1124,7 @@ Express：按照值进行过滤，express中可以遵循${@变量名}取值
 
 ## 4.8 batchSql 标签
 
-```
+```xml
 <batchSql cursor="select * from sys_user">
     <executeSql></executeSql>
     ...子标签...
@@ -1145,7 +1143,7 @@ Express：按照值进行过滤，express中可以遵循${@变量名}取值
 
 ## 4.9 whenSql标签
 
-```
+```xml
 <whenSql when="${@user_id} = 1">
     <executeSql></executeSql>
     ...子标签...
@@ -1162,7 +1160,7 @@ Express：按照值进行过滤，express中可以遵循${@变量名}取值
 
 ## 4.10 querysql标签
 
-```
+```xml
 <querySql>
     Select * from sys_user
 </querySql>
@@ -1176,7 +1174,7 @@ Express：按照值进行过滤，express中可以遵循${@变量名}取值
 
 ## 4.11 collisionSql标签
 
-```
+```xml
 <collisionSql where="${@user_id} = 1" message="user_id 为 1 的数据已存在！">
 ```
 
@@ -1188,7 +1186,7 @@ Message：抛出的错误消息
 
 ## 4.12 java 标签
 
-```
+```xml
 <java className="com.nfwork.test" method="sayHello">
 ```
 
@@ -1206,7 +1204,7 @@ method：方法名
 
 1、首先定义一个 form，代码如下
 
-```
+```xml
 <d:form id="uploadform" width="400" labelWidth="70" fileUpload="true" >
     <d:line columnWidth="1">
         <d:field name="file" id="file_cmp" required="true" prompt="附 件" editor="file"/>
@@ -1216,7 +1214,7 @@ method：方法名
 
 2、调用下面 JavaScript 进行 form 提交，代码如下
 
-```
+```javascript
 uploadform.form.submit({
     url:'upload.execute!add?pk_value=${param.pk_value}
     &table_name=${param.table_name}',
@@ -1226,7 +1224,7 @@ uploadform.form.submit({
 
 3 、服务器端 model 写法，代码如下
 
-```
+```xml
 <execute name="add">
     <param name="file_id" UUID="true" />
     <param name="file_name" dataType="varchar" />
@@ -1275,7 +1273,7 @@ dbfound 文件下载支持从数据库下载 和 从文件系统下载两种方�
 
 下面为从数据库取文件的 execute 例子
 
-```
+```xml
 <execute>
     <param name="file_id" dataType="varchar" />
     <param name="file_name" dataType="varchar" />
@@ -1294,7 +1292,7 @@ dbfound 文件下载支持从数据库下载 和 从文件系统下载两种方�
 
 下面为从文件系统取的例子
 
-```
+```xml
 <execute name="diskdown">
     <param name="file_name" dataType="varchar" />
     <param name="content" dataType="file" ioType="out" fileSaveType="disk" fileNameParam="file_name" />
@@ -1316,7 +1314,7 @@ fileNameParam属性来实现绑定。
 
 如果在知道文件名字的前提下 dbdound 提供了更简单的下载方式，代码如下
 
-```
+```xml
 <execute name="download">
     <param name="file_name" dataType="varchar" value="应用服务器安装报告.doc" />
     <param name="content" dataType="file" ioType="out" fileSaveType="disk" value="AQEYDSHID.doc"
@@ -1340,7 +1338,7 @@ fileNameParam="file_name" />
 
 A、定义 form：
 
-```
+```xml
 <d:form id="uploadform" width="400" labelWidth="70" fileUpload="true" >
     <d:line columnWidth="1">
         <d:field name="file" width="280" required="true" prompt="excel文件" editor="file"/>
@@ -1350,7 +1348,7 @@ A、定义 form：
 
 B、提交 js 函数与文件上传一致。
 
-```
+```javascript
 uploadform.form.submit({
     url:'upload.execute!batch_add',
     method:'post'
@@ -1359,7 +1357,7 @@ uploadform.form.submit({
 
 C、后台 model 写法： excelReader 将 excel 内容转化为 list<map>
 
-```
+```xml
 <execute name="batch_add">
     <param name="发货单号" dataType="varchar" />
     <param name="单据日期" dataType="varchar" />
@@ -1395,7 +1393,7 @@ C、后台 model 写法： excelReader 将 excel 内容转化为 list<map>
 
 dbfound excel 导出，只需要在 grid 定义 gridButton 声明 type = ‘excel’；
 
-```
+```xml
 <d:grid id="itemGrid" queryUrl="report/buyItems.query!count_query" >
     <d:toolBar>
         <d:gridButton type="excel" />
@@ -1434,7 +1432,7 @@ dbfound 前后端以 json 格式数据进行交互。前台传过来的数据，
 
 到服务器端。
 
-```
+```javascript
 function test() {
     var param = {};
     param.user = {code:"10000",name:"黄炯"};
@@ -1447,7 +1445,7 @@ function test() {
 
 2、在服务器端，我们在thread中可以得到传输过来的数据。
 
-```
+```java
 public ResponseObject test(Context context) throws Exception {
     LogUtil.info("path /: "+context.getDatas());
     LogUtil.info("path /param: "+context.getData("param"));
@@ -1462,7 +1460,7 @@ public ResponseObject test(Context context) throws Exception {
 
 打印出来的数据：
 
-```
+```java
 2013-06-02 16:16:41,270 INFO [dbfound] - path /:{session={role_id=3, user_code=admin, user_id=2},param={role={name=管理员, code=ADMIN}, user={name=黄炯, code=10000}}}
 2013-06-02 16:16:41,270 INFO [dbfound] - path /param:{role={name=管理员, code=ADMIN}, user={name=黄炯, code=10000}}
 2013-06-02 16:16:41,270 INFO [dbfound] - path /param/user:{name=黄炯, code=10000}
