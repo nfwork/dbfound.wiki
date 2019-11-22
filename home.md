@@ -7,7 +7,7 @@
     面对如此场景，一款新的快速应用开发平台应运而生--dbfound快递应用开发平台。
 
 
-## DBFound简介：
+## 简介：
 
 DBFound没有牛逼的架构，也没有使用尖端的技术。都是基于最基本的技术堆积起来。它的特点是快递开发、简易平台、代码风格统一。大大降低了对程序员的要求，提高了开发的速度。也降低了维护成本。DBFound1.0版本起稿了2010年11月。当前版本2.3.1，项目在google开源。
 
@@ -15,7 +15,7 @@ DBFound整体的理论是实现可配置话的配置，程序无需编译。
 
 dbfound分为三块 DBFoundUI、DBFoundMVC、DBFoundModel。分别实现界面UI配置话编程、简易MVC控制、配置话的数据库编程。
 
-## DBFoundUI编程：
+## dbfoundui编程：
 
 dbfound ui采用jstl扩展，使用纯标签的可配置话编程
 
@@ -42,7 +42,7 @@ dbfound ui采用jstl扩展，使用纯标签的可配置话编程
 
 [![](http://static.oschina.net/uploads/space/2014/0929/093553_zCYP_448179.jpg)](http://static.oschina.net/uploads/space/2014/0929/093553_zCYP_448179.jpg)
 
-## dbfound数据库编程
+## dbfound model编程
 
 ```xml
 <?xml version="2.0" encoding="UTF-8"?>
