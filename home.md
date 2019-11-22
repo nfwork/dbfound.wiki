@@ -74,6 +74,6 @@ dbfound ui采用jstl扩展，使用纯标签的可配置话编程
 
     上述为一个查询 表 fnd\_teacher 的一个 model 文件,目录：model/sys/user.xml，有六个过滤条件 timefrom、timeto、user\_code、user\_name、role\_id、status_code。当前台传入这些参数时，过滤条件生效。
 
-我们可以通过 http://localhost:8080/dbfound/sys/user.query访问。得到如同下图的 json 数据。执行 sql 自动根据传输过来的参数，拼接过滤条件。
+我们可以通过 http://localhost:8080/dbfound/sys/user.query 访问。得到如同下图的 json 数据。执行 sql 自动根据传输过来的参数，拼接过滤条件。
 
 [![](http://static.oschina.net/uploads/space/2014/0929/092556_Ki9C_448179.jpg)](http://static.oschina.net/uploads/space/2014/0929/092556_Ki9C_448179.jpg)
