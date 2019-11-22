@@ -1,6 +1,6 @@
 # 一、首先我们写一个model文件
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <model xmlns="http://dbfound.googlecode.com/model" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://dbfound.googlecode.com/model https://dbfound.googlecode.com/svn/tags/v2/model.xsd">
 	
@@ -27,7 +27,7 @@
 
 二、然后写一个User的dto对象，当数据库表字段与java类熟悉不一致时，我们使用@Column进行映射
 
-```
+```java
 import java.util.Date;
 
 import com.nfwork.dbfound.model.reflector.Column;
