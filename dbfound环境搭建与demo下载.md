@@ -105,7 +105,7 @@
   <dependency>
      <groupId>com.github.nfwork</groupId>
      <artifactId>dbfound-spring-boot-starter</artifactId>
-     <version>2.0.8</version>
+     <version>2.0.9</version>
   </dependency>
   <dependency>
      <groupId>org.springframework.boot</groupId>
