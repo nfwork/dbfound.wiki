@@ -1,6 +1,6 @@
 ## 前言：
 
-    如今移动互联网行业，管理后台具有一些明显的特点，1、系统多；2、系统小；3、开发周期短，上线快，4、需求变化快。为了满足这些个性化的要求，我们需要一套针对性的快速应用开发平台，来满足这个需求。
+    如互联网行业，管理后台具有一些明显的特点，1、系统多；2、系统小；3、开发周期短，上线快，4、需求变化快。为了满足这些个性化的要求，我们需要一套快速应用开发平台，来满足这些快速迭代需求。
 
     dbfound是笔者在2011年开始起草的一个持久层框架，2012年发布1.0版本，在googlecode开源；2014年迁移到github；目前最新版本2.4.5。
 
@@ -13,7 +13,7 @@
 
 ## dbfoundui编程：
 
-dbfound ui采用jstl扩展，使用纯标签的可配置话编程
+dbfound ui采用jstl扩展，使用纯标签的可配置化编程
 
 ```xml
 <d:grid id="userGrid" title="用户列表" height="365" queryUrl="sys/user.do!query" isCellEditable="isCellEditable" queryForm="queryForm" autoQuery="true" >
