@@ -27,7 +27,7 @@
     <dependency>
         <groupId>com.github.nfwork</groupId>
         <artifactId>dbfound-spring-boot-starter</artifactId>
-        <version>2.0.9</version>
+        <version>2.1.0</version>
     </dependency>
 
     <dependency>
