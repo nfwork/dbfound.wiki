@@ -103,9 +103,9 @@ public class TestService {
 ```
 
 ```java
-public class TestUser {
+public class TestUser{
 
-	public static void main(String[] args) {
+	public static void main(String[] args){
 		
 		DBFoundConfig.init("${@classpath}/model-test.xml");
 
