@@ -103,15 +103,15 @@ public class TestService {
 ```
 
 ```java
-public class TestUser{
+public class TestUser{
 
-	public static void main(String[] args){
+	public static void main(String[] args){
 		
 		DBFoundConfig.init("${@classpath}/model-test.xml");
 
-		Context context = new Context();
+		Context context = new Context();
 		
-		List<User> users =  ModelEngine.query(context, "sys/user", null, User.class).getDatas();
+		List<User> users = ModelEngine.query(context, "sys/user", null, User.class).getDatas();
 		System.out.println(users);
 		
 	}
