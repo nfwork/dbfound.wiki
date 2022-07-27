@@ -2,7 +2,7 @@
 
     如互联网行业，管理后台具有一些明显的特点，1、系统多；2、系统小；3、开发周期短，上线快，4、需求变化快。为了满足这些个性化的要求，我们需要一套快速应用开发平台，来满足这些快速迭代需求。
 
-    dbfound是笔者在2011年开始起草的一个持久层框架，2012年发布1.0版本，在googlecode开源；2014年迁移到github；目前最新版本2.4.5。
+    dbfound是笔者在2011年开始起草的一个持久层框架，2012年发布1.0版本，在googlecode开源；2015年迁移到github；目前最新版本2.6.6。
 
     框架最初的想法是提供一个容器，把sql以xml载体，部署运行在容器中，就可以对外提供curd等接口服务；这就是dbfound的起源；dbfound为快捷而生。
 
@@ -10,35 +10,7 @@
 
     最初的dbfound结合后面的dbfoundui，组成了现在的dbfound；dbfound为快捷而生。dbfound注重后端的数据库编程，简化编程技术难点、缩减编程时间成本，对于管理后台类的数据接口非常实用；dbfoundui注重前端界面编码，以标签可配置的方式 提供简介的界面开发，在管理后台领域得到广泛认可。
 
-
-## dbfoundui编程：
-
-dbfound ui采用jstl扩展，使用纯标签的可配置化编程
-
-```xml
-<d:grid id="userGrid" title="用户列表" height="365" queryUrl="sys/user.do!query" isCellEditable="isCellEditable" queryForm="queryForm" autoQuery="true" >
-    <d:toolBar>
-        <d:gridButton type="add" afterAction="initDefaultValue"/>
-        <d:gridButton type="save" action="sys/user.do!save" />
-        <d:gridButton type="delete" action="sys/user.do!delete" />
-    </d:toolBar>
-    <d:columns>
-        <d:column name="user_code" sortable="true" upper="true" required="true" editor="textfield" prompt="用户编号" width="120" />
-        <d:column name="user_name" sortable="true" required="true" editor="textfield" prompt="用户名" width="120" />
-        <d:column name="password" required="true" editor="password" prompt="密码" width="120" />
-        <d:column name="role_id" editor="combo" options="roleStore" displayField="role_name" valueField="role_id" prompt="角色" width="140" />
-        <d:column name="status" required="true" editor="combo" options="statusStore" displayField="status_name" valueField="status_code" prompt="状态" width="100" />
-        <d:column name="create_date" prompt="创建日期" width="110" />
-        <d:column name="last_update_user" prompt="最后经手人" width="110" />
-    </d:columns>
-</d:grid>
-```
-
-预览效果
-
-[![](http://static.oschina.net/uploads/space/2014/0929/093553_zCYP_448179.jpg)](http://static.oschina.net/uploads/space/2014/0929/093553_zCYP_448179.jpg)
-
-## dbfound model编程
+## dbfound 编程案例
 
 ```xml
 <?xml version="2.0" encoding="UTF-8"?>
