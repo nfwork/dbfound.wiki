@@ -1007,7 +1007,7 @@ modle 中定义的参数为全局的，所有的 execute 和 query 中都能够�
 
 属 性：name：必须，作为唯一标示
 
-dataType：声明为那种数据类型（varchar、number、date、file）
+dataType：声明为那种数据类型（varchar、number、date、file、boolean、collection）
 
 scope： 声明从那个空间里面取值 （session、 request、 param、 outParam、cookie、header）
 
