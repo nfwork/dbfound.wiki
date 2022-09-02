@@ -1,4 +1,3 @@
-## dbfound-world 后台接口十大场景案例，原来后台可以如此简单
 ### 准备工作
 创建一个springboot项目，引入dbfound-spring-boot-start依赖，写好启动类；
 创建数据库表user；配置好dbfound数据库链接信息；
