@@ -52,4 +52,4 @@
 
 
 ## 更多案列
-[ https://github.com/nfwork/dbfound/wiki/dbfound-world-%E5%90%8E%E5%8F%B0%E6%8E%A5%E5%8F%A3%E5%8D%81%E5%A4%A7%E5%9C%BA%E6%99%AF%E6%A1%88%E4%BE%8B%EF%BC%8C%E5%8E%9F%E6%9D%A5%E5%90%8E%E5%8F%B0%E5%8F%AF%E4%BB%A5%E5%A6%82%E6%AD%A4%E7%AE%80%E5%8D%95）](https://github.com/nfwork/dbfound/wiki/dbfound-%E5%90%8E%E5%8F%B0%E6%8E%A5%E5%8F%A3%E5%BC%80%E5%8F%91-%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8%E6%A1%88%E4%BE%8B)
+https://github.com/nfwork/dbfound/wiki/dbfound%E5%90%8E%E7%AB%AFapi%E6%8E%A5%E5%8F%A3%E5%BC%80%E5%8F%91%E5%AE%9E%E6%88%98%E6%A1%88%E4%BE%8B
