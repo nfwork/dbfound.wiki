@@ -15,36 +15,42 @@
 ```xml
 <?xml version="2.0" encoding="UTF-8"?>
 <model xmlns="http://dbfound.googlecode.com/model" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://dbfound.googlecode.com/model https://dbfound.googlecode.com/svn/tags/v2/model.xsd">
-    <query adapter="com.gomo.admin.adapter.UserAdapter">
+    <query>
         <sql>
             SELECT
-                user_id,
-                username,
-                nick_name,
-                password,
-                enabled,
-                create_time,
-                update_time,
-                roles
-            FROM SYS_USER u
+                u.user_id,
+                u.user_name,
+                u.user_code,
+                u.create_date,
+                u.create_by
+            FROM user u
             #WHERE_CLAUSE#
-            <sqlPart type="if" condition="${@sort} is not null">
-                order by #{@sort}
-            </sqlPart>
         </sql>
-        <filter name="username" dataType="varchar" express="username like concat('%', ${@username}, '%')" />
-        <filter name="nick_name" dataType="varchar" express="nick_name like concat('%', ${@nick_name}, '%') " />
-        <filter name="enabled" dataType="number" express="enabled = ${@enabled}" />
+        <filter name="user_code" express="user_code = ${@user_code}"/>
+        <filter name="user_name" express="user_name like ${@user_name}"/>
     </query>
 </model>
 ```
 
-    上述为一个查询 表 fnd\_teacher 的一个 model 文件,目录：model/sys/user.xml，有六个过滤条件 timefrom、timeto、user\_code、user\_name、role\_id、status_code。当前台传入这些参数时，过滤条件生效。
-
-我们可以通过 http://localhost:8080/dbfound/sys/user.query 访问。得到如同下图的 json 数据。执行 sql 自动根据传输过来的参数，拼接过滤条件。
-
-[![](http://static.oschina.net/uploads/space/2014/0929/092556_Ki9C_448179.jpg)](http://static.oschina.net/uploads/space/2014/0929/092556_Ki9C_448179.jpg)
-
+我们可以通过 http://localhost:8080/dbfound/sys/user.query 访问。返回结构如下：
+```json
+{
+    "success": true,
+    "message": "success",
+    "outParam": null,
+    "datas": [
+        {
+            "create_by": 1,
+            "password": "123456123",
+            "user_code": "xiaoming",
+            "user_id": 1,
+            "user_name": "小明",
+            "create_date": "2021-08-01 00:00:00"
+        }
+    ],
+    "totalCounts": 1
+}
+```
 
 ## 更多案列
 https://github.com/nfwork/dbfound/wiki/dbfound%E5%90%8E%E7%AB%AFapi%E6%8E%A5%E5%8F%A3%E5%BC%80%E5%8F%91%E5%AE%9E%E6%88%98%E6%A1%88%E4%BE%8B
