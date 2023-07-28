@@ -15,32 +15,27 @@
 ```xml
 <?xml version="2.0" encoding="UTF-8"?>
 <model xmlns="http://dbfound.googlecode.com/model" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://dbfound.googlecode.com/model https://dbfound.googlecode.com/svn/tags/v2/model.xsd">
-    <query>
-        <sql>
-         <![CDATA[
-            SELECT
-                u.user_id,
-                u.user_name,
-                u.role_id,
-                u.user_code,
-                u.status,
-                DATE_FORMAT(u.create_date,'%Y-%m-%d') create_date,
-                DATE_FORMAT(u.last_update_date,'%Y-%m-%d') last_update_date,
-                (select CONCAT(CONCAT(user_code,'-'),user_name) from sys_user where user_id =u.last_update_by) last_update_user,
-                u.create_date date,
-                u.password
-            FROM SYS_USER u
-            #WHERE_CLAUSE#
-            order by u.user_code
-         ]]>
-        </sql>
-        <filter name="timefrom" express="create_date &gt;= ${@timefrom}" />
-        <filter name="timeto" express="create_date &lt;= ${@timeto}" />
-        <filter name="user_code" express="user_code like '#{@user_code}'" />
-        <filter name="user_name" express="user_name like ${@user_name}" />
-        <filter name="role_id" express="role_id = ${@role_id}" />
-        <filter name="status_code" express="status = ${@status_code}" />
-    </query>
+    <query adapter="com.gomo.admin.adapter.UserAdapter">
+        <sql>
+            SELECT
+                user_id,
+                username,
+                nick_name,
+                password,
+                enabled,
+                create_time,
+                update_time,
+                roles
+            FROM SYS_USER u
+            #WHERE_CLAUSE#
+            <sqlPart type="if" condition="${@sort} is not null">
+                order by #{@sort}
+            </sqlPart>
+        </sql>
+        <filter name="username" dataType="varchar" express="username like concat('%', ${@username}, '%')" />
+        <filter name="nick_name" dataType="varchar" express="nick_name like concat('%', ${@nick_name}, '%') " />
+        <filter name="enabled" dataType="number" express="enabled = ${@enabled}" />
+    </query>
 </model>
 ```
 
