@@ -507,7 +507,7 @@ public class UserAdapter implements QueryAdapter<User> {
 }
 ```
 
-### 15、查询返回List<Integer>数据
+### 15、查询返回List Integer数据
 通常情况下，查询返回的是一个对象；偶尔也有只需要一个list简单类型的情况；3.3.5后开始支持；
 ```xml
 <query name="getAll" entity="java.lang.Integer">
