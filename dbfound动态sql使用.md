@@ -64,5 +64,34 @@ sqlPart分为if和for两类，分别对于if逻辑判断、for循环场景
 }
 ```
 
+### 关于动态分组查询问题
+有两种方式，传入参数 group_fields 为一个字符串数组 ["role_id","sex"]； 
+当group_fields 不可能为空时，使用集合参数的方式，更为简单，也就是代码示例一；
+当group_fields可能为空的时候，则使用sqlPart方式；
+
+```xml
+<query name="getGroup">
+    <sql>
+        select count(user_id) as num,
+              #{@group_fields}
+        from user
+        group by #{@group_fields}
+    </sql>
+</query>
+
+<query name="getGroup1">
+    <sql>
+        select count(user_id) as num
+        <sqlPart type="for" begin="," sourcePath="group_fields" separator=",">
+            #{@value}
+        </sqlPart>
+        from user
+        <sqlPart type="for" begin="group by " sourcePath="group_fields">
+            #{@value}
+        </sqlPart>
+    </sql>
+</query>
+```
+
 ### 具体案例代码参考dbfound-world项目中的usePart.xml
 https://github.com/nfwork/dbfound-world
