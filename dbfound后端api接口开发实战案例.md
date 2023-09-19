@@ -20,7 +20,6 @@ CREATE TABLE `user` (
 <model xmlns="http://dbfound.googlecode.com/model" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://dbfound.googlecode.com/model https://raw.githubusercontent.com/nfwork/dbfound/master/tags/model.xsd">
     <query>
         <sql>
-        <![CDATA[
             SELECT
                 u.user_id,
                 u.user_name,
@@ -29,7 +28,6 @@ CREATE TABLE `user` (
                 u.create_by
             FROM user u
             #WHERE_CLAUSE#
-        ]]>
         </sql>
         <filter name="time_from" express="create_date &gt;= ${@time_from}" />
         <filter name="time_to" express="create_date &lt;= ${@time_to}" />
@@ -77,7 +75,6 @@ CREATE TABLE `user` (
             where="exists (select 1 from user where user_code= ${@user_code})"
             message="用户编号:#{@user_code} 已经使用！" />
         <executeSql>
-         <![CDATA[
         INSERT INTO user
                (user_code,
                 user_name,
@@ -90,7 +87,6 @@ CREATE TABLE `user` (
                 ${@password},
                 1,
                 NOW())
-         ]]>
         </executeSql>
     </sqls>
 </execute>
@@ -117,11 +113,9 @@ CREATE TABLE `user` (
 <execute name="update">
     <sqls>
         <executeSql>
-          <![CDATA[
             update user set 
                 user_name = ${@user_name}
             where user_id = ${@user_id} 
-          ]]>
         </executeSql>
     </sqls>
 </execute>
@@ -140,9 +134,7 @@ CREATE TABLE `user` (
     <sqls>
         <batchSql sourcePath="userList">
             <executeSql>
-            <![CDATA[
                 delete from sys_user where user_id= ${@user_id} 
-            ]]>
             </executeSql>
         </batchSql>
     </sqls>
@@ -180,7 +172,6 @@ CREATE TABLE `user` (
     <execute>
         <sqls>
             <batchExecuteSql sourcePath="userList">
-            <![CDATA[
                  INSERT INTO user
                        (user_code,
                         user_name,
@@ -196,7 +187,6 @@ CREATE TABLE `user` (
                         NOW())		
                     #BATCH_TEMPLATE_END#	
                     ON DUPLICATE KEY update user_name = values(user_name)
-            ]]>
             </batchExecuteSql>
         </sqls>
     </execute>
@@ -334,7 +324,6 @@ _status为old则表面是老数据进行修改，为new则表示新数据进行�
     <param name="user_id" ioType="out"/>
     <sqls>
         <executeSql generatedKeyParam="user_id">
-            <![CDATA[
             INSERT INTO user
                (user_code,
                 user_name,
@@ -347,13 +336,10 @@ _status为old则表面是老数据进行修改，为new则表示新数据进行�
                 ${@password},
                 1,
                 NOW())
-         ]]>
         </executeSql>
         <executeSql>
-            <![CDATA[
             insert into table2(user_id)
-            values (${@user_id})				
-            ]]>
+            values (${@user_id})
         </executeSql>
     </sqls>
 </execute>
@@ -364,7 +350,6 @@ dbfound 2.6.1后支持 dataType="collection" 用于处理sql集合类赋值，�
 ```xml
 <query name="getByIds">
     <sql>
-        <![CDATA[
         SELECT
             u.user_id,
             u.user_name,
@@ -373,7 +358,6 @@ dbfound 2.6.1后支持 dataType="collection" 用于处理sql集合类赋值，�
             u.create_by
         FROM user u
         where u.user_id in (${@ids})
-     ]]>
     </sql>
 </query>
 ```
@@ -418,7 +402,6 @@ dbfound 2.6.1后支持 dataType="collection" 用于处理sql集合类赋值，�
 ```xml
 <query adapter="com.dbfound.world.UserAdapter">
     <sql>
-     <![CDATA[
         SELECT
             u.user_id,
             u.user_name,
@@ -426,7 +409,6 @@ dbfound 2.6.1后支持 dataType="collection" 用于处理sql集合类赋值，�
             'sing,dance,chess' tags
         FROM user u
         #WHERE_CLAUSE#
-     ]]>
     </sql>
 </query>
 ```
@@ -482,9 +464,7 @@ public class UserAdapter implements QueryAdapter<User> {
     <param name="delete_num" ioType="out" dataType="number" />
     <sqls>
         <executeSql affectedCountParam="delete_num">
-            <![CDATA[
             delete from user where user_id in( ${@user_id_list})
-            ]]>
         </executeSql>
     </sqls>
 </execute>
