@@ -39,7 +39,7 @@ function userGrid.getModifiedData(returnJson);//发生修改的行记录，当�
 function userGrid.getSelectionsModifiedData(returnJson);//选中并且修改的记录，当参数为 true 时返回 Object 数组，false 返回 String 字符串
 ```
 
-** 属 性：**
+**Grid属性：**
 
 | 属性 | 说明 |
 | --- | --- |
@@ -60,10 +60,10 @@ function userGrid.getSelectionsModifiedData(returnJson);//选中并且修改的
 |  height | 高度；|
 | width | 宽度，不设置时 屏幕自适应；|
 
-‍** Grid子标签：gridButton 定义 grid 左上角的控制按钮。**‍
 
-**gridButton**
-|属性 | 描述|
+**gridButton属性**
+| 属性 | 说明 |
+| --- | --- |
 | id | 唯一标示；|
 | title |对应显示文本；|
 | action | 服务器响应 url；|
@@ -71,8 +71,10 @@ function userGrid.getSelectionsModifiedData(returnJson);//选中并且修改的
 |showConfirm| 弹出确认提示框的文本；|
 |icon | 对应图标；|
 |type | 用于系统内置类型，如：save，add，delete，excel |
-| beforeAction | 响应之前调用的 js 函数，return true 继续执行。
+| beforeAction | 响应之前调用的 js 函数，return true 继续执行。|
+| afterAction | 响应之后调用的 js 函数，return true 继续执行|
 
+**beforeAction js代码示列**
 ```javascript
 //type 为add
 
@@ -87,10 +89,10 @@ function beforeAction(records,grid,button){
    //grid 当前grid对象
    //button 当前点击的button对象
 }
-``` |
-| afterAction | 响应之后调用的 js 函数，return true 继续执行 
+``` 
 
-```javascript
+**afterAction js代码示列**
+ ```javascript
 
 //type 为add
 function afterAction(record,grid,button){
@@ -105,69 +107,34 @@ function afterAction(records,resObj,button){
    //resObj服务器反馈的ResponseObject对象
    //button 当前点击的button对象
 }
-``` |
+``` 
 
-**Grid子标签：column 定义 grid 对应的列。**
+**gridButton属性**
+| 属性 | 说明 |
+| --- | --- |
+| id |唯一标示；|
+| name| 对应后台取值名称|
+|prompt |对应文本描述；|
+| sortable | 是否支持排序；|
+|width | 对应宽度 |
+|editor | 对应编辑器（textfield,datefield,numberfield,password,datetimefield,combo,datetimefield,lov,lovcombo）；|
+| upper | 是否输入大写 true 为大写，false 为不限制；|
+| required | 是否必须；|
+| options | 下拉列表对应的数据集，editor 为 combo 时起效。|
+| displayField | 显示的列，editor 为 combo 时起效。|
+| valueField | 实际值，editor 为 combo 时起效。|
+| mode | 下拉框的数据模型是 remote 或 local |
+| lovUrl | lov 对应的页面 |
+| lovWidth | 打开窗口宽度。|
+| lovHeight | 打开窗口高度 |
+| editable | 对应下拉框组件（combo，textfield，numberfield，datefield，monthfield， datetimefield， password， checkbox， lov， lovcombo）是否可手动编辑。|
+|align | 对其方式 center、left、right。|
+| sortable | 是否可排序。|
+| allowDecimals | 允许为负数，对 numberfield 生效。|
+| allowNegative | 允许为小数，对 numberfield 生效。|
+| renderer | 渲染，调用 js 函数，返回显示的值. ```function(value, cellmeta, record, row, col, store){//value 对应的值，record 对应行记录} ```|
+| vtype | 校验类型 dbfound 内置五种类型。课根据 Ext 接口自定义。1.alpha //只能输入字母，无法输入其他（如数字，特殊符号等）； 2.alphanum//只能输入字母和数字，无法输入其他； 3.email//email验证，要求的格式是"usc@sina.com"； 4.url//url格式验证，要求的格式是http://www.sina.com; 5.ip //ip 地址
 
- **column**属性：id：唯一标示；
-
-                name：对应后台取值名称；
-
-                prompt：对应文本描述；
-
-                sortable: 是否支持排序；
-
-                width：对应宽度
-
-                editor：对应编辑器（textfield,datefield,numberfield,password,datetimefield,combo,datetimefield,lov,lovcombo）；
-
-                upper：是否输入大写 true 为大写，false 为不限制；
-
-                required：是否必须；
-
-                options：下拉列表对应的数据集，editor 为 combo 时起效。
-
-                displayField：显示的列，editor 为 combo 时起效。
-
-                valueField：实际值，editor 为 combo 时起效。
-
-                mode：下拉框的数据模型是 remote 或 local
-
-                lovUrl：lov 对应的页面。
-
-                lovWidth：打开窗口宽度。
-
-                lovHeight：打开窗口高度。
-
-                editable: 对应下拉框组件（combo，textfield，numberfield，datefield，monthfield， datetimefield， password， checkbox， lov， lovcombo）是否可手动编辑。
-
-                align： 对其方式 center、left、right。
-
-                sortable：是否可排序。
-
-                allowDecimals：允许为负数，对 numberfield 生效。
-
-                allowNegative：允许为小数，对 numberfield 生效。
-
-                renderer：渲染，调用 js 函数，返回显示的值.
-
-```javascript
-function(value, cellmeta, record, row, col, store){
-//value 对应的值，record 对应行记录
-}
-```
-
-                vtype: 校验类型 dbfound 内置五种类型。课根据 Ext 接口自定义。
-
-                        1.alpha //只能输入字母，无法输入其他（如数字，特殊符号等）
-
-                        2.alphanum//只能输入字母和数字，无法输入其他
-
-                        3.email//email验证，要求的格式是"usc@sina.com"
-
-                        4.url//url格式验证，要求的格式是http://www.sina.com
-
-                        5.ip //ip 地址
 
 ## 2 表单容器form
 
