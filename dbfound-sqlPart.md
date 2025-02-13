@@ -93,7 +93,7 @@ sqlPart分为if和for两类，分别对于if逻辑判断、for循环场景
 </query>
 ```
 
-### if elseif else用法
+### 4、if elseif else用法
 **3.6.0之后才开始支持elseif和else
 ```xml
     <query>
