@@ -69,3 +69,102 @@ context.setParamData("user_id", userId);
 | public &lt;T&gt; T | queryOne(Context context, String modelName,<br>String queryName, Class&lt;T&gt; class1)<br><br>queryOne(String modelName, String queryName,<br>Object param, Class&lt;T&gt; class1) | **queryOne 方法用于执行 query 标签，并返回单个实体类**<br>- class1：指定返回的类型 |
 | public &lt;T&gt; QueryResponseObject&lt;T&gt; | query(Context context, String modelName,<br>String queryName, String currentPath,<br>boolean autoPaging, Class&lt;T&gt; class1)<br><br>query(String modelName, String queryName,<br>Object param, int start, int limit, Class&lt;T&gt; class1) | **query 方法用于执行 query 标签，并返回 QueryResponseObject**<br>- class1：指定返回的类型 |
 
+## ResponseObject
+- modelExecute反应实体对象
+
+| 修饰符和类型 | Field | 描述 |
+| --- | --- | --- |
+| private boolean | success | 请求是否成功 |
+| private String | message | 响应描述 |
+| private String | code | 响应码 |
+| private Map&lt;String,Object&gt; | outParam | 返回参数，在 model 中将 param 的 ioType 设置为 out，scope 设置为 outParam，返回值会自动填入此字段 |
+
+## QueryResponseObject
+- 继承 ResponseObject
+- query的响应体
+
+**属性**
+| 修饰符和类型 | Field | 描述 |
+| --- | --- | --- |
+| private boolean | success | 请求是否成功 |
+| private String | message | 响应描述 |
+| private String | code | 响应码 |
+| private Map&lt;String,Object&gt; | outParam | 返回参数 |
+| private List&lt;T&gt; | datas | 查询的返回数据 |
+| private long | totalCounts | 查询返回的行数 |
+
+**方法**
+| 修饰符和类型 | 方法 | 描述 |
+| --- | --- | --- |
+| public T | get() | 获取 datas 的第一个元素 |
+| public Map&lt;String,T&gt; | getMap(String keyProperty) | 将 datas 转换为 Map，参数为 key 的字段名 |
+| public Object | getProperty(String propertyName) | 获取 datas 的第一个元素中某个字段的值，参数为字段名 |
+| public String | getString(String propertyName) | getProperty 并将类型转换为 String；<br>类似的方法还有：getInt、getLong、getDouble、getFloat |
+| public List&lt;Object&gt; | getPropertyList(String propertyName) | 获取 datas 中所有元素的指定字段的值，参数为字段名 |
+| public List&lt;String&gt; | getStringList(String propertyName) | getPropertyList 并将类型转换为 String；<br>类似的方法还有：getIntList、getLongList、getDoubleList、getFloatList |
+| public void | join(QueryResponseObject joinData,<br>String joinField) | 合并 2 个 QueryResponseObject 的 data，<br>joinField 指定用于关联的字段名 |
+
+## SqlDialect
+- 用于设置数据库方言，支持配置query标签中的自动分页，和collisionSql标签、when标签中的条件判断SQL的执行方式
+- 目前内置的方言有 MySql、Oracle、SqlServer、Informix，默认为 MySql
+- 自定义的SqlDialect可以通过配置文件中数据库的dialect属性配置，如 dialect: com.gomo.admin.dialect.PostgreSQLDialect
+
+## QueryAdapter
+
+| 修饰符和类型 | 方法 | 描述 |
+| --- | --- | --- |
+| default void | beforeQuery(Context context,<br>Map&lt;String, Param&gt; params) | query sql 执行前调用 |
+| default void | beforeCount(Context context,<br>Map&lt;String, Param&gt; params,<br>Count count) | count sql 执行前调用 |
+| default void | afterQuery(Context context,<br>Map&lt;String, Param&gt; params,<br>QueryResponseObject&lt;T&gt; responseObject) | query sql 执行后调用 |
+
+**使用场景介绍**
+- 实现 QueryAdapter 需要填写泛型，如果不需要此泛型，可以改为实现 MapQueryAdapter，默认使用 Map
+- beforeCount 可以修改 Count SQL
+
+```java
+public class CountAdapter implements MapQueryAdapter {
+ 
+    @Override
+    public void beforeCount(Context context, Map<String, Param> params, Count count) {
+        // 获取当前的 count sql
+        String countSql = count.getCountSql();
+        // ... 优化 count sql ...
+        // 优化后设置新的 count sql
+        count.setCountSql(newCountSql);
+    }
+}
+```
+
+- 可以在 beforeQuery 中修改 param 的值
+- xml 中定义了 param 标签，或者在 SQL 中使用了对应 param，则 params 参数中就会有相应的 Param 对象
+- 可以在 afterQuery 中修改查询结果
+
+```java
+@Component
+public class UserQueryAdapter implements MapQueryAdapter {
+ 
+    @Autowired
+    private ModelExecutor modelExecutor;
+ 
+ 
+    @Override
+    public void beforeQuery(Context context, Map<String, Param> params) {
+        if (params.get("type").getIntValue() == 1) {
+            params.get("country").setValue("CN")
+        }
+    }
+ 
+    @Override
+    public void afterQuery(Context context, Map<String, Param> params, QueryResponseObject<Map<String, Object>> responseObject) {
+        if (responseObject.getDatas().size() < 1) {
+            return;
+        }
+        List<Integer> userIds = responseObject.getIntList("user_id");
+        Context context = new Context();
+        context.setParamData("userIds", userIds);
+        QueryResponseObject<Map<String, Object>> userDevice = modelExecutor.query(context, "user/user_device", "findByUserIds");
+        responseObject.join(userDevice, "user_id");
+    }
+ 
+}
+```
