@@ -1,136 +1,7 @@
-# 一、平台介绍 案例演示
 
-## 1.1 UI界面实例 
+# jsp ui标签详细
 
-UI布局提供八大UI组件：grid、form、buttonGroup、tab、panel、tree、treeGrid、menu。
-
-下图为简单的 form-button-grid 布局，注：对于复杂布局，建议先用div布局，然后用组件填充。标签与原生html兼容；
-
-实现代码如下：
-
-```html
-<d:form id="queryForm" title="角色查询" labelWidth="80">
-    <d:line columnWidth="0.33">
-        <d:field name="role_code" upper="true" width="180" editor="textfield" prompt="角色编号"/>
-        。 。 。 。 。 。 。 。 。 。 。 。 。
-    </d:line>
-    <d:line columnWidth="0.33">
-        <d:field name="timefrom" width="180" editor="datefield" prompt="创建日期从" />
-        <d:field name="timeto" width="180" editor="datefield" prompt="创建日期到" />
-    </d:line>
-</d:form>
-
-<d:buttonGroup>
-    <d:button id="query" title="查询" click="query" />
-    <d:button title="重置" click="reset" />
-</d:buttonGroup>
-
-<d:grid id="roleGrid" isCellEditable="isCellEditable" queryForm="queryForm" model="sys/role" >
-    <d:toolBar>
-        <d:gridButton type="add"/>
-        <d:gridButton type="save"/>
-        <d:gridButton type="delete" />
-    </d:toolBar>
-    <d:columns>
-        。 。 。 。 。
-        <d:column name="create_date" prompt="创建时间" width="120" />
-        <d:column name="last_update_date" prompt="最后修改时间" width="120" />
-        <d:column name="last_update_user" prompt="最后经手人" width="150" />
-    </d:columns>
-</d:grid>
-```
-
-    界面效果预览
-
-![](http://static.oschina.net/uploads/space/2014/0929/092958_KZss_448179.jpg)
-
-## 1.2 Model实体文件query实例演示
-
-```xml
-<?xml version="2.0" encoding="UTF-8"?>
-<model xmlns="http://dbfound.googlecode.com/model" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://dbfound.googlecode.com/model https://dbfound.googlecode.com/svn/tags/v2/model.xsd">
-    <query>
-		<sql>
-		 <![CDATA[
-			SELECT
-				u.user_id,
-				u.user_name,
-				u.role_id,
-				u.user_code,
-				u.status,
-				DATE_FORMAT(u.create_date,'%Y-%m-%d') create_date,
-				DATE_FORMAT(u.last_update_date,'%Y-%m-%d') last_update_date,
-				(select CONCAT(CONCAT(user_code,'-'),user_name) from sys_user where user_id =u.last_update_by) last_update_user,
-				u.create_date date,
-				u.password
-			FROM SYS_USER u
-			#WHERE_CLAUSE#
-			order by u.user_code
-		 ]]>
-		</sql>
-		<filter name="user_name" express="user_name like ${@user_name}" />
-		<filter name="role_id" express="role_id = ${@role_id}" />
-		<filter name="status_code" express="status = ${@status_code}" />
-	</query>
-</model>
-```
-
-    上述为一个查询 表 fnd\_teacher 的一个 model 文件,目录：model/sys/user.xml，有六个过滤条件user\_name、role\_id、status\_code。当前台传入这些参数时，过滤条件生效。
-
-    我们可以通过 http://localhost:8080/dbfound/sys/user.query访问。得到如同下图的 json 数据。执行 sql 自动根据传输过来的参数，拼接过滤条件。
-
-![](http://static.oschina.net/uploads/space/2014/0929/092556_Ki9C_448179.jpg)
-
-## 1.3 Model实体文件execute 实例演示
-
-```xml
-<?xml version="2.0" encoding="UTF-8"?>
-<model xmlns="http://dbfound.googlecode.com/model" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://dbfound.googlecode.com/model https://dbfound.googlecode.com/svn/tags/v2/model.xsd">
-    <execute name="add">
-        <param name="teacher_code" dataType="varchar" />
-        <param name="teacher_name" dataType="varchar" />
-        <param name="email" dataType="varchar" />
-        <param name="telphone_num" dataType="varchar" />
-        <param name="user_id" dataType="number" scope="session" />
-        <sqls>
-            <executeSql>
-                <![CDATA[
-                    INSERT INTO fnd_teacher
-                            (teacher_code,
-                            teacher_name,
-                            email,
-                            telphone_num,
-                            create_by,
-                            last_update_by,
-                            create_date,
-                            last_update_date)
-                    VALUES (${@teacher_code},
-                            ${@teacher_name},
-                            ${@email},
-                            ${@telphone_num},
-                            ${@user_id},
-                            NOW(),
-                            NOW())
-                  ]]>
-            </executeSql>
-        </sqls>
-    </execute>
-</model>
-```
-
-上述为一个添加表 fnd_teacher 的一个 model 文件,目录： model/fnd/teacherAdd.xml，参数前台传入，用${@参数名}获取。我们可以通过 http://localhost:8080/dbfound/fnd/teacherAdd.execute!add 访问。得到一个 json 的反馈对象，告知是否操作成功。
-
-*******注解**
-
-**fnd/teacherAdd 表示访问 model 目下下面 fnd 子目录下面的 teacherAdd.xml。**
-
-**.execute 说明访问 execute 对象。****!add 表示访问 名为 add 的 execute 对象。**
-
-**\*\*\*\*\*\***
-
-# 二、jsp UI标签详细API
-
-## 2.1 网格容器grid
+## 1 网格容器grid
 
 ```xml
 <d:grid id="userGrid" title="用户列表" height="365" queryUrl="sys/user.do!query" isCellEditable="isCellEditable" queryForm="queryForm" autoQuery="true" >
@@ -321,7 +192,7 @@ function(value, cellmeta, record, row, col, store){
 
                         5.ip //ip 地址
 
-## 2.2 表单容器form
+## 2 表单容器form
 
 ```xml
     <d:form id="queryForm" title="表单元素" labelWidth="120">
@@ -498,7 +369,7 @@ function afterAction(res,data,form,button){
 }
 ```
 
-## 2.3 树tree
+## 3 树tree
 
 ```xml
 <d:dataSet id="treedata" modelName="test/tree"></d:dataSet>
@@ -536,7 +407,7 @@ function click(node){
 }
 ```
 
-## 2.4 树表treeGrid
+## 4 树表treeGrid
 
 treeGrid 继承 tree，对 grid 部分特性做了的相关实现。
 
@@ -596,7 +467,7 @@ function tree.getSelectedId(); //在有 checkbox 的情况下，得到选中
 
     showCheckBox：是否显示选择框，默认 false；
 
-## 2.5 组件tabs
+## 5 组件tabs
 
 ```xml
 <d:tabs> 
@@ -641,7 +512,7 @@ js函数扩展：
 function $D.getTab(tabId); //得到 tab 中 iframe 对象，用于访问 ifrme 的内容
 ```
 
-## 2.6 组件panel
+## 6 组件panel
 
 ```xml
 <d:panel height="480" title="panel测试">
@@ -654,7 +525,7 @@ function $D.getTab(tabId); //得到 tab 中 iframe 对象，用于访问 
 
     Panel 为容器组件，可以在里面放在 form、grid、buttongroup、tree 等组件。
 
-## 2.7 按钮button
+## 7 按钮button
 
 ```xml
 <d:buttonGroup>
@@ -665,7 +536,7 @@ function $D.getTab(tabId); //得到 tab 中 iframe 对象，用于访问 
 
     使用方法如上例
 
-## 2.8 菜单menu
+## 8 菜单menu
 
 ```xml
 <d:menu id="menu">
@@ -680,7 +551,7 @@ menu.showAt([e.getPageX(),e.getPageY()]);
 }
 ```
 
-## 2.9 数据集 dataStore与dataSet
+## 9 数据集 dataStore与dataSet
 
 ```xml
 <d:dataSet id="roleStore" modelName="sys/role" name="combo" />
@@ -695,7 +566,7 @@ menu.showAt([e.getPageX(),e.getPageY()]);
 
     dataProvideClass 必须实现 StoreDataProvide 接口
 
-## 2.10 图像报表chart
+## 10 图像报表chart
 
 饼图：
 
@@ -738,7 +609,7 @@ height="350" />
 
 ![](http://static.oschina.net/uploads/space/2014/0929/095703_iRYD_448179.jpg)
 
-## 2.11 事件event
+## 11 事件event
 
 目前事件支持在 field、column、grid、tree 组件中用标签定义事件。
 
@@ -795,7 +666,7 @@ e、模态框: $D.open(id, title, width, height, url, closeFunction);
  DBFound.open("role_window","分配到功能",600,370,url,function(){});
 ```
 
-## 2.13 Ajax 数据交互
+## 13 Ajax 数据交互
 
 dbfound 数据交互， 直接支持 json 对象传递。 及 param 可以是一个多层次的 json 对象。 服务器接收到参数后，
 
@@ -826,7 +697,7 @@ $D.request({
 //maskTitle 锁屏标题
 ```
 
-## 2.14 国际化i18n
+## 14 国际化i18n
 
 dbfound 提供了国际化标签接口。
 
@@ -843,7 +714,7 @@ var a ='<d:text value="user.define"/>';
 <div><d:text value="user.define"/></div>
 ```
 
-## 2.15 dbfound布局style
+## 15 dbfound布局style
 
 dbfound 每个组件都提供了 style 属性，来实现布局效果。同时 dbfound ui 组件可以和
 
@@ -890,7 +761,7 @@ div 混用，对应复杂的可以先用 div 布局好，然后填充。
 </div>
 ```
 
-# 三、jsp控制标签
+# jsp控制标签
 
 ```html
 <%@ taglib uri="dbfound-tags" prefix="d"%>
@@ -906,7 +777,7 @@ div 混用，对应复杂的可以先用 div 布局好，然后填充。
 </d:initProcedure>
 ```
 
-## 3.1 execute标签
+## 1 execute标签
 
 ```html
 <d:execute modelName="sys/role" name="add" sourcePath="user_ds" />
@@ -920,7 +791,7 @@ Name：调用 model 文件中的哪一个 execute 对象
 
 sourcePath：取数据的路径
 
-## 3.2 query 标签
+## 2 query 标签
 
 ```html
 <d:query modelName="sys/role" name="load" rootPath="user_ds" />
@@ -936,7 +807,7 @@ sourcePath：取数据的路径
 
         sourcePath：读取数据参数的路径
 
-## 3.3 batchExecute 标签
+## 3 batchExecute 标签
 
 ```html
 <d:batchExecute modelName="sys/role" sourcePath="table">
@@ -950,7 +821,7 @@ sourcePath：取数据的路径
 
          sourcePath：读取数据参数的路径；
 
-## 3.4 forward 标签
+## 4 forward 标签
 
 ```html
 <d:forward modelName="sys/role" name="load" />
@@ -962,7 +833,7 @@ sourcePath：取数据的路径
 
           name：调用 model 文件中的哪一个 query 对象；
 
-## 3.5 其它控制标签
+## 5 其它控制标签
 
 dbfound 继承了 jstl 标签，并做了扩展 使其支持解析 json 数据格式。
 
@@ -980,7 +851,7 @@ dbfound 继承了 jstl 标签，并做了扩展 使其支持解析 json 数据�
 等等其它标签。
 
 
-## 5.1、DBFound文件上传
+## 1、DBFound文件上传
 
 1、首先定义一个 form，代码如下
 
@@ -1045,7 +916,7 @@ fileSaveType 属性（db 保存到数据库、disk 保存到文件夹，默认 d
 
 当 file 保存到文件夹时参数 file 的 value 为对应硬盘上保存的文件名称。
 
-## 5.2 、DBFound 文件下载
+## 2 、DBFound 文件下载
 
 dbfound 文件下载支持从数据库下载 和 从文件系统下载两种方式。
 
@@ -1112,9 +983,10 @@ fileNameParam="file_name" />
 
 我们通过名为 download 的 execute 就得到了应用服务器安装报告.doc 这个文件。
 
-# 六、excel导入与导出
 
-## 6.1、excel导入
+# excel导入与导出
+
+## 1、excel导入
 
 A、定义 form：
 
@@ -1169,7 +1041,7 @@ C、后台 model 写法： excelReader 将 excel 内容转化为 list<map>
 </execute>
 ```
 
-## 6.2、excel导出
+## 2、excel导出
 
 dbfound excel 导出，只需要在 grid 定义 gridButton 声明 type = ‘excel’；
 
@@ -1188,7 +1060,7 @@ dbfound excel 导出，只需要在 grid 定义 gridButton 声明 type = ‘exce
 </d:grid>
 ```
 
-# 七、前后端数据交互
+# 前后端数据交互
 
 dbfound 前后端以 json 格式数据进行交互。前台传过来的数据，统一以Context为载体，格式为Map - List<Map>树结构。
 
@@ -1257,58 +1129,4 @@ public ResponseObject test(Context context) throws Exception {
 <param name="status" dataType="varchar" />
 <param name="role_id" dataType="number" sourcePath="param.GridData[0].role_id" />
 <param name="user_id" dataType="number" scope="session" />
-```
-
-# 八、model的调用API
-
-    框架提供了两种调用model文件的方式，一种是http，另外一种的javaapi；在讲api之前，我们先说明下三个重要的参数：modelName、queryName和executeName；我们通过modelName+queryName定位一个query服务，通过modelName+executeName定位一个execute服务；
-
-    当一个user.xml放在classpath/model目录下时，它的modelName就是user； 当一个function.xml放在classpath/model/sys目录下面时，它的modelName就是sys/function；
-
-    queryName和executeName在xml文件中指定；比如<query name="listAll"> 那他的queryName就是 listAll；modelName原理一样；一个model文件中，我们允许一个无名的query和execute；
-
-    http请求方式：
-
-        [http://localhost:8080/user.query](http://localhost:8080/user.query) modelName是user，queryName为缺省；
-
-        [http://localhost:8080/user.query!listAll](http://localhost:8080/user.query!listAll) 时queryName为!后面的内容，即listAll；
-
-        [http://localhost:8080/user.execute](http://localhost:8080/user.execute) modelName是user，executeName为缺省；
-
-        [http://localhost:8080/user.execute!add](http://localhost:8080/user.execute!add) executeName为add；
-
-    javaapi方式：
-
-```java
-@Service
-public class TestService {
-	
-	@Autowired
-	ModelExecutor modelExecutor;
-	
-	public Object query(Context context) {
-		Object object = null;
-		object = modelExecutor.queryList(context, "user", null); //modelName=user  queryName为缺省 返回数据list<map>
-		object = modelExecutor.queryList(context, "user", "listAll"); //modelName=user  queryName为listAll
-		object = modelExecutor.queryList(context, "user", "listAll", User.class); //modelName=user  queryName为listAll 返回List<User>
-		
-		object = modelExecutor.queryOne(context, "user", "listAll"); //modelName=user  queryName为listAll 返回 Map
-		object = modelExecutor.queryOne(context, "user", "listAll", User.class); //modelName=user  queryName为listAll 返回 User
-		
-		object = modelExecutor.query(context, "user", "listAll"); //modelName=user  queryName为listAll 返回QueryResponseObejct带总行数
-		object = modelExecutor.query(context, "user", "listAll", User.class); //modelName=user  queryName为listAll 返回QueryResponseObejct<User>带总行数
-		
-		return object;
-	}
-	
-	@Transactional
-	public void save(Context context) {
-		modelExecutor.execute(context, "user", null); //modelName=user  executeName为缺省
-		modelExecutor.execute(context, "user", "update"); //modelName=user  executeName为update
-		
-		//context保存userlist到param.userList; context.setParamData("userList", list);
-		modelExecutor.batchExecute(context, "user", "update","param.userList");  //modelName=user  executeName为update 数据执行路径为param.userList
-	}
-
-}
 ```
