@@ -39,7 +39,7 @@
 | value | 指定默认值 |   |
 | autoCookie | 是否将参数放入到 cookie 中 | true、false |
 | autoSession | 是否将参数放入到 session 中 | true、false |
-| emptyAsNull | 空值设置为 null，默认开启 | true、false |
+| emptyAsNull | 空字符串当成null处理，默认开启 | true、false |
 | ioType | 声明是输入，还是输出参数| out、in、both |
 | UUID | 是否 UUID | true、false |
 | innerPath | collection 类型的内部取值路径 |   |
@@ -105,16 +105,16 @@
 | innerPath | collection 类型的内部取值路径 |
 
 ```xml
-	<query>
-		<sql>
-			SELECT *
-			FROM sys_logger
-			#WHERE_CLAUSE#
-		</sql>
-		<filter name="type_0" condition="${type} = 0" express="(type = 0 or type is null)"/>
-		<filter name="type_1" dataType="number" express="type = ${@type}"/>
-		<filter name="user_list" dataType="collection" innerPath="user_id" express="user_id in (${@user_list})"/>
-	</query>
+<query>
+	<sql>
+		SELECT *
+		FROM sys_logger
+		#WHERE_CLAUSE#
+	</sql>
+	<filter name="type_0" condition="${type} = 0" express="(type = 0 or type is null)"/>
+	<filter name="type_1" dataType="number" express="type = ${@type}"/>
+	<filter name="user_list" dataType="collection" innerPath="user_id" express="user_id in (${@user_list})"/>
+</query>
 ```
 
 ## verifier 标签
