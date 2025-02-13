@@ -972,17 +972,14 @@ dbfound 前后端以 json 格式数据进行交互。前台传过来的数据，
 
 “/” 为根，下挂六大数据存储分区：
 
-1、param （对应前台传过来的参数） 。
-
-2、request （对应 http request 中设置的属性） 。
-
-3、session （对应 http session 中设置的属性） 。
-
-4、outParam （对应 dbfound Model中的 out 参数，将其返回到客户端） 。
-
-5、cookie （对应 http cookie中的参数，dbfound2.4.2起 支持） 。
-
-6、header （对应 http header中的参数，dbfound2.4.2起 支持） 。
+| 分区 | 说明 |
+| --- | --- |
+| param | 对应前台传过来的参数 |
+| request | 对应 http request 中设置的属性 |
+| session | 对应 http session 中设置的属性 |
+| outParam | 对应 dbfound Model中的 out 参数，将其返回到客户端 |
+| cookie | 对应 http cookie中的参数，dbfound2.4.2起支持 |
+| header | 对应 http header中的参数，dbfound2.4.2起支持 |
 
 案例说明：
 
