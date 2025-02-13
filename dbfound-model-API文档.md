@@ -237,24 +237,24 @@
 | adapter | ExecuteAdapter的全包名类路径，可以配置多个，用换行符或逗号分隔|
 
 ```xml
-	<execute name="add">
-		<param name="username" dataType="varchar" sourcePath="request.user.username"/>
-		<sqls>
-			<collisionSql where="EXISTS (select 1 from sys_conf where name = ${@name})" message="配置 #{@name} 已经存在"/>
-            		<executeSql>
-				insert into sys_conf (
-                                    name,
-                                    value,
-                                    created_by
-                                    create_time)
-                             	values (
-                               	 	${@name},
-					${@value},
-					${@username},
-					now())
-            		</executeSql>
-		</sqls>
-	</execute>
+<execute name="add">
+	<param name="username" dataType="varchar" sourcePath="request.user.username"/>
+	<sqls>
+		<collisionSql where="EXISTS (select 1 from sys_conf where name = ${@name})" message="配置 #{@name} 已经存在"/>
+            	<executeSql>
+			insert into sys_conf (
+                              name,
+                              value,
+                              created_by
+                              create_time)
+                          values (
+                              ${@name},
+		              ${@value},
+			      ${@username},
+			      now())
+            	</executeSql>
+	</sqls>
+</execute>
 ```
 
 ***子标签***
@@ -292,16 +292,16 @@
 | code | CollisionException 中的 code 内容|
 
 ```xml
-	<execute name="add">
-		<param name="username" dataType="varchar" sourcePath="request.user.username"/>
-		<sqls>
-			<collisionSql where="isNull(${@value}) or isNull(${@name})" message="参数不允许为空"/>
-			<collisionSql where="EXISTS (select 1 from sys_conf where name = ${@name})" message="配置 #{@name} 已经存在"/>
-                        <executeSql>
-                             insert into ...
-                        </executeSql>
-		</sqls>
-	</execute>
+<execute name="add">
+	<param name="username" dataType="varchar" sourcePath="request.user.username"/>
+	<sqls>
+		<collisionSql where="isNull(${@value}) or isNull(${@name})" message="参数不允许为空"/>
+		<collisionSql where="EXISTS (select 1 from sys_conf where name = ${@name})" message="配置 #{@name} 已经存在"/>
+                <executeSql>
+                      insert into ...
+                </executeSql>
+	</sqls>
+</execute>
 ```
 
 ## executeSql 标签
@@ -391,10 +391,10 @@
 ```xml
     <execute name="copyUserConfig">
         <sqls>
-            <batchSql cursor="select prod_id from adm_user_prod_config where user_id = ${@copy_user_id}" cursorRootPath="cursorList">
+            <batchSql sourcePath="param.users" >
                 <executeSql>
                     insert into adm_user_prod_config(user_id, prod_id)
-                    values (${@user_id}, ${@prod\_id})
+                    values (${@user_id}, ${@prod_id})
 		</executeSql>
             </batchSql>
         </sqls>
@@ -419,8 +419,7 @@
 
 ## sqls -> caseSql、whenSql、otherwiseSql 标签
 
--   当 whenSql 标签中 when 属性中的判断条件生效时，会执行 whenSql 内的代码
-    
+-   当 whenSql 标签中 when 属性中的判断条件生效时，会执行 whenSql 内的代码 
 -   当 when 条件没有命中时，执行 otherwiseSql 中的代码
 -   caseSql 用于包裹一个 whenSql、otherwiseSql 标签组合，可以省略
 
@@ -433,7 +432,6 @@
     </sqls>
 </execute>
 
-
 <execute name="whenOtherwise">
     <sqls>
         <whenSql when="${@flag} = 1">
@@ -444,8 +442,6 @@
         </otherwiseSql>
     </sqls>
 </execute>
-
-
 
 <execute name="caseWhen">
     <sqls>
