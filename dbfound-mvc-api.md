@@ -1,11 +1,12 @@
 # dbfound mvc api
 
+## 1、介绍
 - 非springBoot项目，采用纯dbfound进行接口发布，spring项目建议使用dbfound-spring-boot-starter
 - ActionController：dbound mvc controller 层接口，定义 controller 需实现此接口
 - ActionMapping：用于设置映射路径的注解
 - ActionTransactional：用于开启事务的注解
 
-2、我们再mvc中配置一个响应的control类，这里我们需要是编写这个类：
+## 2、我们再mvc中配置一个响应的control类，这里我们需要是编写这个类：
 
 ```java
 
@@ -27,7 +28,7 @@ public class RoleControl implements ActionController {
 }
 ```
 
-3、编写model文件sys/role
+## 3、编写model文件sys/role
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -72,7 +73,7 @@ public class RoleControl implements ActionController {
 </model>
 ```
 
-4、到这里整个程序就完成了，我们再浏览器输入.do的请求地址 就可以访问对应的java类了。
+## 4、到这里整个程序就完成了，我们再浏览器输入.do的请求地址 就可以访问对应的java类了。
 
 **sys/role 为mvc中配置的拦截路径。.do为拦截关键字。！后面的为方法名。**
 
