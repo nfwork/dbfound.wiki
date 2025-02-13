@@ -1,4 +1,4 @@
-# dbfound mvc
+# dbfound mvc api
 
 - 非springBoot项目，采用纯dbfound进行接口发布，spring项目建议使用dbfound-spring-boot-starter
 - ActionController：dbound mvc controller 层接口，定义 controller 需实现此接口
