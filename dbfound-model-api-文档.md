@@ -274,7 +274,8 @@
 | execute | 执行指定的 execute 标签 |
 | java | 执行 Java 代码 |
 | whenSql | 当 when 属性中的判断条件生效时，执行的子标签 |
-| otherwiseSql | 当 whenSql 标签没有生效时，执行的子标签，需配合 whenSql 使用
+| otherwiseSql | 当 whenSql 标签没有生效时，执行的子标签，需配合 whenSql 使用 |
+| excelReader | 读取excel数据，并将数据放入到context中 |
 
 
 ## collisionSql 标签
@@ -395,6 +396,35 @@
             </batchSql>
         </sqls>
     </execute>
+```
+
+
+## ExcelReader 标签
+
+-   读取excel文件数据，支持xls、xlsx、csv格式文件
+
+| 属性 | 说明 |
+| --- | --- |
+| sourceParam | 读取excel文件的参数名 |
+| rootPath | 数据读取后放入context的位置 |
+| requiredDataType | 返回的数据格式 list 或者 map，为list的情况返回一个List<List<Map<String,Object>>，map返回一个HashMap，key为sheet名字，每个sheet数据为value |
+
+```xml
+<execute name="import">
+	<param name="add_num" dataType="number" ioType="out" />
+	<param name="users_file" dataType="file" />
+	<sqls>
+		<excelReader sourceParam="users_file" rootPath="users"/>
+		<batchExecuteSql sourcePath="users[0]" affectedCountParam="add_num">
+			insert ignore into user
+				(user_code, user_name, password, create_date)
+			values
+			#BATCH_TEMPLATE_BEGIN#
+				(${@用户账号}, ${@用户昵称}, 1, now())
+			#BATCH_TEMPLATE_END#
+		</batchExecuteSql>
+	</sqls>
+</execute>
 ```
 
 ## sqls -> query 、execute、java 标签
