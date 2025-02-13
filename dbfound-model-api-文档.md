@@ -402,6 +402,7 @@
 ## ExcelReader 标签
 
 -   读取excel文件数据，支持xls、xlsx、csv格式文件
+-   excel第一行为表头，支持中文，每一个sheet读取后转化为一个 List<Map<String,Object>>
 
 | 属性 | 说明 |
 | --- | --- |
