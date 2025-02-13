@@ -73,6 +73,7 @@ public class RoleControl implements ActionController {
 ```
 
 4、到这里整个程序就完成了，我们再浏览器输入.do的请求地址 就可以访问对应的java类了。
+
 **sys/role 为mvc中配置的拦截路径。.do为拦截关键字。！后面的为方法名。**
 
 ![](http://static.oschina.net/uploads/space/2014/0929/143115_gtoh_448179.jpg)
