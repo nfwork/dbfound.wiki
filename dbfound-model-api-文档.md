@@ -276,6 +276,8 @@
 | whenSql | 当 when 属性中的判断条件生效时，执行的子标签 |
 | otherwiseSql | 当 whenSql 标签没有生效时，执行的子标签，需配合 whenSql 使用 |
 | excelReader | 读取excel数据，并将数据放入到context中 |
+| printContext | 打印当前context中的所有数据 |
+| setContextData | 设置数据到context中  |
 
 
 ## collisionSql 标签
