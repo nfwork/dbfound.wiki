@@ -27,10 +27,11 @@
 
 
 ## param 标签
--   param 标签可以作为 SQL 的参数使用
--   param 可以声明在model中作为全局参数，也可以声明在具体的query或execute中作为内部参数
--   取值有两种方式 ${@paramName} 和 #{@paramName}。前者为动态设值，后者为静态设值
--   集合参数为一组参数集合，对应数据类型为数组或List，一般用于 user\_id in (${@user\_ids}) 或 select #{@fields} from user
+- param 标签可以作为 SQL 的参数使用
+- param 可以声明在model中作为全局参数，也可以声明在具体的query或execute中作为内部参数
+- 取值有两种方式 ${@paramName} 和 #{@paramName}。前者为动态设值，后者为静态设值
+- 集合参数对应数据类型为数组或List，一般用于 user\_id in (${@user\_ids}) 或 select #{@fields} from user
+- 常规参数一般不需要声明，除非有特殊要求，比如取值不是从默认的param取，而是从session；又如参数是out参数，需要用来接受executeSql生成的主键id等
 
 | 属性 | 说明 | 取值范围 |
 | --- | --- | --- |
