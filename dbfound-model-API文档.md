@@ -64,18 +64,18 @@
 | queryTimeout | 查询超时秒数 |
 
 ```xml
-	<query pagerSize="10">
-		<param name="sort"/>
-		<sql>
-			SELECT *
-			FROM sys_user
-			#WHERE_CLAUSE#
-			<sqlPart type="if" sourcePath="sort">
-				order by #{@sort}
-			</sqlPart>
-		</sql>
-		<filter name="user\_id" express="user\_id = ${@user_id}"/>
-	</query>
+ <query pagerSize="10">
+     <param name="sort"/>
+	 <sql>
+		SELECT *
+		  FROM sys_user
+		 #WHERE_CLAUSE#
+		 <sqlPart type="if" sourcePath="sort">
+			order by #{@sort}
+		 </sqlPart>
+	 </sql>
+	 <filter name="user_id" express="user_id = ${@user_id}"/>
+ </query>
 ```
 
 ***子标签***
