@@ -168,3 +168,103 @@ public class UserQueryAdapter implements MapQueryAdapter {
  
 }
 ```
+
+## ExecuteAdapter
+| 修饰符和类型 | 方法 | 描述 |
+| --- | --- | --- |
+| default void | beforeExecute(Context context,<br>Map&lt;String, Param&gt; params) | execute sql 执行前调用 |
+| default void | afterExecute(Context context,<br>Map&lt;String, Param&gt; params) | execute sql 执行后调用 |
+
+**场景介绍**
+- adapter 和 sql 执行在同一个事物中
+
+```java
+@Component
+public class ConfigUpdateAdapter implements ExecuteAdapter {
+ 
+    @Autowired
+    private ModelExecutor modelExecutor;
+ 
+    @Override
+    public void beforeExecute(Context context, Map<String, Param> params) {
+        GuildConfig query = modelExecutor.query("/user/guild", "findByUserId", ImmutableMap.of("user_id", params.get("user_id").getValue()), GuildConfig.class).get();
+        context.request.setAttribute("oldEnableValue", query.getEnable());
+    }
+    @Override
+    public void afterExecute(Context context, Map<String, Param> params) {
+        Integer userId = params.get("user_id").getIntValue();
+        GuildConfig query = modelExecutor.query("/user/guild", "findByUserId", ImmutableMap.of("user_id", userId), GuildConfig.class).get();
+        Boolean enable = query.getEnable();
+        Object oldEnableValue = context.request.getAttribute("oldEnableValue");
+        if (enable && Objects.equals(oldEnableValue, false)) {
+            // 由禁用 改为 启用
+            // ...
+        } else if (!enable && Objects.equals(oldEnableValue, true)) {
+            // 由启用 改为 禁用
+            // ...
+        }
+    }
+}
+```
+
+## MapQueryAdapter 和 ObjectQueryAdapter
+- 继承 QueryAdapter，默认设置 QueryResponseObject 类型为 Map 或 Object
+
+
+## ExcelWriter
+
+| 修饰符和类型 | 方法 | 描述 |
+| --- | --- | --- |
+| public static void | excelExport(Context context,<br>String modelName,<br>String queryName) | 导出 Excel，context 需设置 param.columns 属性，<br>类型为 ExcelColumn 数组 |
+| public static void | setExportFilename(Context context,<br>String filename) | 设置这个 context 导出的文件名，<br>该文件名会设置到响应头 Content-Disposition 中 |
+| public static void | excelExport(Context context,<br>List&lt;?&gt; dataList,<br>List&lt;ExcelColumn&gt; columns) | 导出 Excel，自定义数据和表头 |
+
+**介绍**
+```java
+static final ExcelColumn COLUMN1 = new ExcelColumn("user_id", "用户ID", 180);
+static final ExcelColumn COLUMN2 = new ExcelColumn("name", "用户名", 180);
+static final ExcelColumn COLUMN3 = new ExcelColumn("status", "用户状态", 160);
+static final ExcelColumn COLUMN4 = new ExcelColumn("create_time", "创建时间", 180);
+static final List<ExcelColumn> EXCEL_COLUMNS = Lists.newArrayList(COLUMN1, COLUMN2, COLUMN3, COLUMN4);
+ 
+static {
+    // 字段映射
+    COLUMN3.setMapper(ImmutableMap.of("1", "正常", "0", "注销"));
+    // 设置格式
+    COLUMN4.setFormat("yyyy-MM-dd");
+}
+ 
+public void export(Context context) throws Exception {
+    List<Map<String, Object>> result = ModelEngine.query(context, "user/user", "excel", false).getDatas();
+    ExcelWriter.excelExport(context, result, EXCEL_COLUMNS);
+}
+```
+
+## ExcelReader
+
+| 修饰符和类型 | 方法 | 描述 |
+| --- | --- | --- |
+| public static List&lt;List&lt;Map&lt;String, Object&gt;&gt;&gt; | readExcel(InputStream input,<br>String type) | 读取输入的 excel 文件，<br>支持格式：xls、xlsx、csv |
+| public static Map&lt;String, List&lt;Map&lt;String, Object&gt;&gt;&gt; | readExcelForMap(InputStream input,<br>String type) | 读取为 Map 格式 |
+
+## ExcelColumn
+| 修饰符和类型 | Field | 描述 |
+| --- | --- | --- |
+| private String | name | 映射的字段名 |
+| private String | title | 表头 |
+| private Integer | width | 列宽，默认 100 |
+| private Map&lt;String,Object&gt; | mapper | 字段值和展示内容的映射，如果值中包含逗号，自动按逗号分隔再匹配 |
+| private String | format | 格式 |
+
+## TransactionUtil
+- 一般用于非springboot项目的事务管理，特殊情况下不能使用注解的情况下可以使用
+```java
+TransactionUtil.executeWithoutResult(context, () -> {
+    ResponseObject res = ModelEngine.execute(context, "table/table_1", "add");
+    // 获取自增 ID
+    Integer id = Integer.parseInt(res.getOutParam().get("id").toString());
+    Table2Entity entity = new Table2Entity(id);
+    ModelEngine.execute("table/table_2", "add", entity);
+});
+```
+
