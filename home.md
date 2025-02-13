@@ -76,5 +76,8 @@ https://github.com/nfwork/dbfound/wiki/dbfound-java-api
 ## dbfound mvc api 文档
 https://github.com/nfwork/dbfound/wiki/dbfound-mvc-api
 
+## dbfound 环境搭建
+https://github.com/nfwork/dbfound/wiki/dbfound-environment-setup
+
 ## dbfound example 使用案列
 https://github.com/nfwork/dbfound/wiki/dbfound-model-example
