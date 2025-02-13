@@ -378,6 +378,7 @@
 
 -   批量执行，数据集可以是参数，也可以从数据库查询
 -   sourcePath 和 cursor 不能同时为空
+-   batchSql下可以嵌入executeSql、collisionSql等，如逐行对参数进行insert插入，或是逐行对数据格式进行校验
 
 | 属性 | 说明 |
 | --- | --- |
@@ -391,6 +392,8 @@
     <execute name="copyUserConfig">
         <sqls>
             <batchSql sourcePath="param.users" >
+                <collisionSql where="${@user_id} is null" message="user_id不能为空" />
+		<collisionSql where="exists (select 1 from adm_user_prod_config where user_id = ${@user_id} and prod_id = ${@prod_id})" message="数据已经存在" />
                 <executeSql>
                     insert into adm_user_prod_config(user_id, prod_id)
                     values (${@user_id}, ${@prod_id})
