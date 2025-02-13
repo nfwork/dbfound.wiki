@@ -2,7 +2,7 @@
 
     如互联网行业，管理后台具有一些明显的特点，1、系统多；2、系统小；3、开发周期短，上线快，4、需求变化快。为了满足这些个性化的要求，我们需要一套快速应用开发平台，来满足这些快速迭代需求。
 
-    dbfound是笔者在2011年开始起草的一个持久层框架，2012年发布1.0版本，在googlecode开源；2015年迁移到github；目前最新版本3.3.6。
+    dbfound是笔者在2011年开始起草的一个持久层框架，2012年发布1.0版本，在googlecode开源；2015年迁移到github；目前最新版本3.6.0。
 
     框架最初的想法是提供一个容器，把sql以xml载体，部署运行在容器中，就可以对外提供curd等接口服务；这就是dbfound的起源；dbfound为快捷而生。
 
@@ -16,7 +16,8 @@
 
 ```xml
 <?xml version="2.0" encoding="UTF-8"?>
-<model xmlns="http://dbfound.googlecode.com/model" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://dbfound.googlecode.com/model https://dbfound.googlecode.com/svn/tags/v2/model.xsd">
+<model xmlns="http://dbfound.googlecode.com/model" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+xsi:schemaLocation="http://dbfound.googlecode.com/model https://raw.githubusercontent.com/nfwork/dbfound/master/tags/model.xsd">
     <query>
         <sql>
             SELECT
@@ -62,6 +63,15 @@
     "totalCounts": 1
 }
 ```
+
+## dbfound model api
+https://github.com/nfwork/dbfound/wiki/dbfound-model-api
+
+## dbfound ui api
+https://github.com/nfwork/dbfound/wiki/dbfound-ui-api
+
+## dbfound mvc api
+https://github.com/nfwork/dbfound/wiki/dbfound-mvc-api
 
 ## 更多案列
 https://github.com/nfwork/dbfound/wiki/dbfound%E5%90%8E%E7%AB%AFapi%E6%8E%A5%E5%8F%A3%E5%BC%80%E5%8F%91%E5%AE%9E%E6%88%98%E6%A1%88%E4%BE%8B
