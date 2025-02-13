@@ -41,7 +41,8 @@ function userGrid.getSelectionsModifiedData(returnJson);//选中并且修改的
 
 ** 属 性：**
 
-| 名称 | 描述 |
+| 属性 | 说明 |
+| --- | --- |
 | id | 声明一个 grid 对象，全局唯一 |
 | model | 绑定后台逻辑运算的 model 文件，如 sys/user；|
 | autoQuery | 自动查询；|
