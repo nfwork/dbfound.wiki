@@ -1,43 +1,22 @@
-# 前言
+# dbfound mvc
 
-        dbfound的设计思想是简易平台，所以dbfound尽量简化了系统的架构体系。很多情况下我们看到的dbfound是一个两层架构的系统（view+model）。
-
-        dbfound model我们可以在浏览器中直接调用，加上model里面实现了一些简单的逻辑标签，在很多简单的业务场景下两层结构已经可以满足我们的需求。之前我写过几个系统都是一行Java没有就完成的真个系统的开发。
-
-        但真正用于大型应用开发时，一些复杂的业务场景下，两层架构还是有些力不从心的，这里就需要引入control层了，如果是springboot项目，我们使用springmvc即可；对于非spring的web项目，那就要使用到dbfound-mvc了；
-
-        这里给大家介绍一下dbfound-mvc，如何使用。
-
-# dbfound mvc的搭建与配置
-
-1、将dbfound-mvc.xml放入到classpath下面和dbfound-conf.xml一起，内容如下：
-
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<dbfound-mvc xmlns="http://dbfound.googlecode.com/mvc" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xsi:schemaLocation="http://dbfound.googlecode.com/mvc http://dbfound.googlecode.com/svn/tags/v2/mvc.xsd">
-
-	<action name="sys/role" class="com.nfwork.demo.sys.RoleControl" />
-	
-</dbfound-mvc>
-```
+- 非springBoot项目，采用纯dbfound进行接口发布，spring项目建议使用dbfound-spring-boot-starter
+- ActionController：dbound mvc controller 层接口，定义 controller 需实现此接口
+- ActionMapping：用于设置映射路径的注解
+- ActionTransactional：用于开启事务的注解
 
 2、我们再mvc中配置一个响应的control类，这里我们需要是编写这个类：
 
 ```java
-package com.nfwork.demo.sys;
 
-import com.nfwork.dbfound.core.Context;
-import com.nfwork.dbfound.dto.ResponseObject;
-import com.nfwork.dbfound.model.ModelEngine;
-import com.nfwork.dbfound.web.base.BaseControl;
-
-public class RoleControl implements BaseControl {
+@ActionMapping("sys/role")
+public class RoleControl implements ActionController {
 
 	public ResponseObject query(Context context) throws Exception {
 		return ModelEngine.query(context, "sys/role", null);
 	}
 	
+	@ActionTransactional
 	public ResponseObject delete(Context context) throws Exception {
 		return ModelEngine.batchExecute(context, "sys/role", "delete");
 	}
@@ -52,7 +31,9 @@ public class RoleControl implements BaseControl {
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<model xmlns="http://dbfound.googlecode.com/model" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://dbfound.googlecode.com/model http://dbfound.googlecode.com/svn/tags/v2/model.xsd">
+<model xmlns="http://dbfound.googlecode.com/model" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+       xsi:schemaLocation="http://dbfound.googlecode.com/model https://raw.githubusercontent.com/nfwork/dbfound/master/tags/model.xsd">
+
 	<query pagerSize="10">
 		<sql>
 		  <![CDATA[
