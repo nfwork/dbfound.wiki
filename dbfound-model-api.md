@@ -1,6 +1,6 @@
 ## model调用方式
 - 可使用http接口直接调用model内的query和execute对象，快速暴露http rest api接口
-- 比如名为user.xml的model文件，放在model根目录的sys目录下，那model_name为sys/user; model中有一个匿名的query对象，那么使用http://localhost:8080/sys/user.query就额可以调用该接口，如果model内有多个query对象，则采用不同的命名，如name=“list”，那么api地址为 http://localhost:8080/sys/user.query!list
+- 比如名为user.xml的model文件，放在model根目录的sys目录下，那model_name为sys/user; model中有一个匿名的query对象，那么使用http://localhost:8080/sys/user.query 就额可以调用该接口，如果model内有多个query对象，则采用不同的命名，如name=“list”，那么api地址为 http://localhost:8080/sys/user.query!list
 - execute调用地址与query类似，如果有一个name=“add”的execute对象，那么api地址为 http://localhost:8080/sys/user.execute!add
 
 ## model 标签
