@@ -206,6 +206,7 @@ function viewForm.clear(); //清空 formPanel
 function $D.setFieldReadOnly(filedId, status); //设置字段是否只读
 ```
 
+**form属性**
 | 属性 | 说明 |
 | --- | --- |
 |id |声明一个 form对象，全局唯一；|
@@ -215,7 +216,7 @@ function $D.setFieldReadOnly(filedId, status); //设置字段是否只读
 | width | 宽度，不设置时 自适应；|
 | height | 高度；|
 
-**Form子标签field属性**
+**field属性**
 | 属性 | 说明 |
 |:--|:--|
 | name | 对应后台取值名称 |
@@ -241,80 +242,18 @@ function $D.setFieldReadOnly(filedId, status); //设置字段是否只读
 | allowNegative | 是否允许为负数，对 numberfield 生效 |
 | vtype | 校验类型 dbfound 内置五种类型。课根据 Ext 接口自定义。<br>1. alpha - 只能输入字母，无法输入其他（如数字，特殊符号等）<br>2. alphanum - 只能输入字母和数字，无法输入其他<br>3. email - email验证，要求的格式是"usc@sina.com"<br>4. url - url格式验证，要求的格式是http://www.sina.com<br>5. ip - ip 地址 |
 
+**formButton属性**
+| 属性 | 说明 |
+| --- | --- |
+| id | 唯一标示 |
+| title | 对应显示文本 |
+| disabled | 是否失效 |
+| action | 服务器响应 url |
+| icon | 对应图标 |
+| beforeAction | 响应之前调用的 js 函数，return true 继续执行 |
+| afterAction | 响应之后调用的 js 函数 |
 
-
-**field属性**：id：唯一标示；
-
-            name：对应后台取值名称；
-
-            prompt：对应文本描述；
-
-            width：对应宽度，px 为单位；
-
-            anchor：对应宽度百分比，当没有设置 width 时生效。
-
-            editor：对应编辑器（combo，textfield，numberfield，datefield，
-
-            monthfield， datetimefield， htmleditor， textarea， password， file， checkbox， lov， lovcombo） ；
-
-            lovUrl：lov 对应的页面。
-
-            lovWidth：打开窗口宽度。
-
-            lovHeight：打开窗口高度。
-
-            hidden：是否为隐藏列；
-
-            hideLabel：是否为隐藏标签；
-
-            upper：是否输入大写 true 为大写，false 为不限制；
-
-            required：是否必须；
-
-            emptyText：为空时显示内容；
-
-            readOnly：是否只读；
-
-            options：下拉列表对应的数据集，editor 为 combo 时起效。
-
-            displayField：显示的列，editor 为 combo 时起效。
-
-            valueField：实际值，editor 为 combo 时起效。
-
-            hiddenField：隐藏字段，对应 combo 的实际值。
-
-            checkedValue：复选框选中时值是多少，默认为 Y。
-
-            allowDecimals：是否允许为小数，对 numberfield 生效。
-
-            allowNegative：是否允许为负数，对 numberfield 生效。
-
-            vtype: 校验类型 dbfound 内置五种类型。课根据 Ext 接口自定义。
-
-                    1.alpha //只能输入字母，无法输入其他（如数字，特殊符号等）
-
-                    2.alphanum//只能输入字母和数字，无法输入其他
-
-                    3.email//email验证，要求的格式是"usc@sina.com"
-
-                    4.url//url格式验证，要求的格式是http://www.sina.com
-
-                    5.ip //ip 地址
-
-**子标签：formButton 定义 form 下面的控制按钮。**
-
-**formButton**属性：id：唯一标示；
-
-                title：对应显示文本；
-
-                disabled：是否失效；
-
-                action：服务器响应 url；
-
-                icon：对应图标；
-
-                beforeAction：响应之前调用的 js 函数，return true 继续执行
-
+**beforeAction js代码示列**
 ```javascript
 function beforeAction(data,form,button){
     //data form中的数据
@@ -323,8 +262,7 @@ function beforeAction(data,form,button){
 }
 ```
 
-                afterAction：响应之后调用的 js 函数
-
+**afterAction js代码示列**             
 ```javascript
 function afterAction(res,data,form,button){
     //res服务器返回对象
@@ -408,29 +346,21 @@ function tree.getSelectedText(); //在有 checkbox 的情况下，得到选�
 function tree.getSelectedId(); //在有 checkbox 的情况下，得到选中节点 id。
 ```
 
-**treegrid属 性：**
-
-     id：声明一个 treegrid 对象，全局唯一；
-
-    autoQuery :自动查询；
-
-    queryForm：对应过滤的查询表单；
-
-    queryUrl：查询对应的服务器地址，优先级高于 model 的查询地址；
-
-    viewForm：行展示 form，展示一行记录；
-
-    title：对应标题；
-
-    height：高度；
-
-    width：宽度，不设置时 屏幕自适应；
-
-    idField：tree 的 node id；
-
-    parentField: tree node 的父节点 id；
-
-    showCheckBox：是否显示选择框，默认 false；
+**treegrid属性**
+| 属性 | 说明 |
+| --- | --- |
+| id | 声明一个 treegrid 对象，全局唯一 |
+| autoQuery | 自动查询 |
+| queryForm | 对应过滤的查询表单 |
+| queryUrl | 查询对应的服务器地址，优先级高于 model 的查询地址 |
+| viewForm | 行展示 form，展示一行记录 |
+| title | 对应标题 |
+| height | 高度 |
+| width | 宽度，不设置时屏幕自适应 |
+| idField | tree 的 node id |
+| parentField | tree node 的父节点 id |
+| showCheckBox | 是否显示选择框，默认 false |
+    
 
 ## 5 组件tabs
 
@@ -604,7 +534,8 @@ grid.getStore().on(“load”,function(){});
 
 具体对象对应的有那些事件，我们可以参照 extjs 官方文档。
 
-## 2.12 DBFound弹框
+
+## 12 DBFound弹框
 
 a、一般提示消息 $D.showMessage(message,fn);
 
@@ -750,11 +681,13 @@ div 混用，对应复杂的可以先用 div 布局好，然后填充。
 
 描 述：execute 标签用于 JSP 中调用 model 实体中定义的 execute 对象。
 
-属 性：modelName：调用那一个 model 文件
+**execute属性**
+| 属性 | 说明 |
+| --- | --- |
+| modelName | 调用那一个 model 文件 |
+| name | 调用 model 文件中的哪一个 execute 对象 |
+| sourcePath | 取数据的路径 |
 
-Name：调用 model 文件中的哪一个 execute 对象
-
-sourcePath：取数据的路径
 
 ## 2 query 标签
 
@@ -764,13 +697,14 @@ sourcePath：取数据的路径
 
 描 述：query 标签用于 JSP 中调用 model 实体中定义的 query 对象。
 
-属 性：modelName：调用那一个 model 文件
+**query属性**
+| 属性 | 说明 |
+| --- | --- |
+| modelName | 调用那一个 model 文件 |
+| name | 调用 model 文件中的哪一个 query 对象 |
+| rootPath | 取存储数据结构的路径 |
+| sourcePath | 读取数据参数的路径 |
 
-        name：调用 model 文件中的哪一个 query 对象
-
-        rootPath：取存储数据结构的路径
-
-        sourcePath：读取数据参数的路径
 
 ## 3 batchExecute 标签
 
@@ -780,11 +714,13 @@ sourcePath：取数据的路径
 
 描 述：batchExecute 标签用于 JSP 中批量执行 model 实体中定义的 execute 对象。
 
-属 性：modelName：调用那一个 model 文件；
+**属性**
+| 属性 | 说明 |
+| --- | --- |
+| modelName | 调用那一个 model 文件 |
+| name | 调用 model 文件中的哪一个 execute 对象。<br>当 name 不指定时根据每一行的"_status"状态判断调用：<br>- NEW：调用 add<br>- OLD：调用 update<br>- 未指定状态：调用 addOrUpdate |
+| sourcePath | 读取数据参数的路径 |
 
-          name：调用 model 文件中的哪一个 execute 对象，当 name 不指定时根据每一行的"_status"状态为判断调用那个 execute 对象，NEW 调用 add, OLD 调用 update,没有指定状态位时调用 addOrUpdate；
-
-         sourcePath：读取数据参数的路径；
 
 ## 4 forward 标签
 
@@ -794,9 +730,12 @@ sourcePath：取数据的路径
 
 描 述：forward标签用于 JSP 中跳转到实体中定义的 query 对象。
 
-属 性：modelName：调用那一个 model 文件；
+**属性**
+| 属性 | 说明 |
+| --- | --- |
+| modelName | 调用那一个 model 文件 |
+| name | 调用 model 文件中的哪一个 query 对象 |
 
-          name：调用 model 文件中的哪一个 query 对象；
 
 ## 5 其它控制标签
 
@@ -815,6 +754,7 @@ dbfound 继承了 jstl 标签，并做了扩展 使其支持解析 json 数据�
 
 等等其它标签。
 
+# jsp控制标签
 
 ## 1、DBFound文件上传
 
@@ -875,11 +815,12 @@ uploadform.form.submit({
 
 fileSaveType 属性（db 保存到数据库、disk 保存到文件夹，默认 db） 。
 
-\_name, \_size , _type 根据上传的文件的param，dbfound自动分析得到。 如果上传的param的name为file。
+_name, _size , _type 根据上传的文件的param，dbfound自动分析得到。 如果上传的param的name为file。
 
-所以我们就可以根据 file\_name, file\_type, file_size 得到对应属性。
+所以我们就可以根据 file_name, file_type, file_size 得到对应属性。
 
 当 file 保存到文件夹时参数 file 的 value 为对应硬盘上保存的文件名称。
+
 
 ## 2 、DBFound 文件下载
 
