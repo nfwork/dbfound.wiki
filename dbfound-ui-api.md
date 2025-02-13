@@ -39,61 +39,38 @@ function userGrid.getModifiedData(returnJson);//发生修改的行记录，当�
 function userGrid.getSelectionsModifiedData(returnJson);//选中并且修改的记录，当参数为 true 时返回 Object 数组，false 返回 String 字符串
 ```
 
-**属 性：**
+** 属 性：**
 
-     id：声明一个 grid 对象，全局唯一；
+| 名称 | 描述 |
+| id | 声明一个 grid 对象，全局唯一 |
+| model | 绑定后台逻辑运算的 model 文件，如 sys/user；|
+| autoQuery | 自动查询；|
+|queryForm | 对应过滤的查询表单；|
+|isCellEditable | 判断单元格是否可以编辑， 对应 js 函数， 返回 true 可以编辑。 function isCellEditable(col, row,name,record) {//col 列号 row 行号 name 为列名 record 对应行记录} |
+| pagerSize | 每页显示多少行 |
+| queryUrl | 查询对应的服务器地址，优先级高于 model 的查询地址|
+| selectable | 是否可以行选择，默认为 true；|
+| singleSelect | 是否单行选择，默认 false |
+| forceFit | 列是否强制占满窗体，默认 true |
+| viewForm | 行展示 form，展示一行记录；|
+| title | 对应标题；|
+| navBar | 是否显示分页工具条，默认为 true |
+| rowNumber |是否显示行号，默认为 true |
+|  height | 高度；|
+| width | 宽度，不设置时 屏幕自适应；|
 
-    model：绑定后台逻辑运算的 model 文件，如 sys/user；
+‍** Grid子标签：gridButton 定义 grid 左上角的控制按钮。**‍
 
-    autoQuery :自动查询；
-
-    queryForm：对应过滤的查询表单；
-
-    isCellEditable： 判断单元格是否可以编辑， 对应 js 函数， 返回 true 可以编辑。
-
-    function isCellEditable(col, row,name,record) {//col 列号 row 行号 name 为列名 record 对应行记录}
-
-    pagerSize：每页显示多少行；
-
-    queryUrl：查询对应的服务器地址，优先级高于 model 的查询地址；
-
-    selectable：是否可以行选择，默认为 true；
-
-    singleSelect: 是否单行选择，默认 false
-
-    forceFit：列是否强制占满窗体，默认 true
-
-    viewForm：行展示 form，展示一行记录；
-
-    title：对应标题；
-
-    navBar: 是否显示分页工具条，默认为 true
-
-    rowNumber：是否显示行号，默认为 true
-
-    height：高度；
-
-    width：宽度，不设置时 屏幕自适应；
-
-‍**Grid子标签：gridButton 定义 grid 左上角的控制按钮。**‍
-
-**gridButton**属性：
-
-        id：唯一标示；
-
-        title：对应显示文本；
-
-        action：服务器响应 url；
-
-        disabled：是否失效；
-
-        showConfirm：弹出确认提示框的文本；
-
-        icon：对应图标；
-
-        type：用于系统内置类型，如：save，add，delete，excel
-
-        beforeAction：响应之前调用的 js 函数，return true 继续执行。
+**gridButton**
+|属性 | 描述|
+| id | 唯一标示；|
+| title |对应显示文本；|
+| action | 服务器响应 url；|
+| disabled | 是否失效；|
+|showConfirm| 弹出确认提示框的文本；|
+|icon | 对应图标；|
+|type | 用于系统内置类型，如：save，add，delete，excel |
+| beforeAction | 响应之前调用的 js 函数，return true 继续执行。
 
 ```javascript
 //type 为add
@@ -109,9 +86,8 @@ function beforeAction(records,grid,button){
    //grid 当前grid对象
    //button 当前点击的button对象
 }
-```
-
-    afterAction：响应之后调用的 js 函数，return true 继续执行
+``` |
+| afterAction | 响应之后调用的 js 函数，return true 继续执行 
 
 ```javascript
 
@@ -128,7 +104,7 @@ function afterAction(records,resObj,button){
    //resObj服务器反馈的ResponseObject对象
    //button 当前点击的button对象
 }
-```
+``` |
 
 **Grid子标签：column 定义 grid 对应的列。**
 
