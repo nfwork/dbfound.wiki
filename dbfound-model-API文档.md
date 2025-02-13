@@ -1,7 +1,3 @@
-![](https://wiki.3g.net.cn/plugins/servlet/confluence/placeholder/macro?definition=e3RvY30&locale=zh_CN&version=2)
-
-# 标签
-
 ## model 标签
 
 -   model 标签是 model 文件的根标签
