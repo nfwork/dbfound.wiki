@@ -77,4 +77,4 @@ https://github.com/nfwork/dbfound/wiki/dbfound-java-api
 https://github.com/nfwork/dbfound/wiki/dbfound-mvc-api
 
 ## 使用案列
-https://github.com/nfwork/dbfound/wiki/dbfound-example
+https://github.com/nfwork/dbfound/wiki/dbfound-model-example
