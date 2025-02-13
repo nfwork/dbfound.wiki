@@ -133,7 +133,7 @@ function afterAction(records,resObj,button){
 | allowDecimals | 允许为负数，对 numberfield 生效。|
 | allowNegative | 允许为小数，对 numberfield 生效。|
 | renderer | 渲染，调用 js 函数，返回显示的值. ```function(value, cellmeta, record, row, col, store){//value 对应的值，record 对应行记录} ```|
-| vtype | 校验类型 dbfound 内置五种类型。课根据 Ext 接口自定义。1.alpha //只能输入字母，无法输入其他（如数字，特殊符号等）； 2.alphanum//只能输入字母和数字，无法输入其他； 3.email//email验证，要求的格式是"usc@sina.com"； 4.url//url格式验证，要求的格式是http://www.sina.com; 5.ip //ip 地址
+| vtype | 校验类型 dbfound 内置五种类型。课根据 Ext 接口自定义。<br>1.alpha //只能输入字母，无法输入其他（如数字，特殊符号等）；<br> 2.alphanum//只能输入字母和数字，无法输入其他；<br> 3.email//email验证，要求的格式是"usc@sina.com"；<br> 4.url//url格式验证，要求的格式是http://www.sina.com; <br>5.ip //ip 地址
 
 
 ## 2 表单容器form
@@ -206,21 +206,42 @@ function viewForm.clear(); //清空 formPanel
 function $D.setFieldReadOnly(filedId, status); //设置字段是否只读
 ```
 
-**Form属 性： **
+| 属性 | 说明 |
+| --- | --- |
+|id |声明一个 form对象，全局唯一；|
+|labelWidth | 输入框说明文字宽度；|
+|title | 标题|
+|fileUpload | 是否文件上传 form；|
+| width | 宽度，不设置时 自适应；|
+| height | 高度；|
 
-    id：声明一个 form对象，全局唯一；
+**Form子标签field属性**
+| 属性 | 说明 |
+|:--|:--|
+| name | 对应后台取值名称 |
+| prompt | 对应文本描述 |
+| width | 对应宽度，px 为单位 |
+| anchor | 对应宽度百分比，当没有设置 width 时生效 |
+| editor | 对应编辑器（combo，textfield，numberfield，datefield，monthfield， datetimefield， htmleditor， textarea， password， file， checkbox， lov， lovcombo） |
+| lovUrl | lov 对应的页面 |
+| lovWidth | 打开窗口宽度 |
+| lovHeight | 打开窗口高度 |
+| hidden | 是否为隐藏列 |
+| hideLabel | 是否为隐藏标签 |
+| upper | 是否输入大写 true 为大写，false 为不限制 |
+| required | 是否必须 |
+| emptyText | 为空时显示内容 |
+| readOnly | 是否只读 |
+| options | 下拉列表对应的数据集，editor 为 combo 时起效 |
+| displayField | 显示的列，editor 为 combo 时起效 |
+| valueField | 实际值，editor 为 combo 时起效 |
+| hiddenField | 隐藏字段，对应 combo 的实际值 |
+| checkedValue | 复选框选中时值是多少，默认为 Y |
+| allowDecimals | 是否允许为小数，对 numberfield 生效 |
+| allowNegative | 是否允许为负数，对 numberfield 生效 |
+| vtype | 校验类型 dbfound 内置五种类型。课根据 Ext 接口自定义。<br>1. alpha - 只能输入字母，无法输入其他（如数字，特殊符号等）<br>2. alphanum - 只能输入字母和数字，无法输入其他<br>3. email - email验证，要求的格式是"usc@sina.com"<br>4. url - url格式验证，要求的格式是http://www.sina.com<br>5. ip - ip 地址 |
 
-    labelWidth: 输入框说明文字宽度；
 
-    title：标题；
-
-    fileUpload：是否文件上传 form；
-
-    width：宽度，不设置时 自适应；
-
-    height：高度；
-
-**Form子标签：field 定义 form对应的输入框。**
 
 **field属性**：id：唯一标示；
 
