@@ -78,6 +78,7 @@
 ## dbfound+springboot环境搭建
 
 - 首先我们说一下环境基本要求，jdk1.8或更高版本，运行环境tomcat8或更高版本、或其他servlet容器；
+- dbfound 3.x系列对应 springboot 2.x，dbfound 4.x系列对应springboot 3.x，使用时注意版本；
 - 在创建好maven项目后，首席引入dbfound-spring-boot-starter依赖，如下：
 
 ```xml
