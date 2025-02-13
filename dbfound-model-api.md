@@ -10,7 +10,7 @@
 
 | 属性 | 说明 |
 | --- | --- |
-| connectionProvide  | 可选属性，指定 model 文件的数据源，根据配置文件 dbfound.datasource.db*.provide-name 参数匹配 |
+| connectionProvide  | 可选属性，指定 model 文件的数据源，根据配置文件 dbfound.datasource.db*.provide-name 参数匹配。允许一个数据源不配置provide-name，作为默认数据库，则model文件不写connectionProvide的与之对应|
 | xmlns | 命名空间，固定值 http://dbfound.googlecode.com/model |
 
 ```xml
