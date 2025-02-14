@@ -108,7 +108,7 @@ function afterAction(records,resObj,button){
 }
 ``` 
 
-**gridButton属性**
+**column属性**
 | 属性 | 说明 |
 | --- | --- |
 | id |唯一标示；|
