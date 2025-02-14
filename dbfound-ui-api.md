@@ -23,8 +23,7 @@
 ```
 
     Grid效果预览：
-<img width="923" alt="image" src="https://github.com/user-attachments/assets/a8b559e0-e0a9-4bfb-8896-48c946f09ef4" />
-
+![](https://github.com/user-attachments/assets/a8b559e0-e0a9-4bfb-8896-48c946f09ef4)
 
     扩展Ext gridPanel对象函数：
 
