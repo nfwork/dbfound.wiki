@@ -119,4 +119,5 @@ dbfound:
 - 然后在web跟目录webapp下面放入DBFoundUI资源包（如果不使用dbfoundui，该步可以省去）；在claspath下面创建model文件夹，存放model文件；
 - 这样我们就完成了dbfound+springboot环境搭建；
 
-环境样例demo及源码请到 [https://github.com/nfwork/dbfound-springboot-demo](https://github.com/nfwork/dbfound-springboot-demo) 下载；
+环境样例demo及源码（含dbfoundui）请到 https://github.com/nfwork/dbfound-springboot-demo 下载；
+前后端分离，纯api项目请到 https://github.com/nfwork/dbfound-world 下载；
