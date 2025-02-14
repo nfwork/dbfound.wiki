@@ -192,7 +192,7 @@ function afterAction(records,resObj,button){
 ```
 
 Form效果预览：
-<img width="925" alt="image" src="https://github.com/user-attachments/assets/d2610d86-f958-400c-bb28-6f3a40186d62" />
+![](https://github.com/user-attachments/assets/d2610d86-f958-400c-bb28-6f3a40186d62)
 
 
 扩展对象函数：
@@ -330,7 +330,7 @@ treeGrid 继承 tree，对 grid 部分特性做了的相关实现。
 ```
 
 TreeGrid效果预览：
-<img width="924" alt="image" src="https://github.com/user-attachments/assets/b54e4d01-d2bb-4a5a-a256-d9dd8b7f90a2" />
+![](https://github.com/user-attachments/assets/b54e4d01-d2bb-4a5a-a256-d9dd8b7f90a2)
 
 
 扩展对象函数：
@@ -398,7 +398,7 @@ function tree.getSelectedId(); //在有 checkbox 的情况下，得到选中
 
 Tab预览效果：
 
-<img width="923" alt="image" src="https://github.com/user-attachments/assets/c3fa6314-5df2-45e4-a560-5e9eceda6d5d" />
+![](https://github.com/user-attachments/assets/c3fa6314-5df2-45e4-a560-5e9eceda6d5d)
 
 
 js函数扩展：
