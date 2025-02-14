@@ -16,8 +16,8 @@
 
 </dependencies>
 ```
-- 创建model文件夹，用于存放model xml文件
-- 然后在classpath下面 创建dbfound-conf.xml；
+- 在classpath下创建model文件夹，用于存放model xml文件
+- 然后在classpath下创建dbfound-conf.xml；
 - 配置文件dbfound-conf.xml内如如下：
 
 ```xml
