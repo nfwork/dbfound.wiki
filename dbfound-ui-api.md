@@ -23,9 +23,8 @@
 ```
 
     Grid效果预览：
-<img width="924" alt="image" src="https://github.com/user-attachments/assets/08770df8-788f-46cc-8d51-ba39f0cf7731" />
+<img width="923" alt="image" src="https://github.com/user-attachments/assets/a8b559e0-e0a9-4bfb-8896-48c946f09ef4" />
 
-![](http://static.oschina.net/uploads/space/2014/0929/093553_zCYP_448179.jpg)
 
     扩展Ext gridPanel对象函数：
 
@@ -194,8 +193,8 @@ function afterAction(records,resObj,button){
 ```
 
 Form效果预览：
+<img width="925" alt="image" src="https://github.com/user-attachments/assets/d2610d86-f958-400c-bb28-6f3a40186d62" />
 
-![](http://static.oschina.net/uploads/space/2014/0929/094019_2AuY_448179.jpg)
 
 扩展对象函数：
 
@@ -332,8 +331,8 @@ treeGrid 继承 tree，对 grid 部分特性做了的相关实现。
 ```
 
 TreeGrid效果预览：
+<img width="924" alt="image" src="https://github.com/user-attachments/assets/b54e4d01-d2bb-4a5a-a256-d9dd8b7f90a2" />
 
-![](http://static.oschina.net/uploads/space/2014/0929/094308_noDu_448179.jpg)
 
 扩展对象函数：
 
@@ -400,7 +399,8 @@ function tree.getSelectedId(); //在有 checkbox 的情况下，得到选中
 
 Tab预览效果：
 
-![](http://static.oschina.net/uploads/space/2014/0929/095445_wIVF_448179.jpg)
+<img width="923" alt="image" src="https://github.com/user-attachments/assets/c3fa6314-5df2-45e4-a560-5e9eceda6d5d" />
+
 
 js函数扩展：
 
