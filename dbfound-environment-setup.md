@@ -1,6 +1,8 @@
 
 ## dbfound环境搭建
 
+- 当前dbfound分两个大版本进行开发，dbfound 3.x系列对应javax-servlet，dbfound 4.x对应yakarta-servlet，下面都以javax为例子说明
+
 - 首先我们说一下环境基本要求，jdk1.8或更高版本，运行环境tomcat8或更高版本、或其他servlet容器；
 
 - 在创建好maven项目后，我们第一步就是要在pom.xml中引入dbfound依赖（非maven项目就自己把依赖jar导入到lib），因为web项目编译需要，我们也引入了servlet和jsp相关依赖；
