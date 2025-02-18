@@ -64,6 +64,12 @@ xsi:schemaLocation="http://dbfound.googlecode.com/model https://raw.githubuserc
 }
 ```
 
+## dbfound 环境搭建
+https://github.com/nfwork/dbfound/wiki/dbfound-environment-setup
+
+## dbfound 使用案列
+https://github.com/nfwork/dbfound/wiki/dbfound-example
+
 ## dbfound model api 文档
 https://github.com/nfwork/dbfound/wiki/dbfound-model-api
 
@@ -76,8 +82,3 @@ https://github.com/nfwork/dbfound/wiki/dbfound-java-api
 ## dbfound mvc api 文档
 https://github.com/nfwork/dbfound/wiki/dbfound-mvc-api
 
-## dbfound 环境搭建
-https://github.com/nfwork/dbfound/wiki/dbfound-environment-setup
-
-## dbfound 使用案列
-https://github.com/nfwork/dbfound/wiki/dbfound-example
