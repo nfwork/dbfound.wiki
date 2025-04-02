@@ -527,8 +527,8 @@ public class UserAdapter implements QueryAdapter<User> {
     "time_to"   : ""
   },
   "columns": [
-    {"name": "user_code","content": "用户编号", "width": 150},
-    {"name": "user_name","content": "用户名称", "width": 150}
+    {"name": "user_code","title": "用户编号", "width": 150},
+    {"name": "user_name","title": "用户名称", "width": 150}
   ]
 }
 ```
