@@ -6,8 +6,8 @@
 | --- | --- | --- |
 | public final HttpServletRequest | request | 请求 |
 | public final HttpServletResponse | response | 响应 |
-| private int | pagerSize | 查询的分页大小 |
-| private long | startWith | 查询的分页游标 |
+| private int | pageLimit | 查询的分页大小 |
+| private long | pageStart | 查询的分页游标 |
 | private final Map<String, Object> | rootDatas | 请求的所有类型参数 |
 | private Map<String, Object> | paramDatas | 请求 request 的 parameter 参数 |
 | private Map<String, Object> | requestDatas | 请求 request 的 attribute 参数 |
