@@ -1,4 +1,4 @@
-## Context类
+## Context
 - 用于定义上下文，参数传递，事务管理等
 
 **属性**
@@ -27,8 +27,23 @@
 | public Map<String, Object> | getDatas() | 获取rootDatas；<br>类似的方法还有：getParamDatas、getRequestDatas、getOutParamDatas、getSessionDatas、getCookieDatas、getHeaderDatas |
 | public void | setData(String name, Object object) | 设置参数到指定路径中；<br>类似的方法还有：setParamData、setOutParamData、setRequestData、setSessionData |
 | public void | addCookie(Param param) | 在请求响应中添加 cookie |
+| public Context | withParam("user_name", userName) | 设置单个参数 |
+| public Context | withBeanParam(user) | 使用javaBean构建context参数，将bean的属性逐一放入到context |
+| public Context | withMapParam(map) | 使用map构建context参数，将map所有的键值对放入到context |
+
 
 ```java
+//使用with方法构建Context（从3.6.2开始支持）
+Context context = new Context()
+        .withParam("user_code", userCode)
+        .withParam("user_name", userName)
+        .withBeanParam(user) //使用javaBean构建context参数，将bean的属性逐一放入到context
+        .withMapParam(map) //使用map构建context参数，将map所有的键值对放入到context
+        .withPageStart(start) //设置分页参数start
+        .withPageLimit(limit); //设置分页参数limit
+return modelExecutor.query(context, "user", "");
+
+
 // 从当前请求的 Context 中获取参数
 Object userId = context.getData("param.user_id");
 // 使用 getInt 转换类型
