@@ -262,6 +262,19 @@ public void export(Context context) throws Exception {
 | public static List&lt;List&lt;Map&lt;String, Object&gt;&gt;&gt; | readExcel(InputStream input,<br>String type) | 读取输入的 excel 文件，<br>支持格式：xls、xlsx、csv |
 | public static Map&lt;String, List&lt;Map&lt;String, Object&gt;&gt;&gt; | readExcelForMap(InputStream input,<br>String type) | 读取为 Map 格式 |
 
+```java
+    //3.6.3后执行定义columns配置，实现sql中不写中文获取参数，不配置column写法${@用户账号}，配置后${@user_code}
+    public ResponseObject importData(FilePart filePart) {
+        List<ExcelColumn> columns = Lists.newArrayList(
+                new ExcelColumn("user_code", "用户账号"),
+                new ExcelColumn("user_name", "用户昵称")
+        );
+        List<List<Map<String, Object>>> datas = ExcelReader.readExcel(filePart, columns);
+        Context context = new Context().withParam("userList", datas.get(0));
+        return modelExecutor.execute(context, "userExcel", "");
+    }
+```
+
 ## ExcelColumn
 | 修饰符和类型 | Field | 描述 |
 | --- | --- | --- |
