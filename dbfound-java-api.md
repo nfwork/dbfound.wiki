@@ -263,7 +263,7 @@ public void export(Context context) throws Exception {
 | public static Map&lt;String, List&lt;Map&lt;String, Object&gt;&gt;&gt; | readExcelForMap(InputStream input,<br>String type) | 读取为 Map 格式 |
 
 ```java
-    //3.6.3后执行定义columns配置，实现sql中不写中文获取参数，不配置column写法${@用户账号}，配置后${@user_code}
+    //3.6.3后支持定义columns配置，避免sql中需要写中文；不配置column时，需要写成 ${@用户账号} 获取参数，配置后 ${@user_code}
     public ResponseObject importData(FilePart filePart) {
         List<ExcelColumn> columns = Lists.newArrayList(
                 new ExcelColumn("user_code", "用户账号"),
