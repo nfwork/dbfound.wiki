@@ -87,7 +87,7 @@
 
 -   用于定义 sql 中的过滤条件
 -   filter是否生效有三种情况，第一种：没有指定condition的情况下，如果param根据name在context里面有值且不为空字符串和空数组的情况下生效；第二种：指定condition按condition表达式决定是否生效；指定active为true则表示默认就会生效；
--   **#WHERE_CLAUSE#** 和 **#ADN_CLAUSE#** 为 express 的挂载处，在sql中已经存在where的情况下使用 **#ADN_CLAUSE#** 进行挂载；
+-   **#WHERE_CLAUSE#** 和 **#AND_CLAUSE#** 为 express 的挂载处，在sql中已经存在where的情况下使用 **#AND_CLAUSE#** 进行挂载；
 
 | 属性 | 说明 |
 | --- | --- |
@@ -437,13 +437,13 @@
 -   query 标签可以调用其他的query对象，并将数据放入到rootPath对应的路径中
 
 ```xml
-    <execute name="template">
-        <sqls>
-	    <execute modelName="modelName" name="executeName"/>
-	    <query modelName="modelName" name="queryName" rootPath="param.datas"/>
-	    <java className="" method=""/>
-        </sqls>
-    </execute>
+ <execute name="template">
+     <sqls>
+        <execute modelName="modelName" name="executeName"/>
+        <query modelName="modelName" name="queryName" rootPath="param.datas"/>
+        <java className="" method=""/>
+     </sqls>
+ </execute>
 ```
 
 ## sqls -> caseSql、whenSql、otherwiseSql 标签
