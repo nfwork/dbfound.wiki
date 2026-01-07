@@ -71,9 +71,7 @@
    <sql>
       SELECT *
         FROM sys_user
-      #WHERE_CLAUSE#
    </sql>
-   <filter name="user_id" dataType="number" express="user_id = ${@user_id}"/>
 </query>
 ```
 
