@@ -122,7 +122,8 @@
 
 ## verifier 标签
 
--   query 的子标签，用于参数检测的标签，当 express 属性中的判断条件生效时抛出异常
+-   query 的子标签，用于参数检测的标签，当 express 属性中的判断条件生效时抛出异常。
+-   注意 verifier标签 为query独有的子标签，execute中不能使用。execute中需要校验数据时使用collisionSql代替。
 
 | 属性 | 说明 |
 | --- | --- |
