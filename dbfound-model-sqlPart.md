@@ -7,8 +7,8 @@ sqlPart分为if和for两类，分别对于if逻辑判断、for循环场景
 <query>
     <sql>
         select user_id
-        <sqlPart type="for" begin="," sourcePath="fields" separator=",">
-            #{@value}
+        <sqlPart type="for" begin="," sourcePath="fields" separator="," item="item">
+            #{@item}
         </sqlPart>
         from user
         <sqlPart type="if" condition="${@sort} is not null">
