@@ -1,4 +1,4 @@
-### dbfound集合参数介绍
+### dbfound集合参数使用介绍
 
 通常情况使用在sql的in场景，如传入ids参数[10001,10002,10003],根据数组删除对于的记录。
 ```xml
@@ -19,6 +19,18 @@
       <collisionSql where="${@ids_size} &lt; 1" message="选择用户数据不能为空" />
       <executeSql>
          delete from sys_user where user_id in (${@ids})
+      </executeSql>
+   </sqls>
+</execute>
+```
+
+集合参数也支撑根据逗号分隔的字符串自动转换，如传入ids参数为String类型，值为10001,10002,10003，只要我们强制声明dataType为collection就会强制转化为集合参数。
+```xml
+<execute>
+   <param name="ids" dataType="collection" />
+   <sqls>
+      <executeSql>
+         delete from sys_user where user_id in (${@ids}) 
       </executeSql>
    </sqls>
 </execute>
