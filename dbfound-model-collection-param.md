@@ -11,7 +11,7 @@
 </execute>
 ```
 
-很多情况下我们需要判断ids是否为空或者空数组，然后再删除。集合参数无法直接判断是否为空，一般衍生一个size参数，根据size是否大于1来判断是否为空
+很多情况下我们需要判断ids是否为空或者空数组，然后再删除。集合参数无法直接判断是否为空，一般衍生一个size参数，根据size是否小于1来判断是否为空
 ```xml
 <execute>
    <param name="ids_size" sourcePath="ids.size" dataType="number" value="0" />
