@@ -211,23 +211,22 @@
 -   sqlTrim 为 一个特殊的sqlPart子类，主要用于去除sqlPart拼接后，前后多余的逗号
 
 ```xml
-	<execute name="add">
-	    <sqls>
-    		<executeSql>
-       		      update user
-         		 set
-          		 <sqlTrim>
-            		   <sqlPart condition="${@user_name} is not null">
-                              user_name = ${@user_name},
-                           </sqlPart>
-                           <sqlPart condition="${@user_code} is not null">
-                              user_code = ${@user_code},
-                            </sqlPart>
-          		</sqlTrim>
-             	     where user_id = ${@user_id}
-    		</executeSql>
-	     </sqls>
-	</execute>
+<execute name="add">
+     <sqls>
+         <executeSql>
+            update user set
+              <sqlTrim>
+                 <sqlPart condition="${@user_name} is not null">
+                    user_name = ${@user_name},
+                 </sqlPart>
+                 <sqlPart condition="${@user_code} is not null">
+                    user_code = ${@user_code},
+                 </sqlPart>
+             </sqlTrim>
+            where user_id = ${@user_id}
+         </executeSql>
+      </sqls>
+</execute>
 ```
 
 ## execute 标签
@@ -244,19 +243,19 @@
 <execute name="add">
 	<param name="username" dataType="varchar" sourcePath="request.user.username"/>
 	<sqls>
-		<collisionSql where="EXISTS (select 1 from sys_conf where name = ${@name})" message="配置 #{@name} 已经存在"/>
-            	<executeSql>
+       <collisionSql where="EXISTS (select 1 from sys_conf where name = ${@name})" message="配置 #{@name} 已经存在"/>
+       <executeSql>
 			insert into sys_conf (
-                              name,
-                              value,
-                              created_by
-                              create_time)
-                          values (
-                              ${@name},
-		              ${@value},
-			      ${@username},
-			      now())
-            	</executeSql>
+                        name,
+                        value,
+                        created_by
+                        create_time)
+                values (
+                        ${@name},
+                        ${@value},
+			            ${@username},
+			             now())
+       </executeSql>
 	</sqls>
 </execute>
 ```
@@ -300,14 +299,14 @@
 
 ```xml
 <execute name="add">
-	<param name="username" dataType="varchar" sourcePath="request.user.username"/>
-	<sqls>
-		<collisionSql where="isNull(${@value}) or isNull(${@name})" message="参数不允许为空"/>
-		<collisionSql where="EXISTS (select 1 from sys_conf where name = ${@name})" message="配置 #{@name} 已经存在"/>
-                <executeSql>
-                      insert into ...
-                </executeSql>
-	</sqls>
+    <param name="username" dataType="varchar" sourcePath="request.user.username"/>
+    <sqls>
+        <collisionSql where="isNull(${@value}) or isNull(${@name})" message="参数不允许为空"/>
+        <collisionSql where="EXISTS (select 1 from sys_conf where name = ${@name})" message="配置 #{@name} 已经存在"/>
+        <executeSql>
+             insert into ...
+        </executeSql>
+    </sqls>
 </execute>
 ```
 
@@ -321,19 +320,19 @@
 | affectedCountParam | 修改或删除记录的行数，返回值放入对应 param |
 
 ```xml
-	<execute name="add">
-		<param name="user_id" scope="outParam" dataType="number" ioType="out"/>
-		<sqls>
-                    <executeSql generatedKeyParam="user_id">
-				insert into sys_user (
-                                    name,
-				    password)
-                               values (
-                                    ${@name},
-			            ${@password})
-                    </executeSql>
-		</sqls>
-	</execute>
+<execute name="add">
+    <param name="user_id" scope="outParam" dataType="number" ioType="out"/>
+    <sqls>
+         <executeSql generatedKeyParam="user_id">
+             insert into sys_user (
+                            name,
+                            password)
+                    values (
+                            ${@name},
+                            ${@password})
+        </executeSql>
+    </sqls>
+</execute>
 ```
 
 ## querySql 标签
@@ -341,17 +340,17 @@
 -   一般用于在执行executeSql时，有部分参数是需要从数据库获取的，先将参数查询出来，然后再插入
     
 ```xml
-	<execute name="add">
-		<param name="token" dataType="varchar"/>
-		<sqls>
-		    <querySql>
-			select value as token form sys_param where code = 'token'
-		    </querySql>
-                    <executeSql>
-			insert into table (token) values (${@token})
-                    </executeSql>
-		</sqls>
-	</execute>
+<execute name="add">
+    <param name="token" dataType="varchar"/>
+    <sqls>
+        <querySql>
+           select value as token form sys_param where code = 'token'
+        </querySql>
+        <executeSql>
+            insert into table (token) values (${@token})
+        </executeSql>
+     </sqls>
+</execute>
 ```
 
 ## batchExecuteSql 标签
@@ -368,19 +367,18 @@
 | index | for循环下，游标；3.5.6开始支持 |
 
 ```xml
-    <execute name="batchAdd">
-        <sqls>
-             <batchExecuteSql sourcePath="logs">
-                    insert into adm_access_log(user_id, uri, create_time)
-                    values
-		       #BATCH_TEMPLATE_BEGIN#
-			(${@user_id}, ${@uri}, now())
-                       #BATCH_TEMPLATE_END#
-	     </batchExecuteSql>
-        </sqls>
-    </execute>
+<execute name="batchAdd">
+   <sqls>
+        <batchExecuteSql sourcePath="logs">
+            insert into adm_access_log(user_id, uri, create_time)
+                 values
+            #BATCH_TEMPLATE_BEGIN#
+                (${@user_id}, ${@uri}, now())
+            #BATCH_TEMPLATE_END#
+        </batchExecuteSql>
+   </sqls>
+</execute>
 ```
-
 
 ## batchSql 标签
 
@@ -397,20 +395,19 @@
 | index | for循环下，游标；3.5.6开始支持 |
 
 ```xml
-    <execute name="copyUserConfig">
-        <sqls>
-            <batchSql sourcePath="param.users" >
-                <collisionSql where="${@user_id} is null" message="user_id不能为空" />
-		<collisionSql where="exists (select 1 from adm_user_prod_config where user_id = ${@user_id} and prod_id = ${@prod_id})" message="数据已经存在" />
-                <executeSql>
-                    insert into adm_user_prod_config(user_id, prod_id)
-                    values (${@user_id}, ${@prod_id})
-		</executeSql>
-            </batchSql>
-        </sqls>
-    </execute>
+<execute name="copyUserConfig">
+    <sqls>
+        <batchSql sourcePath="param.users" >
+            <collisionSql where="${@user_id} is null" message="user_id不能为空" />
+            <collisionSql where="exists (select 1 from adm_user_prod_config where user_id = ${@user_id} and prod_id = ${@prod_id})" message="数据已经存在" />
+            <executeSql>
+                 insert into adm_user_prod_config(user_id, prod_id)
+                 values (${@user_id}, ${@prod_id})
+            </executeSql>
+        </batchSql>
+    </sqls>
+</execute>
 ```
-
 
 ## excelReader 标签
 
