@@ -72,9 +72,6 @@
       SELECT *
         FROM sys_user
       #WHERE_CLAUSE#
-      <sqlPart type="if" sourcePath="sort">
-         order by #{@sort}
-      </sqlPart>
    </sql>
    <filter name="user_id" express="user_id = ${@user_id}"/>
 </query>
