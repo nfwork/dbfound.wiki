@@ -73,7 +73,7 @@
         FROM sys_user
       #WHERE_CLAUSE#
    </sql>
-   <filter name="user_id" express="user_id = ${@user_id}"/>
+   <filter name="user_id" dataType="number" express="user_id = ${@user_id}"/>
 </query>
 ```
 
