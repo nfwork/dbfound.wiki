@@ -82,12 +82,12 @@ sqlPart分为if和for两类，分别对于if逻辑判断、for循环场景
 <query name="getGroup1">
     <sql>
         select count(user_id) as num
-        <sqlPart type="for" begin="," sourcePath="group_fields" separator=",">
-            #{@value}
+        <sqlPart type="for" begin="," sourcePath="group_fields" separator="," item="item">
+            #{@item}
         </sqlPart>
         from user
-        <sqlPart type="for" begin="group by " sourcePath="group_fields">
-            #{@value}
+        <sqlPart type="for" begin="group by " sourcePath="group_fields" item="item">
+            #{@item}
         </sqlPart>
     </sql>
 </query>
