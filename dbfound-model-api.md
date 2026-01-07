@@ -67,7 +67,7 @@
 | queryTimeout | 查询超时秒数 |
 
 ```xml
-<query pagerSize="10">
+<query>
    <sql>
       SELECT *
         FROM sys_user
