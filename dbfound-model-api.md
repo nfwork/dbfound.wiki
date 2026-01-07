@@ -114,8 +114,7 @@
 		FROM sys_logger
 		#WHERE_CLAUSE#
 	</sql>
-	<filter name="type_0" condition="${type} = 0" express="(type = 0 or type is null)"/>
-	<filter name="type_1" dataType="number" express="type = ${@type}"/>
+	<filter name="type" dataType="number" express="type = ${@type}"/>
 	<filter name="user_list" dataType="collection" innerPath="user_id" express="user_id in (${@user_list})"/>
 </query>
 ```
