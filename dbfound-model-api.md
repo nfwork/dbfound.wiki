@@ -115,7 +115,7 @@
 		#WHERE_CLAUSE#
 	</sql>
 	<filter name="type" dataType="number" express="type = ${@type}"/>
-	<filter name="user_list" dataType="collection" innerPath="user_id" express="user_id in (${@user_list})"/>
+	<filter name="user_ids" dataType="collection" express="user_id in (${@user_ids})"/>
 </query>
 ```
 
