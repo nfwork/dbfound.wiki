@@ -132,15 +132,15 @@
 | code | VerifyException 中的 code 内容|
 
 ```xml
-    <query>
-        <sql>
-	    select *
-	      from query_table
-              #WHERE_CLAUSE#
-	</sql>
-        <filter name="hour" express="`hour` = ${@hour}"/>
-        <verifier express="${@hour} is not null and ${@hour} not between 0 and 23" message="小时数必须在0-23之间"/>
-    </query>
+<query>
+    <sql>
+       select *
+         from query_table 
+        #WHERE_CLAUSE#
+    </sql>
+     <filter name="hour" express="`hour` = ${@hour}"/>
+     <verifier express="${@hour} is not null and ${@hour} not between 0 and 23" message="小时数必须在0-23之间"/>
+ </query>
 ```
 
 ## sql 标签
