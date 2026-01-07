@@ -96,24 +96,24 @@ sqlPart分为if和for两类，分别对于if逻辑判断、for循环场景
 ### 4、if elseif else用法
 **3.6.0之后才开始支持elseif和else
 ```xml
-    <query>
-        <sql>
-            select
-                <sqlPart type="if" sourcePath="fields">
-		    #{@fields}
-		</sqlPart>
-                <sqlPart type="elseif" sourcePath="code_field">
-                    #{@code_field}
-                </sqlPart>
-                <sqlPart type="elseif" sourcePath="name_field">
-                    #{@name_field}
-                </sqlPart>
-                <sqlPart type="else">
-		    *
-		</sqlPart>
-            from sys_user
-        </sql>
-    </query>
+<query>
+    <sql>
+         select
+            <sqlPart type="if" sourcePath="fields">
+                #{@fields}
+            </sqlPart>
+            <sqlPart type="elseif" sourcePath="code_field">
+                 #{@code_field}
+            </sqlPart>
+            <sqlPart type="elseif" sourcePath="name_field">
+                 #{@name_field}
+            </sqlPart>
+            <sqlPart type="else">
+               *
+            </sqlPart>
+         from sys_user
+    </sql>
+</query>
 ```
 
 
