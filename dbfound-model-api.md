@@ -82,6 +82,7 @@
 3.  filter
 4.  verifier
 
+注意：为了让xml有更好的可读性，子标签应严格遵循先后顺序：param、sql、filter、verifier 。
 
 ## filter 标签
 
