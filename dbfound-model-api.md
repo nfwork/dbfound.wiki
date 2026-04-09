@@ -25,7 +25,7 @@
 2.  query
 3.  execute
 
-注意：为了让xml有更好的可读性，全局 param 应集中声明在xml最上面，然后 再写query、execute。
+-  注意：为了让xml有更好的可读性，全局 param 应集中声明在xml最上面，然后 再写query、execute。
 
 
 ## param 标签
