@@ -25,6 +25,9 @@ sqlPart分为if和for两类，分别对于if逻辑判断、for循环场景
 }
 ```
 
+- 注意：param参数 空字符串默认会 当场null处理，所以在判断 sort参数时，我们只需要判断 ${@sort} is not null， 不需要额外判断 ${@sort} ！= ‘’ 。具体参加param相关文档emptyAsNull属性。
+
+
 ### 2、execute中使用sqlPart批量新增，新增的用户数据放入到userList数组中
 ```xml
 <execute>
