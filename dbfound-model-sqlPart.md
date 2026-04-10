@@ -119,6 +119,8 @@ sqlPart分为if和for两类，分别对于if逻辑判断、for循环场景
 </query>
 ```
 
+-  注意：这里sqlPart中的sourcePath="code_field" 效果等同于 condition="${@code_field} is not null"
+
 
 ### 具体案例代码参考dbfound-world项目中的usePart.xml
 https://github.com/nfwork/dbfound-world
