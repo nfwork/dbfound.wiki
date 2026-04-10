@@ -227,6 +227,9 @@
 </execute>
 ```
 
+- 注意如果使用sqlTrim来去掉多余逗号，那么sqlPart中无需再声明autoClearComma=true。只有在不使用sqlTrim的情况下，才使用autoClearComma，两者效果一致，具体参加sqlPart说明。
+
+
 ## execute 标签
 
 -   execute 为 model 标签的子标签，在 model 中可以定义多个 execute
