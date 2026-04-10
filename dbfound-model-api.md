@@ -55,6 +55,9 @@
 <param name="user_id" dataType="number" scope="session"/>
 ```
 
+- 注意：param参数 空字符串默认会当成null处理，所以在判断参数时，我们只需要判断 ${@param} is not null， 不需要额外判断 ${@param} != ‘’ 。如果业务场景确实需要传入空字符串时需设置 emptyAsNull = false
+
+
 ## query 标签
 
 | 属性 | 说明 |
