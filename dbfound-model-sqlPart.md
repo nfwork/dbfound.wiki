@@ -107,8 +107,7 @@ execute中使用sqlPart批量新增，新增的用户数据放入到userList数�
 
 ### 场景四
 
-if elseif else用法
-**3.6.0之后才开始支持elseif和else
+if elseif else用法（版本3.6.0之后，才开始支持elseif和else）
 
 ```xml
 <query>
