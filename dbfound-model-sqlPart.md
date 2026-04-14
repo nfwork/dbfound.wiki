@@ -2,7 +2,10 @@
 ## 动态sql使用，dbfound在3.3.6之前对动态sql支持较差，3.3.6引入sqlPart标签，实现动态sql
 sqlPart分为if和for两类，分别对于if逻辑判断、for循环场景
 
-### 1、query中使用sqlPart动态生成sql； 根据fields参数判断查询那些字段，根据sort判断是否需要排序
+### 场景一
+
+query中使用sqlPart动态生成sql； 根据fields参数判断查询那些字段，根据sort判断是否需要排序
+
 ```xml
 <query>
     <sql>
@@ -28,7 +31,10 @@ sqlPart分为if和for两类，分别对于if逻辑判断、for循环场景
 - 注意：param参数 空字符串默认会当成null处理，所以在判断sort参数时，我们只需要判断 ${@sort} is not null， 不需要额外判断 ${@sort} != ‘’ 。具体参加param相关文档emptyAsNull属性。
 
 
-### 2、execute中使用sqlPart批量新增，新增的用户数据放入到userList数组中
+### 场景二
+
+execute中使用sqlPart批量新增，新增的用户数据放入到userList数组中
+
 ```xml
 <execute>
     <sqls>
@@ -51,6 +57,7 @@ sqlPart分为if和for两类，分别对于if逻辑判断、for循环场景
         </executeSql>
     </sqls>
 </execute>
+
 ```
 请求参数
 ```json
@@ -67,7 +74,9 @@ sqlPart分为if和for两类，分别对于if逻辑判断、for循环场景
 }
 ```
 
-### 3、关于动态分组查询问题
+### 场景三
+
+关于动态分组查询问题
 有两种方式，传入参数 group_fields 为一个字符串数组 ["role_id","sex"]； 
 当group_fields 不可能为空时，使用集合参数的方式，更为简单，也就是代码示例一；
 当group_fields可能为空的时候，则使用sqlPart方式；
@@ -96,8 +105,11 @@ sqlPart分为if和for两类，分别对于if逻辑判断、for循环场景
 </query>
 ```
 
-### 4、if elseif else用法
+### 场景四
+
+if elseif else用法
 **3.6.0之后才开始支持elseif和else
+
 ```xml
 <query>
     <sql>
@@ -121,6 +133,3 @@ sqlPart分为if和for两类，分别对于if逻辑判断、for循环场景
 
 -  注意：这里sqlPart中的sourcePath="code_field" 效果等同于 condition="${@code_field} is not null"
 
-
-### 具体案例代码参考dbfound-world项目中的usePart.xml
-https://github.com/nfwork/dbfound-world
