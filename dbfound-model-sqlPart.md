@@ -1,6 +1,5 @@
 
-## 动态sql使用，dbfound在3.3.6之前对动态sql支持较差，3.3.6引入sqlPart标签，实现动态sql
-sqlPart分为if和for两类，分别对于if逻辑判断、for循环场景
+## 动态sql使用，sqlPart分为if和for两类，分别对于if逻辑判断、for循环场景
 
 ### 场景一
 
