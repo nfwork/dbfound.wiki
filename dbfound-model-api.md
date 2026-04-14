@@ -56,7 +56,7 @@
 ```
 
 - 注意：param参数 空字符串默认会当成null处理，所以在判断参数时，我们只需要判断 ${@param} is not null， 不需要额外判断 ${@param} != ‘’ 。如果业务场景确实需要传入空字符串时需设置 emptyAsNull = false
-
+- 更多collection集合参数用法请参考：https://github.com/nfwork/dbfound/wiki/dbfound-model-collection-param
 
 ## query 标签
 
@@ -203,6 +203,8 @@
 		</sql>
 	</query>
 ```
+
+- 更多sqlPart用法与示例请参考：https://github.com/nfwork/dbfound/wiki/dbfound-model-sqlPart
 
 ## sqlTrim 标签
 
