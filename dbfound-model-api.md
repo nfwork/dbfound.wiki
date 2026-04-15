@@ -414,7 +414,7 @@
 
 ## excelReader 标签
 
--   读取excel文件数据，支持xls、xlsx、csv格式文件
+-   主要用于excel导入，读取excel文件数据，支持xls、xlsx、csv格式文件
 -   excel第一行为表头，支持中文，每一个sheet读取后转化为一个 List<Map<String,Object>>
 
 | 属性 | 说明 |
@@ -446,8 +446,8 @@
 ```json
 {
   "columns": [
-    {"name": "user_code","title": "用户编号"},
-    {"name": "user_name","title": "用户名称"}
+    {"name": "user_code","title": "用户账号"},
+    {"name": "user_name","title": "用户昵称"}
   ]
 }
 ```
