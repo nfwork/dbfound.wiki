@@ -441,7 +441,7 @@
 </execute>
 ```
 
-- 注意：如果因项目规范不允许在sql里面写中文，那么参数可以多传入一个columns对象，对列名和列标题进行映射。当然也可以使用dbfound java api进行ExcelColumn定义
+- 注意：如果因项目规范不允许在sql里面写中文，那么在form表单提交时，参数可以多传入一个columns字段，值为一个json字符串，对列名和列标题进行映射关系声明。当然也可以使用dbfound java api进行ExcelColumn定义
 
 ```json
 {
