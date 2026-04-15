@@ -441,6 +441,17 @@
 </execute>
 ```
 
+- 注意：如果因项目规范不允许在sql里面写中文，那么参数可以多传入一个columns对象，对列名和列标题进行映射。当然也可以使用dbfound java api进行ExcelColumn定义
+
+```json
+{
+  "columns": [
+    {"name": "user_code","title": "用户编号"},
+    {"name": "user_name","title": "用户名称"}
+  ]
+}
+```
+
 ## sqls -> query 、execute、java 标签
 
 -   sqls 内的 query 和 execute 标签，可以执行其他 query 标签 或 execute 标签的内容
