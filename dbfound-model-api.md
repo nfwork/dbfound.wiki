@@ -138,6 +138,14 @@ public ResponseObject test(Context context) throws Exception {
 ```
 - 注意：adapter主要用于功能适配增强场景，具体用法请参加 https://github.com/nfwork/dbfound/wiki/dbfound-model-adapter
 
+***系统内置分页参数***
+
+| 参数名 | 说明 |
+| --- | --- |
+| limit | 用于分页定义分页大小，当检查到limit参数后，将自动分页处理 |
+| start | 分页查询起始位置，默认0。 |
+| count | 固定值 required 和 not_required，定义是否需要count返回总条数，默认返回 |
+
 ***子标签***
 
 1.  param
@@ -146,6 +154,7 @@ public ResponseObject test(Context context) throws Exception {
 4.  verifier
 
 -  注意：为了让xml有更好的可读性，子标签应严格遵循先后顺序：param、sql、filter、verifier 。
+
 
 ## filter 标签
 
