@@ -37,7 +37,7 @@
 
 | 属性 | 说明 | 取值范围 |
 | --- | --- | --- |
-| name | 必须，作为唯一标示 |   |
+| name | 必须，唯一标示。sourcePath为空情况下，name作为路径从context进行取值 |   |
 | dataType | 声明参数类型 | varchar、number、date、boolean、collection、file|
 | scope | 声明从哪个空间里面取值 | session、request、param、outParam、cookie、header|
 | sourcePath | 声明取值的路径 | 遵循 el 表达式规范，如 session.user.id |
@@ -46,10 +46,10 @@
 | autoSession | 是否将参数放入到 session 中 | true、false |
 | emptyAsNull | 空字符串当成null处理，默认开启 | true、false |
 | ioType | 声明是输入，还是输出参数| out、in、both |
-| UUID | 是否 UUID | true、false |
+| UUID | 是否 UUID，默认flase，已过时，不建议使用 | true、false |
 | innerPath | collection 类型的内部取值路径 |   |
-| batchAssign | 在for循环中是否需要重新赋值，主要用于sqlPart、batchSql等场景 | true、false |
-| fileNameParam | 当param的dataType为file、ioType为out时，指定下载文件名 |   |
+| batchAssign | 在for循环中是否需要重新赋值，主要用于sqlPart、batchSql等场景，默认true | true、false |
+| fileNameParam | 当param的dataType为file、ioType为out时，指定下载文件名。已过时 |   |
  
 ```xml
 <param name="user_id" dataType="number" scope="session"/>
@@ -102,7 +102,7 @@
 
 | 属性 | 说明 |
 | --- | --- |
-| name | 必填，唯一标示，在没有声明sourcePath的情况下，按name进行取值 |
+| name | 必填，唯一标示。sourcePath为空情况下，name作为路径从context进行取值 |
 | express | 必填，插入的 sql |
 | scope | 取值空间 |
 | dataType | 参数类型，同 param |
