@@ -1,0 +1,120 @@
+### dbfound适配器adapter介绍
+
+主要用于对model功能适配增强，分为QueryAdapter和ExecuteAdapter两类
+
+#### 场景一
+在调用query之前，我们需要对个别参数进行特定的处理，解决参数格式转化问题
+
+```xml
+<query adapter="com.dbfound.world.adapter.CollectionParamAdapter">
+	<param name="user_ids" dataType="collection" />
+	<sql>
+		SELECT
+			u.user_id,
+			u.user_name,
+			u.user_code,
+			'sing,dance,chess' tags
+		FROM user u
+		where user_id in (${@user_ids})
+	</sql>
+</query>
+```
+
+```java
+/**
+ * 集合参数适配器，让集合参数支持(分号、空格、回车、退格)等分割府；
+ * 默认情况下 只支持英文分隔的字符串
+ */
+@Component
+public class CollectionParamAdapter implements ObjectQueryAdapter {
+    @Override
+    public void beforeQuery(Context context, Map<String, Param> params) {
+        for(Param param : params.values()){
+            if(param.getDataType() == DataType.COLLECTION && param.getValue() instanceof String){
+                String value = param.getStringValue();
+                value = value.replaceAll("[\\s,;]+",",");
+                param.setValue(value);
+            }
+        }
+    }
+}
+```
+
+- 上述例子中，我们将字符间隔的字符串统一转化为逗号分隔，以适配collection集合参数。
+
+
+
+#### 场景二
+
+在调用query之后，我们需要对返回的数据进行定制化处理，以实现格式化输出。
+
+```xml
+<query adapter="com.dbfound.world.adapter.UserAdapter">
+	<sql>
+		SELECT
+			u.user_id,
+			u.user_name,
+			u.user_code,
+			u.tags
+		FROM user u
+	</sql>
+</query>
+```
+
+```java
+@Component
+public class UserAdapter implements QueryAdapter<User> {
+    @Override
+    public void afterQuery(Context context, Map<String, Param> params, QueryResponseObject<User> responseObject) {
+        List<User> dataList = responseObject.getDatas();
+
+        for (User user : dataList){
+            if(DataUtil.isNotNull(user.getTags())){
+                String[] tags = user.getTags().split(",");
+                user.setTagArray(tags);
+            }
+        }
+    }
+}
+```
+
+- 例子中tags保存在数据库中是一个逗号分割的字符串，返回前端接口时，我们需要转换为tagArray数组
+
+
+#### 场景三
+
+在调用删除之前，我们需要确认用户权限，并记录行为日志
+
+```xml
+<execute adapter="com.dbfound.world.adapter.DeleteRecordAdapter">
+	<sqls>
+		<executeSql>
+			delete from user where user_code = ${@user_code}
+		</executeSql>
+	</sqls>
+</execute>
+```
+
+```java
+
+public class DeleteRecordAdapter implements ExecuteAdapter {
+
+    @Override
+    public void beforeExecute(Context context, Map<String, Param> params) {
+        String userRole =context.getString("session.role_code");
+        if(!"admin".equals(userRole)){
+            throw new RuntimeException("只有管理员才能删除");
+        }
+    }
+
+    @Override
+    public void afterExecute(Context context, Map<String, Param> params) {
+        String userCode = context.getString("session.user_code");
+        String deleteCode = context.getString("param.user_code");
+        System.out.printf("用户%s删除了一行记录,被删除用户为%s",userCode,deleteCode);
+    }
+}
+```
+- 例子中，我们先确认当前登录用户是不是amdin，如果不行则报错处理。删除后打印了一行日志，记录删除情况。
+
+
