@@ -610,52 +610,6 @@ var a ='<d:text value="user.define"/>';
 <div><d:text value="user.define"/></div>
 ```
 
-## 15 dbfound布局style
-
-dbfound 每个组件都提供了 style 属性，来实现布局效果。同时 dbfound ui 组件可以和
-
-div 混用，对应复杂的可以先用 div 布局好，然后填充。
-
-一、style 绝对路径布局。如下代码我们让树宽度为屏幕的49.9%，左边距为50%，上
-
-边距为 0 像素。
-
-```xml
-<d:tree style="width:49.9%;position:absolute;left:50%;top:0px" id="menuTree">
-</d:tree>
-```
-
-二、div 绝对路径布局。这样达到和上面同样的效果，一般情况下我们的宽度不要达到
-
-100%，留一点点缓冲区对应不同浏览器的兼容性好一些。
-
-```xml
-<div style="width:49.9%;position:absolute;left:50%;top:0px">
-    <d:tree id="menuTree" >
-    </d:tree>
-</div>
-```
-
-三、混合布局。我们先用两个 div 先屏幕划分为左右两个区域。然后分别添入两个 grid。
-
-由于组件默认情况下左右边距都为 margin 5px，这样导致中间有了 10px 的间距，所以我们在
-
-右边的 grid 设置 marin-left 0px，调整边距。
-
-```html
-<div class="dbfound-td" style="width:50%;position:absolute;">
-    <d:grid id="userGrid0"
-    </d:grid>
-    <d:grid id="userGrid1" >
-    </d:grid>
-</div>
-<div style="width: 49.9%;position:absolute;left:50%">
-    <d:grid id="userGrid2" style="margin-left:0px" >
-    </d:grid>
-    <d:grid id="userGrid3" style="margin-left:0px" >
-    </d:grid>
-</div>
-```
 
 # jsp控制标签
 
