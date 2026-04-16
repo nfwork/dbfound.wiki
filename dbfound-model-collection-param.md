@@ -45,3 +45,23 @@
    </sqls>
 </execute>
 ```
+
+#### 场景三
+
+根据传入字段数组，动态查询返回所需内容，如传入fields参数为String[]类型，值为["user_name","user_code"]
+
+```xml
+<query>
+    <sql>
+        select
+            <sqlPart type="if" sourcePath="fields">
+                #{@fields},
+            </sqlPart>
+            user_id
+        from user
+    </sql>
+</query>
+```
+
+-  注意：此处加了一个sqlPart实现当fields有值时才将其内容放入，否则只返回user_id一个字段
+
