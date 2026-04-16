@@ -131,3 +131,26 @@ if elseif else用法（版本3.6.0之后，才开始支持elseif和else）
 
 -  注意：这里sqlPart中的sourcePath="code_field" 效果等同于 condition="${@code_field} is not null"
 
+
+### 场景五
+
+动态update语句，根据值是否为空判断是否需要更新，结合autoClearComma="true"属性去掉首位多余逗号
+```xml
+<execute name="update">
+    <param name="user_name" dataType="varchar" emptyAsNull="false" />
+    <sqls>
+        <executeSql>
+            update user
+            set
+                <sqlPart condition="${@user_name} is not null" autoClearComma="true">
+                    user_name = ${@user_name},
+                </sqlPart>
+                <sqlPart condition="${@user_code} is not null" autoClearComma="true">
+                    user_code = ${@user_code},
+                </sqlPart>
+            where user_id = ${@user_id}
+        </executeSql>
+    </sqls>
+</execute>
+```
+-  注意参数user_name设置了emptyAsNull属性，这样user_name可以接收空字符更新入库，否知空字符当场null处理，无法更新
