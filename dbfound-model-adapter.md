@@ -23,7 +23,7 @@
 ```java
 /**
  * 集合参数适配器，让集合参数支持(分号、空格、回车、退格)等分割府；
- * 默认情况下 只支持英文分隔的字符串
+ * 默认情况下 只支持英文逗号分隔的字符串
  */
 @Component
 public class CollectionParamAdapter implements ObjectQueryAdapter {
