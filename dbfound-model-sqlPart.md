@@ -155,7 +155,7 @@ if elseif else用法（版本3.6.0之后，才开始支持elseif和else）
 </execute>
 ```
 
--  注意：参数user_name设置了emptyAsNull属性，这样user_name可以接收空字符更新入库，否知空字符当场null处理，无法更新
+-  注意：参数user_name设置了emptyAsNull属性，这样user_name可以接收空字符串更新入库，否知空字符串当场null处理，无法更新
 
 ### 场景六
 
@@ -183,3 +183,4 @@ if elseif else用法（版本3.6.0之后，才开始支持elseif和else）
 ```
 
 -  注意：sqlTrim比autoClearComma更灵活，autoClearComma只支持连续的一组sqlPart标签，而sqlTrim可以分多组，通常情况下也更推荐使用sqlTrim来实现
+-  同意此处user_name设置了emptyAsNull="false"，即运行user_name改为空字符串，而user_code不允许。
