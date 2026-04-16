@@ -6,7 +6,10 @@
 - ActionMapping：用于设置映射路径的注解
 - ActionTransactional：用于开启事务的注解
 
-## 2、我们再mvc中配置一个响应的control类，这里我们需要是编写这个类：
+## 2、Controller类
+
+- 编写Controller类，主要涉及注解@ActionMapping @ActionTransactional
+- Controller类的跟路径，在dbfound-conf.xml文件中配置
 
 ```java
 
@@ -28,7 +31,9 @@ public class RoleControl implements ActionController {
 }
 ```
 
-## 3、编写model文件sys/role
+## 3、model文件
+
+-  编写model文件sys/role
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -37,7 +42,6 @@ public class RoleControl implements ActionController {
 
 	<query pagerSize="10">
 		<sql>
-		  <![CDATA[
 			SELECT
 			    r.role_id,
 				r.role_code,
@@ -50,7 +54,6 @@ public class RoleControl implements ActionController {
 			FROM sys_role r
 			#WHERE_CLAUSE#
 			order by r.role_code
-		   ]]>
 		</sql>
 		<filter name="timefrom" express="create_date &gt;= ${@timefrom} " />
 		<filter name="timeto" express="create_date &lt;= ${@timeto} " />
@@ -63,9 +66,7 @@ public class RoleControl implements ActionController {
 		<param name="role_id" dataType="number" />
 		<sqls>
 			<executeSql>
-			  <![CDATA[
 				delete from sys_role where role_id= ${@role_id}
-			  ]]>
 			</executeSql>
 		</sqls>
 	</execute>
@@ -73,7 +74,9 @@ public class RoleControl implements ActionController {
 </model>
 ```
 
-## 4、到这里整个程序就完成了，我们再浏览器输入.do的请求地址 就可以访问对应的java类了。
+## 4、请求说明
+
+到这里整个程序就完成了，我们再浏览器输入sys/role.do!query的请求地址 就可以访问对应的java类了。
 
 **sys/role 为mvc中配置的拦截路径。.do为拦截关键字。！后面的为方法名。**
 
