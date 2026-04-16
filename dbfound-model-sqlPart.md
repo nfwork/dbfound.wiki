@@ -135,6 +135,7 @@ if elseif else用法（版本3.6.0之后，才开始支持elseif和else）
 ### 场景五
 
 动态update语句，根据值是否为空判断是否需要更新，结合autoClearComma="true"属性去掉首位多余逗号
+
 ```xml
 <execute name="update">
     <param name="user_name" dataType="varchar" emptyAsNull="false" />
@@ -153,4 +154,32 @@ if elseif else用法（版本3.6.0之后，才开始支持elseif和else）
     </sqls>
 </execute>
 ```
--  注意参数user_name设置了emptyAsNull属性，这样user_name可以接收空字符更新入库，否知空字符当场null处理，无法更新
+
+-  注意：参数user_name设置了emptyAsNull属性，这样user_name可以接收空字符更新入库，否知空字符当场null处理，无法更新
+
+### 场景六
+
+动态update语句，根据值是否为空判断是否需要更新，结合sqlTrim标签去掉首位多余逗号。
+
+```xml
+<execute name="update">
+    <param name="user_name" dataType="varchar" emptyAsNull="false" />
+    <sqls>
+        <executeSql>
+            update user
+               set
+                <sqlTrim>
+                    <sqlPart condition="${@user_name} is not null">
+                        user_name = ${@user_name},
+                    </sqlPart>
+                    <sqlPart condition="${@user_code} is not null">
+                        user_code = ${@user_code},
+                    </sqlPart>
+                </sqlTrim>
+            where user_id = ${@user_id}
+        </executeSql>
+    </sqls>
+</execute>
+```
+
+-  注意：sqlTrim比autoClearComma更灵活，autoClearComma只支持连续的一组sqlPart标签，而sqlTrim可以分多组，通常情况下也更推荐使用sqlTrim来实现
