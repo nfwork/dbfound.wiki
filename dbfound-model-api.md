@@ -317,7 +317,7 @@ public ResponseObject test(Context context) throws Exception {
 | connectionProvide | 指定数据源 |
 | adapter | ExecuteAdapter的全包名类路径，可以配置多个，用换行符或逗号分隔|
 
-- 注意：adapter属性用于配置适配器，主要用于功能适配与增强，，具体用法请参加 https://github.com/nfwork/dbfound/wiki/dbfound-model-adapter
+- 注意：adapter属性用于配置适配器，主要用于功能适配与增强，具体用法请参加 https://github.com/nfwork/dbfound/wiki/dbfound-model-adapter
 
 ```xml
 <execute name="add">
