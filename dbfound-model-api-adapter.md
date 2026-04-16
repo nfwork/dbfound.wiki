@@ -78,8 +78,8 @@ public class UserAdapter implements QueryAdapter<User> {
 }
 ```
 
-- 例子中tags保存在数据库中是一个逗号分割的字符串，返回前端接口时，我们需要转换为tagArray数组
-
+- 例子中tags保存在数据库中是一个逗号分割的字符串，返回前端接口时，我们需要转换为tagArray数组。
+- 注意这里我们在适配器里面指定了泛型为User，所以查询回来的结果会是User对象。
 
 #### 场景三
 
