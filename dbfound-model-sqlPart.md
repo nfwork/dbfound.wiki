@@ -184,3 +184,26 @@ if elseif else用法（版本3.6.0之后，才开始支持elseif和else）
 
 -  注意：sqlTrim比autoClearComma更灵活，autoClearComma只支持连续的一组sqlPart标签，而sqlTrim可以分多组，通常情况下也更推荐使用sqlTrim来实现
 -  同样此处user_name设置了emptyAsNull="false"，即允许user_name修改为空字符串，而user_code不允许。
+
+
+### 场景七
+
+sqlPart跟在 #WHERE_CLAUSE# 或 #AND_CLAUSE# 后面实现自动补全where或and关键字
+ 
+```xml
+<query>
+    <sql>
+        select  *
+        from user
+        #WHERE_CLAUSE#
+        <sqlPart type="if" sourcePath="user_name" autoCompletion="true">
+            user_name like ${@user_name}
+        </sqlPart>
+        <sqlPart type="if" sourcePath="user_code" autoCompletion="true">
+            user_code = ${@user_code}
+        </sqlPart>
+    </sql>
+</query>
+```
+
+-  注意：此处sqlPart设置了autoCompletion="true"来声明需要补全，该属性一定要放在 #WHERE_CLAUSE# 或 #AND_CLAUSE# 后才能生效。
