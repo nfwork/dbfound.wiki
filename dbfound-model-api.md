@@ -117,7 +117,7 @@ public ResponseObject test(Context context) throws Exception {
 
 ## query 标签
 
--  用于定义查询接口，以 modelName.query 或 modelName.query!queryName 的http请求，或java api请求。
+-  用于定义查询接口，用于以 modelName.query 或 modelName.query!queryName 的http请求，或java api请求。
 
 | 属性 | 说明 |
 | --- | --- |
@@ -309,7 +309,7 @@ public ResponseObject test(Context context) throws Exception {
 
 ## execute 标签
 
--  用于定义增删改接口，以 modelName.execute 或 modelName.execute!executeName 的http请求，或java api请求。
+-  用于定义增删改接口，用于以 modelName.execute 或 modelName.execute!executeName 的http请求，或java api请求。
 
 | 属性 | 说明 |
 | --- | --- |
