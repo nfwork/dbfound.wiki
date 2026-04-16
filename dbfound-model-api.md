@@ -93,12 +93,16 @@
 ## filter 标签
 
 -   用于定义 sql 中的过滤条件
--   filter是否生效有三种情况，第一种：没有指定condition的情况下，如果param根据name在context里面有值且不为空字符串和空数组的情况下生效；第二种：指定condition按condition表达式决定是否生效；指定active为true则表示默认就会生效；
+-   filter是否生效有三种情况：  
+    1、没有指定condition的情况下，参数有值，即不为null、空字符串、空数组的情况下生效；  
+    2、指定condition的情况，按condition中声明的sql表达式决定是否生效；  
+    3、指定active为true，则表示默认自动生效；  
+
 -   **#WHERE_CLAUSE#** 和 **#AND_CLAUSE#** 为 express 的挂载处，在sql中已经存在where的情况下使用 **#AND_CLAUSE#** 进行挂载；
 
 | 属性 | 说明 |
 | --- | --- |
-| name | 必填，唯一标示，生成的 filter 对象可作为 param 参数使用 |
+| name | 必填，唯一标示，在没有声明sourcePath的情况下，按name进行取值 |
 | express | 必填，插入的 sql |
 | scope | 取值空间 |
 | dataType | 参数类型，同 param |
@@ -119,6 +123,7 @@
 	<filter name="user_ids" dataType="collection" express="user_id in (${@user_ids})"/>
 </query>
 ```
+-  注意：filter继承于param，声明一个filter也相当于声明了一个同名的param，这个param可供sql语句中使用，如express语句中的 type = ${@type}。
 
 ## verifier 标签
 
