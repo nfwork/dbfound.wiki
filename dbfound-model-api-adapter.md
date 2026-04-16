@@ -96,7 +96,7 @@ public class UserAdapter implements QueryAdapter<User> {
 ```
 
 ```java
-
+@Component
 public class DeleteRecordAdapter implements ExecuteAdapter {
 
     @Override
