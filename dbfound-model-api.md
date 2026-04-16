@@ -79,7 +79,7 @@
    </sql>
 </query>
 ```
-- 注意adapter主要用于功能适配于增强，具体用法请参加 https://github.com/nfwork/dbfound/wiki/dbfound-model-api-adapter
+- 注意：adapter主要用于功能适配增强场景，具体用法请参加 https://github.com/nfwork/dbfound/wiki/dbfound-model-api-adapter
 
 ***子标签***
 
@@ -263,7 +263,8 @@
 	</sqls>
 </execute>
 ```
-- 注意adapter主要用于功能适配于增强，具体用法请参加 https://github.com/nfwork/dbfound/wiki/dbfound-model-api-adapter
+
+- 注意：adapter主要用于功能适配增强场景，具体用法请参加 https://github.com/nfwork/dbfound/wiki/dbfound-model-api-adapter
 
 
 ***子标签***
