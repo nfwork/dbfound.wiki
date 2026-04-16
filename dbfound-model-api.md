@@ -4,6 +4,63 @@
 - execute调用方式与query类似，如果有一个name=“add”的execute对象，那么api地址为 http://localhost:8080/sys/user.execute!add
 - http请求可以使用form表单，也可以使用application/json方式
 
+## model 数据交互
+
+dbfound 前后端以 json 格式数据进行交互。前台传过来的数据，统一以Context为载体，格式为Map - List<Map>树结构。
+
+“/” 为根，下挂六大数据存储分区：
+
+| 分区 | 说明 |
+| --- | --- |
+| param | 对应前台传过来的参数 |
+| request | 对应 http request 中设置的属性 |
+| session | 对应 http session 中设置的属性 |
+| outParam | 对应 dbfound Model中的 out 参数，将其返回到客户端 |
+| cookie | 对应 http cookie中的参数，dbfound2.4.2起支持 |
+| header | 对应 http header中的参数，dbfound2.4.2起支持 |
+
+
+1、前端传递了user 和 role两个对象到服务器端。  
+```javascript
+{
+  "user": {"code": "10000", "name": "john" },
+  "role": {"code": "ADMIN", "name": "admin"}
+}
+```
+
+2、在服务器端，我们在Context中可以得到传输过来的数据。
+```java
+public ResponseObject test(Context context) throws Exception {
+    LogUtil.info("path /: "+context.getDatas());
+    LogUtil.info("path /param: "+context.getData("param"));
+    LogUtil.info("path /param/user: "+context.getData("param.user"));
+    LogUtil.info("path /param/user/name: "+context.getData("param.user.name"));
+    ResponseObject ro = new ResponseObject();
+    ro.setMessage("测试成功啦！ ！");
+    ro.setSuccess(true);
+    return ro;
+}
+```
+
+打印出来的数据：
+
+```java
+2013-06-02 16:16:41,270 INFO [dbfound] - path /:{session={role_id=3, user_code=admin, user_id=2},param={role={name=admin, code=ADMIN}, user={name=john, code=10000}}}
+2013-06-02 16:16:41,270 INFO [dbfound] - path /param:{role={name=admin, code=ADMIN}, user={name=john, code=10000}}
+2013-06-02 16:16:41,270 INFO [dbfound] - path /param/user:{name=john, code=10000}
+2013-06-02 16:16:41,270 INFO [dbfound] - path /param/user/name:john
+```
+
+3、model中用param标签来接受参数
+-  在默认情况下参数从param域下面取值；我们可以指定sourcePath 和 scope来指定取值路径；
+-  如果在java侧调用，在没有指定currentPath的情况下，默认也是从param域下面取值
+
+```xml
+<param name="status" dataType="varchar" />
+<param name="role_id" dataType="number" sourcePath="param.GridData[0].role_id" />
+<param name="user_id" dataType="number" scope="session" />
+```
+
 ## model 标签
 
 - model标签是model文件的根标签
