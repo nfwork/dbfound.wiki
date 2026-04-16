@@ -183,4 +183,4 @@ if elseif else用法（版本3.6.0之后，才开始支持elseif和else）
 ```
 
 -  注意：sqlTrim比autoClearComma更灵活，autoClearComma只支持连续的一组sqlPart标签，而sqlTrim可以分多组，通常情况下也更推荐使用sqlTrim来实现
--  同意此处user_name设置了emptyAsNull="false"，即运行user_name改为空字符串，而user_code不允许。
+-  同样此处user_name设置了emptyAsNull="false"，即允许user_name修改为空字符串，而user_code不允许。
