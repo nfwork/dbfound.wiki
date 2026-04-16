@@ -117,6 +117,8 @@ public ResponseObject test(Context context) throws Exception {
 
 ## query 标签
 
+-  用于定义查询接口，以 modelName.query 或 modelName.query!queryName 的http请求，或java api请求。
+
 | 属性 | 说明 |
 | --- | --- |
 | name | 唯一标示，每个 model 文件，最多允许一个 query 的 name 为空，作为默认查询 |
@@ -128,6 +130,8 @@ public ResponseObject test(Context context) throws Exception {
 | pagerSize | 分页大小的默认值 |
 | queryTimeout | 查询超时秒数 |
 
+- 注意：adapter属性用于配置适配器，主要用于功能适配与增强，具体用法请参加 https://github.com/nfwork/dbfound/wiki/dbfound-model-adapter
+
 ```xml
 <query>
    <sql>
@@ -136,7 +140,6 @@ public ResponseObject test(Context context) throws Exception {
    </sql>
 </query>
 ```
-- 注意：adapter主要用于功能适配增强场景，具体用法请参加 https://github.com/nfwork/dbfound/wiki/dbfound-model-adapter
 
 ***系统内置分页参数***
 
@@ -144,7 +147,7 @@ public ResponseObject test(Context context) throws Exception {
 | --- | --- |
 | limit | 用于分页定义分页大小，当检查到limit参数后，将自动分页处理 |
 | start | 分页查询起始位置，默认0。 |
-| count | 固定值 required 和 not_required，定义是否需要count返回总条数，默认返回 |
+| count | 固定值 required 或 not_required，定义是否需要count返回总条数，默认返回 |
 
 ***子标签***
 
@@ -306,7 +309,8 @@ public ResponseObject test(Context context) throws Exception {
 
 ## execute 标签
 
--   execute 为 model 标签的子标签，在 model 中可以定义多个 execute
+-  用于定义增删改接口，以 modelName.execute 或 modelName.execute!executeName 的http请求，或java api请求。
+-  execute 为 model 标签的子标签，在 model 中可以定义多个 execute。
 
 | 属性 | 说明 |
 | --- | --- |
