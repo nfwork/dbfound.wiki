@@ -310,13 +310,14 @@ public ResponseObject test(Context context) throws Exception {
 ## execute 标签
 
 -  用于定义增删改接口，以 modelName.execute 或 modelName.execute!executeName 的http请求，或java api请求。
--  execute 为 model 标签的子标签，在 model 中可以定义多个 execute。
 
 | 属性 | 说明 |
 | --- | --- |
-| name | 必填，唯一标识 |
+| name | 必填，唯一标识。多个execute以name为区分 |
 | connectionProvide | 指定数据源 |
 | adapter | ExecuteAdapter的全包名类路径，可以配置多个，用换行符或逗号分隔|
+
+- 注意：adapter属性用于配置适配器，主要用于功能适配与增强，，具体用法请参加 https://github.com/nfwork/dbfound/wiki/dbfound-model-adapter
 
 ```xml
 <execute name="add">
@@ -338,8 +339,6 @@ public ResponseObject test(Context context) throws Exception {
 	</sqls>
 </execute>
 ```
-
-- 注意：adapter主要用于功能适配增强场景，具体用法请参加 https://github.com/nfwork/dbfound/wiki/dbfound-model-adapter
 
 
 ***子标签***
