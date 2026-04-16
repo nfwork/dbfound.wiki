@@ -117,12 +117,12 @@ public ResponseObject test(Context context) throws Exception {
 
 ## query 标签
 
--  用于定义查询接口，用于以 modelName.query 或 modelName.query!queryName 的http请求，或java api请求。
+-  定义查询接口，用于以 modelName.query 或 modelName.query!queryName 的http请求，或java api请求。
 
 | 属性 | 说明 |
 | --- | --- |
 | name | 唯一标示，每个 model 文件，最多允许一个 query 的 name 为空，作为默认查询 |
-| adapter | QueryAdapter的全包名类路径，可以配置多个，用 换行符 分隔 |
+| adapter | QueryAdapter的全包名类路径，可以配置多个，用 换行符或逗号 分隔 |
 | connectionProvide | 指定查询使用的数据库 |
 | entity | 查询返回的实体类，对应只返回一个字段的情况，可以填简单类型如 java.lang.String |
 | exportSize | 导出的最大行数 |
@@ -309,7 +309,7 @@ public ResponseObject test(Context context) throws Exception {
 
 ## execute 标签
 
--  用于定义增删改接口，用于以 modelName.execute 或 modelName.execute!executeName 的http请求，或java api请求。
+-  定义增删改接口，用于以 modelName.execute 或 modelName.execute!executeName 的http请求，或java api请求。
 
 | 属性 | 说明 |
 | --- | --- |
