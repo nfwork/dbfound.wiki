@@ -46,7 +46,7 @@
 </execute>
 ```
 
-#### 场景三
+#### 场景四
 
 根据传入字段数组，动态查询返回所需内容，如传入fields参数为String[]类型，值为["user_name","user_code"]
 
