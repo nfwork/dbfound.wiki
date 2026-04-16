@@ -56,9 +56,9 @@ public ResponseObject test(Context context) throws Exception {
 -  如果在java侧调用，在没有指定currentPath的情况下，默认也是从param域下面取值
 
 ```xml
-<param name="status" dataType="varchar" />
-<param name="role_id" dataType="number" sourcePath="param.GridData[0].role_id" />
-<param name="user_id" dataType="number" scope="session" />
+<param name="user_code" dataType="varchar" /> <!-- 路径：param.user_code -->
+<param name="user_name" dataType="varchar" sourcePath="param.user.name" /> <!-- 路径：param.user.name -->
+<param name="user_id" dataType="number" scope="session" /> <!-- 路径：session.user_id -->
 ```
 
 ## model 标签
