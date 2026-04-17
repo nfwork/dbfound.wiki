@@ -1,8 +1,8 @@
 ## model http 调用
-- 使用http接口直接调用model内的query和execute对象，快速暴露http api接口  
-  **请求地址：** query请求地址为：{modelName}.query 或 {modelName}.query!{queryName} ， execute请求地址为：{modelName}.execute 或 {modelName}.execute!{executeName} 。  
-  **请求方式：** http请求可以使用form表单，也可以使用application/json方式。  
-  **请求示例：** 如user.xml文件，放在model根目录的sys目录下，那model_name为sys/user，model中有一个匿名的query对象，那么使用http://localhost:8080/sys/user.query 调用该接口，如果model内有多个query对象，则采用不同的命名，如name=“list”，那么使用地址http://localhost:8080/sys/user.query!list 调用该接口，execute请求地址风格一致。
+使用http接口直接调用model内的query和execute对象，快速暴露http api接口  
+- **请求地址：** query请求地址为：{modelName}.query 或 {modelName}.query!{queryName} ， execute请求地址为：{modelName}.execute 或 {modelName}.execute!{executeName} 。  
+- **请求方式：** http请求可以使用form表单，也可以使用application/json方式。  
+- **请求示例：** 如user.xml文件，放在model根目录的sys目录下，那model_name为sys/user，model中有一个匿名的query对象，那么使用http://localhost:8080/sys/user.query 调用该接口，如果model内有多个query对象，则采用不同的命名，如name=“list”，那么使用地址http://localhost:8080/sys/user.query!list 调用该接口，execute请求地址风格一致。
   
 ## model 数据交互
 
