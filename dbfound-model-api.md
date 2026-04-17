@@ -163,7 +163,7 @@ public ResponseObject test(Context context) throws Exception {
 
 -   用于定义 sql 中的过滤条件
 -   filter是否生效有三种情况：  
-    1、没有指定condition的情况下，参数有值，即不为null、空字符串、空数组的情况下生效；  
+    1、一般情况下不指定condition，filter name对应的参数有值就会生效，即参数不为null、空字符串、空数组的情况下生效；  
     2、指定condition的情况，按condition中声明的sql表达式决定是否生效；  
     3、指定active为true，则表示默认自动生效；  
 
