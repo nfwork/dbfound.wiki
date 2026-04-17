@@ -1,14 +1,12 @@
-## model http 调用方式
-- 可使用http接口直接调用model内的query和execute对象，快速暴露http api接口
-- 比如user.xml文件，放在model根目录的sys目录下，那model_name为sys/user，model中有一个匿名的query对象，那么使用http://localhost:8080/sys/user.query 就可以调用该接口，如果model内有多个query对象，则采用不同的命名，如name=“list”，那么api地址为 http://localhost:8080/sys/user.query!list
-- execute调用方式与query类似，如果有一个name=“add”的execute对象，那么api地址为 http://localhost:8080/sys/user.execute!add
-- http请求可以使用form表单，也可以使用application/json方式
-
+## model http 调用
+- 使用http接口直接调用model内的query和execute对象，快速暴露http api接口  
+  1、请求地址，query请求地址为：{modelName}.query 或 {modelName}.query!{queryName}， execute请求地址为：{modelName}.execute 或 {modelName}.execute!{executeName}。  
+  2、请求方式，http请求可以使用form表单，也可以使用application/json方式。  
+  3、请求示例，如user.xml文件，放在model根目录的sys目录下，那model_name为sys/user，model中有一个匿名的query对象，那么使用http://localhost:8080/sys/user.query 调用该接口，如果model内有多个query对象，则采用不同的命名，如name=“list”，那么使用地址http://localhost:8080/sys/user.query!list 调用接口，execute请求地址风格一致。
+  
 ## model 数据交互
 
-dbfound 前后端以 json 格式数据进行交互。前台传过来的数据，统一以Context为载体，格式为Map - List<Map>树结构。
-
-“/” 为根，下挂六大数据存储分区：
+dbfound 前后端以 json 格式数据进行交互。前台传过来的数据，统一以Context为载体，分六大数据存储分区，用于请求参数交互。
 
 | 分区 | 说明 |
 | --- | --- |
@@ -16,8 +14,8 @@ dbfound 前后端以 json 格式数据进行交互。前台传过来的数据，
 | request | 对应 http request 中设置的属性 |
 | session | 对应 http session 中设置的属性 |
 | outParam | 对应 dbfound Model中的 out 参数，将其返回到客户端 |
-| cookie | 对应 http cookie中的参数，dbfound2.4.2起支持 |
-| header | 对应 http header中的参数，dbfound2.4.2起支持 |
+| cookie | 对应 http cookie中的参数 |
+| header | 对应 http header中的参数 |
 
 
 1、前端传递了user 和 role两个对象到服务器端。  
@@ -36,7 +34,7 @@ public ResponseObject test(Context context) throws Exception {
     LogUtil.info("path /param/user: "+context.getData("param.user"));
     LogUtil.info("path /param/user/name: "+context.getData("param.user.name"));
     ResponseObject ro = new ResponseObject();
-    ro.setMessage("测试成功啦！ ！");
+    ro.setMessage("success");
     ro.setSuccess(true);
     return ro;
 }
@@ -86,18 +84,16 @@ public ResponseObject test(Context context) throws Exception {
 
 
 ## param 标签
-- param 标签可以作为 SQL 的参数使用
-- param 可以声明在model中作为全局参数，也可以声明在具体的query或execute中作为内部参数
-- 取值有两种方式 ${@paramName} 和 #{@paramName}。前者为动态设值，后者为静态设值
-- 集合参数对应数据类型为数组或List，一般用于 user\_id in (${@user\_ids}) 或 select #{@fields} from user
-- 常规参数一般不需要声明，除非有特殊要求，比如取值不是从默认的param取，而是从session；又如参数是out参数，需要用来接受executeSql生成的主键id等
+- param 标签用于接受参数，供sql语句中使用。  
+- param 可以声明在model中作为全局参数，也可以声明在具体的query或execute中作为局部参数。
+- 取值有两种方式 ${@paramName} 和 #{@paramName}。前者为动态设值，后者为静态设值。 
 
 | 属性 | 说明 | 取值范围 |
 | --- | --- | --- |
-| name | 必须，唯一标示。sourcePath为空情况下，name作为路径从context进行取值 |   |
+| name | 必须，唯一标示。通常情况下name作为参数名从context进行取值 |   |
 | dataType | 声明参数类型 | varchar、number、date、boolean、collection、file|
 | scope | 声明从哪个空间里面取值 | session、request、param、outParam、cookie、header|
-| sourcePath | 声明取值的路径 | 遵循 el 表达式规范，如 session.user.id |
+| sourcePath | 声明取值路径，优先级高于name参数名取值 | 遵循 el 表达式规范，如 session.user.id |
 | value | 指定默认值 |   |
 | autoCookie | 是否将参数放入到 cookie 中 | true、false |
 | autoSession | 是否将参数放入到 session 中 | true、false |
@@ -112,8 +108,10 @@ public ResponseObject test(Context context) throws Exception {
 <param name="user_id" dataType="number" scope="session"/>
 ```
 
-- 注意：param参数 空字符串默认会当成null处理，所以在判断参数时，我们只需要判断 ${@param} is not null， 不需要额外判断 ${@param} != ‘’ 。如果业务场景确实需要传入空字符串时需设置 emptyAsNull = false
-- 更多collection集合参数用法请参考：https://github.com/nfwork/dbfound/wiki/dbfound-model-collection-param
+- 注意：  
+  1、通常情况下，参数一般不需要声明，会自动生成。除非有特殊要求，比如取值从session域获取，需声明scope="session"。  
+  2、param参数 空字符串默认会当成null处理，所以在判断参数时，我们只需要判断 ${@param} is not null， 不需要额外判断 ${@param} != ‘’ 。如果业务场景确实需要传入空字符串时需设置 emptyAsNull = false 。  
+  3、集合参数对应数据类型为数组或List，一般用于 user_id in (${@user_ids}) 或 select #{@fields} from user。更多collection集合参数用法请参考：https://github.com/nfwork/dbfound/wiki/dbfound-model-collection-param
 
 ## query 标签
 
