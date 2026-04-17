@@ -28,7 +28,7 @@ ${@ids} is null
 ?,?,? is null
 ```
 
-- 正确的做法
+- 正确的做法如下
 ```xml
 <execute>
    <param name="ids_size" sourcePath="ids.size" dataType="number" value="0" />
