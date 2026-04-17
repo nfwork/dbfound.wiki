@@ -111,7 +111,7 @@ public ResponseObject test(Context context) throws Exception {
 ```
 
 - 注意：  
-  1、通常情况下，参数一般不需要声明，会自动生成。除非有特殊要求，比如取值从session域获取，需声明scope="session"。  
+  1、通常情况下，<param>标签不需要声明，param参数会自动生成。除非有特殊要求，比如取值从session域获取，需声明scope="session"。  
   2、param参数 空字符串默认会当成null处理，所以在判断参数时，我们只需要判断 ${@param} is not null， 不需要额外判断 ${@param} != ‘’ 。如果业务场景确实需要传入空字符串时需设置 emptyAsNull = false 。  
   3、集合参数对应数据类型为数组或List，一般用于 user_id in (${@user_ids}) 或 select #{@fields} from user。更多collection集合参数用法请参考：https://github.com/nfwork/dbfound/wiki/dbfound-model-collection-param
 
