@@ -84,6 +84,9 @@ List<Map<String,Object>> list = ModelEngine.queryList(context, "user", "");
 //以List<User>对象返回数据
 List<User> users = ModelEngine.queryList(context, "user", "",User.class);
 
+//修改数据
+ResponseObject responseObject = ModelEngine.execute(context, "user", "update");
+
 ```
 
 ## ModelExecutor
@@ -118,6 +121,10 @@ User user = modelExecutor.queryOne(context, "user", "",User.class);
 List<Map<String,Object>> list = modelExecutor.queryList(context, "user", "");
 //以List<User>对象返回数据
 List<User> users = modelExecutor.queryList(context, "user", "",User.class);
+
+//修改数据
+ResponseObject responseObject = modelExecutor.execute(context, "user", "update");
+
 ```
 
 ## ResponseObject
