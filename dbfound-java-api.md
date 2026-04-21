@@ -67,6 +67,24 @@ context.setParamData("user_id", userId);
 | public static ResponseObject | batchExecute(Context context,<br>String modelName,<br>String executeName,<br>String sourcePath) | **批量执行操作**<br>- sourcePath：表示批量执行的数组参数的路径（默认为 param.GridData）<br>- 注：有重载方法可省略 sourcePath 参数 |
 | public static ResponseObject | execute(Context context,<br>String modelName,<br>String executeName,<br>String currentPath) | **执行操作**<br>- currentPath：指定当前路径（默认为 param）<br>- 注：有重载方法可省略 currentPath 参数 |
 
+**代码示例**
+```java
+//返回内容为Map的reponse (数据 + 总行数)
+QueryResponseObject<Map<String,Object>> r1 = ModelEngine.query(context, "user", "");
+//返回内容为User对象的Response (数据 + 总行数)
+QueryResponseObject<User> r2 = ModelEngine.query(context, "user", "", User.class);
+
+//以map格式返回一行记录
+Map<String,Object> map = ModelEngine.queryOne(context, "user", "");
+//以User对象返回一行记录
+User user = ModelEngine.queryOne(context, "user", "",User.class);
+
+//以List<Map>格式返回数据
+List<Map<String,Object>> list = ModelEngine.queryList(context, "user", "");
+//以List<User>对象返回数据
+List<User> users = ModelEngine.queryList(context, "user", "",User.class);
+
+```
 
 ## ModelExecutor
 - dbfound-spring-boot-starter中的类，用于springboot项目，代替 ModelEngine，加入 spring 的事务管理
@@ -83,6 +101,24 @@ context.setParamData("user_id", userId);
 | public &lt;T&gt; List&lt;T&gt; | queryList(Context context, String modelName,<br>String queryName, Class&lt;T&gt; class1)<br><br>queryList(String modelName, String queryName,<br>Object param, Class&lt;T&gt; class1) | **queryList 方法用于执行 query 标签，并返回 List**<br>- class1：指定返回的类型 |
 | public &lt;T&gt; T | queryOne(Context context, String modelName,<br>String queryName, Class&lt;T&gt; class1)<br><br>queryOne(String modelName, String queryName,<br>Object param, Class&lt;T&gt; class1) | **queryOne 方法用于执行 query 标签，并返回单个实体类**<br>- class1：指定返回的类型 |
 | public &lt;T&gt; QueryResponseObject&lt;T&gt; | query(Context context, String modelName,<br>String queryName, String currentPath,<br>boolean autoPaging, Class&lt;T&gt; class1)<br><br>query(String modelName, String queryName,<br>Object param, int start, int limit, Class&lt;T&gt; class1) | **query 方法用于执行 query 标签，并返回 QueryResponseObject**<br>- class1：指定返回的类型 |
+
+**代码示例**
+```java
+//返回内容为Map的reponse (数据 + 总行数)
+QueryResponseObject<Map<String,Object>> r1 = modelExecutor.query(context, "user", "");
+//返回内容为User对象的Response (数据 + 总行数)
+QueryResponseObject<User> r2 = modelExecutor.query(context, "user", "", User.class);
+
+//以map格式返回一行记录
+Map<String,Object> map = modelExecutor.queryOne(context, "user", "");
+//以User对象返回一行记录
+User user = modelExecutor.queryOne(context, "user", "",User.class);
+
+//以List<Map>格式返回数据
+List<Map<String,Object>> list = modelExecutor.queryList(context, "user", "");
+//以List<User>对象返回数据
+List<User> users = modelExecutor.queryList(context, "user", "",User.class);
+```
 
 ## ResponseObject
 - modelExecute反应实体对象
