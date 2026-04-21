@@ -89,6 +89,8 @@ ResponseObject responseObject = ModelEngine.execute(context, "user", "update");
 
 ```
 
+- 注意： dbfound框架查询，支持数据库字段到JavaBean自动下划线转驼峰，即数据库为user_id，而Java中为userId，无需额外设置。dbfound.system.underscore-to-camel-case是用于返回为Map类型时，是否需要把下划线转为驼峰，与JavaBean对象无关。
+
 ## ModelExecutor
 - dbfound-spring-boot-starter中的类，用于springboot项目，代替 ModelEngine，加入 spring 的事务管理
 - 实例由spring容器管理
@@ -126,6 +128,8 @@ List<User> users = modelExecutor.queryList(context, "user", "",User.class);
 ResponseObject responseObject = modelExecutor.execute(context, "user", "update");
 
 ```
+
+- 注意： dbfound框架查询，支持数据库字段到JavaBean自动下划线转驼峰，即数据库为user_id，而Java中为userId，无需额外设置。dbfound.system.underscore-to-camel-case是用于返回为Map类型时，是否需要把下划线转为驼峰，与JavaBean对象无关。
 
 ## ResponseObject
 - modelExecute反应实体对象
