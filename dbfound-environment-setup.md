@@ -146,7 +146,7 @@ dbfound:
       password: dbfound
       dialect: MySqlDialect
     db1:
-      url: jdbc:mysql://127.0.0.1:3306/dbfound?useUnicode=true&characterEncoding=utf8&serverTimezone=GMT%2B8
+      url: jdbc:mysql://127.0.0.1:4306/dbfound?useUnicode=true&characterEncoding=utf8&serverTimezone=GMT%2B8
       driver-class-name: com.mysql.cj.jdbc.Driver
       username: dbfound
       password: dbfound
