@@ -416,6 +416,13 @@ public ResponseObject test(Context context) throws Exception {
 </execute>
 ```
 
+- 注意：这里如果使用http请求，outParam里面会包含out参数user_id，返回给终端使用。如果使用java调用，获取user_id可以使用下面方式。
+```java
+ResponseObject responseObject = modelExecutor.execute(context,"user","add");
+        responseObject.getOutParam().get("user_id");  //方式一，从ResponseObject获取
+        context.getLong("outParam.user_id");  //方式二，从context中获取
+```
+
 ## querySql 标签
 
 -   一般用于在执行executeSql时，有部分参数是需要从数据库获取的，先将参数查询出来，然后再插入
