@@ -156,7 +156,7 @@ dbfound:
 
 **配置技巧**  
 - 通常情况下使用默认参数就可以了，如有特殊要求时再进行配置声明。  
-- 在开发过程中，我们通车在application-dev.yaml配置相应的测试参数，以实现model文件自动热加载
+- 在开发过程中，我们通常在application-dev.yaml配置相应的测试参数，以实现model文件自动热加载
 ```yaml
 dbfound:
   system:
