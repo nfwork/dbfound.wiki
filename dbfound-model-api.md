@@ -596,5 +596,12 @@ context.getLong("outParam.user_id");  //方式二，从context中获取
 ```
 
 ## printContext 标签
--  该标签主要用于model开发调试，打印当前Context中的数据到控制台，以便快速定位问题。  
+-  该标签主要用于model开发调试，打印当前Context中的数据到控制台，以便快速定位问题。
+```xml
+<execute name="debug">
+   <sqls>
+        <printContext/>
+   </sqls>
+</execute>
+```  
 更多用法请参考 https://github.com/nfwork/dbfound/wiki/dbfound-model-debug  
