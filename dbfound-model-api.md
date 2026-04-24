@@ -128,6 +128,7 @@ model数据交互以Context为载体，分六大数据存储分区。
 | maxPagerSize | 查询的最大行数，默认 10000 |
 | pagerSize | 分页大小的默认值 |
 | queryTimeout | 查询超时秒数 |
+| printContext | 是否开启调试模式，打印context数据到控制台，默认false |
 
 - 注意：adapter属性用于配置适配器，主要用于功能适配与增强，具体用法请参加 https://github.com/nfwork/dbfound/wiki/dbfound-model-adapter
 
