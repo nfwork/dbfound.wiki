@@ -26,37 +26,31 @@ model数据交互以Context为载体，分六大数据存储分区。
 }
 ```
 
-2、在服务器端，我们在Context中可以得到传输过来的数据。
-```java
-public ResponseObject test(Context context) throws Exception {
-    LogUtil.info("path /: "+context.getDatas());
-    LogUtil.info("path /param: "+context.getData("param"));
-    LogUtil.info("path /param/user: "+context.getData("param.user"));
-    LogUtil.info("path /param/user/name: "+context.getData("param.user.name"));
-    ResponseObject ro = new ResponseObject();
-    ro.setMessage("success");
-    ro.setSuccess(true);
-    return ro;
+2、在服务端Context中的数据结构如下。
+```javascript
+{
+  "param"   : {
+    "user": {"code": "10000", "name": "john" },
+    "role": {"code": "admin", "name": "admin"}
+  },
+  "request" : {},
+  "session" : {
+    "current_user_code":"admin"  //设定用户登录后，设置了一个session值
+  },
+  "cookie"  : {},
+  "header"  : {},
+  "outParam": {}
 }
 ```
 
-打印出来的数据：
-
-```java
-2013-06-02 16:16:41,270 INFO [dbfound] - path /:{session={role_id=3, user_code=admin, user_id=2},param={role={name=admin, code=ADMIN}, user={name=john, code=10000}}}
-2013-06-02 16:16:41,270 INFO [dbfound] - path /param:{role={name=admin, code=ADMIN}, user={name=john, code=10000}}
-2013-06-02 16:16:41,270 INFO [dbfound] - path /param/user:{name=john, code=10000}
-2013-06-02 16:16:41,270 INFO [dbfound] - path /param/user/name:john
-```
-
 3、model中用param标签来接受参数
--  在默认情况下参数从param域下面取值；我们可以指定sourcePath 和 scope来指定取值路径；
--  如果在java侧调用，在没有指定currentPath的情况下，默认也是从param域下面取值
+-  http调用，默认参数从param域下面取值；我们可以指定sourcePath 和 scope来指定取值路径；
+-  java侧调用，在没有指定参数路径（currentPath/sourcePath）的情况下，默认也是从param域下面取值；
 
 ```xml
-<param name="user_code" dataType="varchar" /> <!-- 路径：param.user_code -->
-<param name="user_name" dataType="varchar" sourcePath="param.user.name" /> <!-- 路径：param.user.name -->
-<param name="user_id" dataType="number" scope="session" /> <!-- 路径：session.user_id -->
+<param name="user_code" dataType="varchar" /> <!-- 路径：param.user_code，当前context找不到对于数据-->
+<param name="user_name" dataType="varchar" sourcePath="param.user.name" /> <!-- 路径：param.user.name ，可以找到数据-->
+<param name="current_user_code" dataType="varchar" scope="session" /> <!-- 路径：session.current_user_code，可以找到数据 -->
 ```
 
 ## model 标签
