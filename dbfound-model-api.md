@@ -107,8 +107,9 @@ model数据交互以Context为载体，分六大数据存储分区。
 - 注意：  
   1、通常情况下，param标签不需要声明，参数会根据使用情况自动生成。除非有特殊要求，比如取值从session域获取，需声明scope="session"。  
   2、param参数 空字符串默认会当成null处理，所以在判断参数时，我们只需要判断 ${@param} is not null， 不需要额外判断 ${@param} != ‘’ 。如果业务场景确实需要传入空字符串时需设置 emptyAsNull = false 。  
-  3、集合参数对应数据类型为数组或List，一般用于 user_id in (${@user_ids}) 或 select #{@fields} from user。更多collection集合参数用法请参考：https://github.com/nfwork/dbfound/wiki/dbfound-model-collection-param
-
+  3、param命名规约，通常使用下划线分隔命名，比如user_id。dbfound支持下划线自动关联驼峰解析，比如输入参数为userId，我们xml中用${@use_id}也可以获取到值。
+  4、集合参数对应数据类型为数组或List，一般用于 user_id in (${@user_ids}) 或 select #{@fields} from user。更多collection集合参数用法请参考：https://github.com/nfwork/dbfound/wiki/dbfound-model-collection-param
+  
 ## query 标签
 
 -  定义查询接口，用于以 modelName.query 或 modelName.query!queryName 的http请求，或java api请求。
