@@ -193,5 +193,7 @@
 - `execute`
 - `batchExecute`
 
+- 更多详细用法请阅读 [dbfound java api](https://github.com/nfwork/dbfound/wiki/dbfound-java-api)
+
 如果你在 Spring Boot 中使用，通常会通过 `ModelExecutor` 来完成这些调用。
 
