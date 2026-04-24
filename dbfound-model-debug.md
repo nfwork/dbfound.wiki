@@ -2,6 +2,7 @@
 model开发相对简单，单偶尔也会遇到参数传递问题，下面将举例说明，dbfound model如何调试
 
 ### execute调试
+**注意，execute调试，日志输出从 dbfound 3.6.7 或 4.3.5后开始格式化输出**  
 1、定义一个execute接口，添加printContext标签，在执行sql前打印下context信息
 ```xml
 <execute name="update">
