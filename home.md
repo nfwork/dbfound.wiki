@@ -60,7 +60,7 @@
 
 如果你的项目希望：
 
-- 减少重复 DAO / Mapper / XML / Service 样板代码
+- 减少重复 Controller / Service / DAO / Mapper / 样板代码
 - 把大部分数据接口逻辑直接收敛到 model 中
 - 同时保留 Java 层的扩展与编排能力
 
