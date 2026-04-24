@@ -1,84 +1,197 @@
-## 前言：
+# dbfound
 
-    dbfound是笔者在2011年开始起草的一个持久层框架，2012年发布1.0版本，在googlecode开源；2015年迁移到github；目前3.x系列最新版本3.6.6； 4.x系列（基于jakarta.servlet）最新版本4.3.4。
+`dbfound` 是一个以 `Model XML + Context + Java API / HTTP API` 为核心的数据接口开发框架，适合用较低的样板代码成本，快速构建后台管理、报表查询、批量处理、数据导入导出等场景。
 
-    框架最初的想法是提供一个容器，把sql以xml载体，部署运行在容器中，就可以对外提供curd等接口服务；这就是dbfound的起源；dbfound为快捷而生。
+如果你是第一次接触 `dbfound`，建议先不要从旧版 JSP/UI 标签开始阅读，而是优先理解下面 4 个核心概念：
 
-    期初的dbfound只提供了rest http接口来操控数据库，在1.3版本后出现了一个新的灵感，如果有一套UI框架 也像配置sql一样 来配置界面，并且能与保存sql的xml绑定，而进行自动的增删改查，那会是一个怎么样的东西；于是有了dbfoundui。dbfoundui为快速ui开发而生，极大的简化了web前端编程的难度。
+- `modelName`：一个 XML model 的路径标识，例如 `sys/user`
+- `query`：查询接口
+- `execute`：写操作接口
+- `Context`：参数与上下文数据载体
 
-    最初的dbfound结合后面的dbfoundui，组成了现在的dbfound；dbfound为快捷而生。dbfound注重后端的数据库编程，简化编程技术难点、缩减编程时间成本，对于管理后台类的数据接口非常实用；dbfoundui注重前端界面编码，以标签可配置的方式 提供简介的界面开发，在管理后台领域得到广泛认可。
+---
 
-    近些年，随着前后端分离，dbfoundui逐步淡出。dbfound核心能力注重在后端接口的快速开发。
+## 从这里开始
 
-## dbfound 编程案例
+### 第一次使用 dbfound
 
-创建文件user.xml放入到resources下的model目录，定义用户查询接口，可以根据user_name、user_code进行查询； limit和start控制分页逻辑；
+1. 阅读 [环境搭建](https://github.com/nfwork/dbfound/wiki/dbfound-environment-setup)
+2. 跑通 [官方示例](https://github.com/nfwork/dbfound/wiki/dbfound-example)
+3. 阅读 [dbfound model api](https://github.com/nfwork/dbfound/wiki/dbfound-model-api)
+4. 再根据需要查看适配器、MVC 或其他专题文档
 
-```xml
-<?xml version="2.0" encoding="UTF-8"?>
-<model xmlns="http://dbfound.googlecode.com/model" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
-xsi:schemaLocation="http://dbfound.googlecode.com/model https://raw.githubusercontent.com/nfwork/dbfound/master/tags/model.xsd">
-    <query>
-        <sql>
-            SELECT
-                u.user_id,
-                u.user_name,
-                u.user_code,
-                u.create_date,
-                u.create_by
-            FROM user u
-            #WHERE_CLAUSE#
-        </sql>
-        <filter name="user_code" express="user_code = ${@user_code}"/>
-        <filter name="user_name" express="user_name like ${@user_name}"/>
-    </query>
-</model>
-```
+### 如果你在 Spring Boot 项目中使用
 
-我们可以通过 http://localhost:8080/dbfound/user.query 访问。
-```json
-{
-    "user_name" : "小明",
-    "limit"     : 10,
-    "start"     : 0
-}
-```
+优先建议阅读：
 
-返回结构如下：
-```json
-{
-    "success": true,
-    "message": "success",
-    "outParam": null,
-    "datas": [
-        {
-            "create_by": 1,
-            "password": "123456123",
-            "user_code": "xiaoming",
-            "user_id": 1,
-            "user_name": "小明",
-            "create_date": "2021-08-01 00:00:00"
-        }
-    ],
-    "totalCounts": 1
-}
-```
+- [dbfound-spring-boot-starter](https://github.com/nfwork/dbfound-spring-boot-starter)
+- [dbfound model api](https://github.com/nfwork/dbfound/wiki/dbfound-model-api)
+- [dbfound model adapter](https://github.com/nfwork/dbfound/wiki/dbfound-model-adapter)
 
-## dbfound 环境搭建
-https://github.com/nfwork/dbfound/wiki/dbfound-environment-setup
+建议的理解顺序是：
 
-## dbfound 使用案列
-https://github.com/nfwork/dbfound/wiki/dbfound-example
+1. 如何引入 starter
+2. model 文件如何组织
+3. Java 中如何通过 `ModelExecutor` 调用 query / execute
+4. 如何通过 adapter 扩展 query / execute
 
-## dbfound model api 文档
-https://github.com/nfwork/dbfound/wiki/dbfound-model-api
+### 如果你在使用旧版 JSP / MVC 能力
 
-## dbfound ui api 文档
-https://github.com/nfwork/dbfound/wiki/dbfound-ui-api
+请重点阅读：
 
-## dbfound java api 文档
-https://github.com/nfwork/dbfound/wiki/dbfound-java-api
+- [dbfound mvc api](https://github.com/nfwork/dbfound/wiki/dbfound-mvc-api)
 
-## dbfound mvc api 文档
-https://github.com/nfwork/dbfound/wiki/dbfound-mvc-api
+首页不再展开旧版 JSP UI 组件的完整 API，避免新用户一进入 wiki 就误判主学习路径。相关能力仍可继续保留在专项文档中。
+
+---
+
+## dbfound 能解决什么问题
+
+`dbfound` 适合下面这些典型场景：
+
+- 后台管理系统的列表查询、详情查询、表单保存
+- 带动态过滤条件的 SQL 查询
+- 批量插入、批量更新、导入导出
+- 通过 XML 快速暴露 HTTP 数据接口
+- 在 Java 中通过统一 API 调用数据模型
+- 通过 adapter 对查询结果或执行过程做增强
+
+如果你的项目希望：
+
+- 减少重复 DAO / Mapper / XML / Service 样板代码
+- 把大部分数据接口逻辑直接收敛到 model 中
+- 同时保留 Java 层的扩展与编排能力
+
+那么 `dbfound` 会比较合适。
+
+---
+
+## 核心文档导航
+
+### 1. 入门
+
+- [环境搭建](https://github.com/nfwork/dbfound/wiki/dbfound-environment-setup)
+- [官方示例](https://github.com/nfwork/dbfound/wiki/dbfound-example)
+
+适合第一次接触 `dbfound` 的用户，先把项目跑起来，再理解框架基本结构。
+
+### 2. Model 核心能力
+
+- [dbfound model api](https://github.com/nfwork/dbfound/wiki/dbfound-model-api)
+
+这是最核心的文档，建议重点关注：
+
+- `model / param / query / execute`
+- `filter`
+- `sqlPart`
+- `collisionSql`
+- `batchExecuteSql`
+- `Context`
+- `HTTP 调用` 与 `Java API 调用`
+
+### 3. 扩展能力
+
+- [dbfound model adapter](https://github.com/nfwork/dbfound/wiki/dbfound-model-adapter)
+
+适合以下场景：
+
+- 查询前参数预处理
+- 查询后结果增强
+- execute 前后做权限校验、日志记录或补充逻辑
+
+### 4. MVC / JSP 场景
+
+- [dbfound mvc api](https://github.com/nfwork/dbfound/wiki/dbfound-mvc-api)
+
+如果你正在维护旧版 JSP、标签式页面、数据集绑定等场景，请从这里进入。
+
+---
+
+## 建议的学习路径
+
+### 路径一：只想尽快写一个查询接口
+
+1. 看 [官方示例](https://github.com/nfwork/dbfound/wiki/dbfound-example)
+2. 看 [dbfound model api](https://github.com/nfwork/dbfound/wiki/dbfound-model-api) 中的 `query / filter / Context`
+3. 写一个最简单的 `model.xml`
+4. 通过 HTTP 或 Java API 调用它
+
+### 路径二：想在 Spring Boot 里正式落地
+
+1. 看 [dbfound-spring-boot-starter](https://github.com/nfwork/dbfound-spring-boot-starter)
+2. 看 [dbfound model api](https://github.com/nfwork/dbfound/wiki/dbfound-model-api)
+3. 理解 `modelName / queryName / executeName / Context`
+4. 再看 [dbfound model adapter](https://github.com/nfwork/dbfound/wiki/dbfound-model-adapter)
+
+### 路径三：你维护的是旧版 JSP / 标签项目
+
+1. 看 [dbfound mvc api](https://github.com/nfwork/dbfound/wiki/dbfound-mvc-api)
+2. 再按需查阅 model api
+
+---
+
+## 最小心智模型
+
+如果你刚开始接触 `dbfound`，先记住下面这几件事就够了：
+
+### 1. model 文件就是能力单元
+
+一个 XML 文件通常对应一组相关的数据接口，例如：
+
+- 用户查询
+- 用户新增/更新
+- 报表统计
+- 批量导入
+
+### 2. 一个 model 里通常有两类能力
+
+- `query`：查数据
+- `execute`：写数据
+
+### 3. 参数都通过 Context 进入
+
+`dbfound` 通过 `Context` 承载参数与上下文数据，常见数据区包括：
+
+- `param`
+- `request`
+- `session`
+- `header`
+- `cookie`
+- `outParam`
+
+### 4. modelName 来自文件路径
+
+例如：
+
+- `classpath:model/sys/user.xml` -> `sys/user`
+- `classpath:model/report/daily.xml` -> `report/daily`
+
+### 5. 复杂 SQL 不等于必须回到 Java
+
+很多动态查询、批量 SQL、导入导出、条件校验都可以直接在 model 中完成；只有跨查询增强、复杂业务编排时，才更适合交给 Java 或 adapter。
+
+---
+
+## 常见使用方式
+
+### HTTP 方式
+
+适合快速暴露接口：
+
+- `{modelName}.query`
+- `{modelName}.query!{queryName}`
+- `{modelName}.execute`
+- `{modelName}.execute!{executeName}`
+
+### Java API 方式
+
+适合在应用内部按服务方式调用：
+
+- `queryList`
+- `queryOne`
+- `query`
+- `execute`
+- `batchExecute`
+
+如果你在 Spring Boot 中使用，通常会通过 `ModelExecutor` 来完成这些调用。
 
