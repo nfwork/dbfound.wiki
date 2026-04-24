@@ -108,6 +108,9 @@
 
 如果你正在维护旧版 JSP、标签式页面、数据集绑定等场景，请从这里进入。
 
+### 5. model开发调试
+
+- [dbfound model debug](https://github.com/nfwork/dbfound/wiki/dbfound-model-debug)
 ---
 
 ## 建议的学习路径
