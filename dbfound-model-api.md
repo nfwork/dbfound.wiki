@@ -48,7 +48,7 @@ model数据交互以Context为载体，分六大数据存储分区。
 -  java侧调用，在没有指定参数路径（currentPath/sourcePath）的情况下，默认也是从param域下面取值；
 
 ```xml
-<param name="user_code" dataType="varchar" /> <!-- 路径：param.user_code，当前context找不到对于数据-->
+<param name="user_code" dataType="varchar" /> <!-- 路径：param.user_code，当前context找不到对应的数据-->
 <param name="user_name" dataType="varchar" sourcePath="param.user.name" /> <!-- 路径：param.user.name ，可以找到数据-->
 <param name="current_user_code" dataType="varchar" scope="session" /> <!-- 路径：session.current_user_code，可以找到数据 -->
 ```
