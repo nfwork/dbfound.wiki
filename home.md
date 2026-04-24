@@ -18,15 +18,16 @@
 1. 阅读 [环境搭建](https://github.com/nfwork/dbfound/wiki/dbfound-environment-setup)
 2. 跑通 [官方示例](https://github.com/nfwork/dbfound/wiki/dbfound-example)
 3. 阅读 [dbfound model api](https://github.com/nfwork/dbfound/wiki/dbfound-model-api)
-4. 再根据需要查看适配器、MVC 或其他专题文档
+4. 阅读 [dbfound java api](https://github.com/nfwork/dbfound/wiki/dbfound-java-api)
+5. 再根据需要查看适配器、MVC 或其他专题文档
 
 ### 如果你在 Spring Boot 项目中使用
 
 优先建议阅读：
 
-- [dbfound-spring-boot-starter](https://github.com/nfwork/dbfound-spring-boot-starter)
 - [dbfound model api](https://github.com/nfwork/dbfound/wiki/dbfound-model-api)
 - [dbfound model adapter](https://github.com/nfwork/dbfound/wiki/dbfound-model-adapter)
+- [dbfound-spring-boot-starter](https://github.com/nfwork/dbfound-spring-boot-starter)
 
 建议的理解顺序是：
 
@@ -40,6 +41,7 @@
 请重点阅读：
 
 - [dbfound mvc api](https://github.com/nfwork/dbfound/wiki/dbfound-mvc-api)
+- [dbfound ui api](https://github.com/nfwork/dbfound/wiki/dbfound-ui-api)
 
 首页不再展开旧版 JSP UI 组件的完整 API，避免新用户一进入 wiki 就误判主学习路径。相关能力仍可继续保留在专项文档中。
 
@@ -102,6 +104,7 @@
 ### 4. MVC / JSP 场景
 
 - [dbfound mvc api](https://github.com/nfwork/dbfound/wiki/dbfound-mvc-api)
+- [dbfound ui api](https://github.com/nfwork/dbfound/wiki/dbfound-ui-api)
 
 如果你正在维护旧版 JSP、标签式页面、数据集绑定等场景，请从这里进入。
 
@@ -120,13 +123,15 @@
 
 1. 看 [dbfound-spring-boot-starter](https://github.com/nfwork/dbfound-spring-boot-starter)
 2. 看 [dbfound model api](https://github.com/nfwork/dbfound/wiki/dbfound-model-api)
-3. 理解 `modelName / queryName / executeName / Context`
-4. 再看 [dbfound model adapter](https://github.com/nfwork/dbfound/wiki/dbfound-model-adapter)
+3. 看 [dbfound java api](https://github.com/nfwork/dbfound/wiki/dbfound-java-api)
+4. 理解 `modelName / queryName / executeName / Context`
+5. 再看 [dbfound model adapter](https://github.com/nfwork/dbfound/wiki/dbfound-model-adapter)
 
 ### 路径三：你维护的是旧版 JSP / 标签项目
 
 1. 看 [dbfound mvc api](https://github.com/nfwork/dbfound/wiki/dbfound-mvc-api)
-2. 再按需查阅 model api
+2. 看 [dbfound ui api](https://github.com/nfwork/dbfound/wiki/dbfound-ui-api)
+3. 再按需查阅 model api
 
 ---
 
@@ -193,7 +198,7 @@
 - `execute`
 - `batchExecute`
 
-- 更多详细用法请阅读 [dbfound java api](https://github.com/nfwork/dbfound/wiki/dbfound-java-api)
-
 如果你在 Spring Boot 中使用，通常会通过 `ModelExecutor` 来完成这些调用。
+
+- 更多详细用法请阅读 [dbfound java api](https://github.com/nfwork/dbfound/wiki/dbfound-java-api)
 
