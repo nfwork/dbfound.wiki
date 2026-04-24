@@ -13,7 +13,7 @@
   <dependency>
      <groupId>com.github.nfwork</groupId>
      <artifactId>dbfound</artifactId>
-     <version>3.6.6</version>
+     <version>3.6.7</version>
   </dependency>
 
 </dependencies>
@@ -88,7 +88,7 @@
   <dependency>
      <groupId>com.github.nfwork</groupId>
      <artifactId>dbfound-spring-boot-starter</artifactId>
-     <version>3.6.6</version>
+     <version>3.6.7</version>
   </dependency>
   <dependency>
      <groupId>org.springframework.boot</groupId>
