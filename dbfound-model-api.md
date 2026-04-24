@@ -110,7 +110,7 @@ model数据交互以Context为载体，分六大数据存储分区。
   
   2、param参数 空字符串默认会当成null处理，所以在判断参数时，我们只需要判断 ${@param} is not null， 不需要额外判断 ${@param} != ‘’ 。如果业务场景确实需要传入空字符串时需设置 emptyAsNull = false 。  
   
-  3、param命名支持下划线到驼峰的自动映射（反过来不行），如输入参数为userName，我们xml中用${@use_name}也可以获取到值。  
+  3、param参数支持下划线到驼峰的自动映射（反过来不行），如输入参数名为userName，我们xml中用${@user_name}也可以获取到值。  
   
   4、集合参数对应数据类型为数组或List，一般用于 user_id in (${@user_ids}) 或 select #{@fields} from user。更多collection集合参数用法请参考：https://github.com/nfwork/dbfound/wiki/dbfound-model-collection-param
   
