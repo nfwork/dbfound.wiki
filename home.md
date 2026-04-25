@@ -2,7 +2,7 @@
 
 `dbfound` 是一个以 `Model XML + Context + Java API / HTTP API` 为核心的数据接口开发框架，适合用较低的样板代码成本，快速构建后台管理、报表查询、批量处理、数据导入导出等场景。
 
-如果你是第一次接触 `dbfound`，建议先不要从旧版 JSP/UI 标签开始阅读，而是优先理解下面 4 个核心概念：
+如果你是第一次接触 `dbfound`，建议先理解下面 4 个核心概念：
 
 - `modelName`：一个 XML model 的路径标识，例如 `sys/user`
 - `query`：查询接口
@@ -23,10 +23,8 @@
 
 ### 如果你在 Spring Boot 项目中使用
 
-优先建议阅读：
+建议继续阅读：
 
-- [dbfound model api](https://github.com/nfwork/dbfound/wiki/dbfound-model-api)
-- [dbfound model adapter](https://github.com/nfwork/dbfound/wiki/dbfound-model-adapter)
 - [dbfound-spring-boot-starter](https://github.com/nfwork/dbfound-spring-boot-starter)
 
 建议的理解顺序是：
@@ -75,7 +73,7 @@
 - [环境搭建](https://github.com/nfwork/dbfound/wiki/dbfound-environment-setup)
 - [官方示例](https://github.com/nfwork/dbfound/wiki/dbfound-example)
 
-适合第一次接触 `dbfound` 的用户，先把项目跑起来，再理解框架基本结构。
+适合第一次接触 `dbfound` 的用户，先把项目跑起来，再理解框架基本结构，了解dbfound框架的基本配置与参数含义。
 
 ### 2. Model 核心能力
 
@@ -93,9 +91,11 @@
 
 ### 3. 扩展能力
 
+- [dbfound model sqlPart](https://github.com/nfwork/dbfound/wiki/dbfound-model-sqlPart)
+- [dbfound model collection param](https://github.com/nfwork/dbfound/wiki/dbfound-model-collection-param)
 - [dbfound model adapter](https://github.com/nfwork/dbfound/wiki/dbfound-model-adapter)
 
-适合以下场景：
+adapter主要适合以下场景：
 
 - 查询前参数预处理
 - 查询后结果增强
@@ -111,31 +111,6 @@
 ### 5. model开发调试
 
 - [dbfound model debug](https://github.com/nfwork/dbfound/wiki/dbfound-model-debug)
----
-
-## 建议的学习路径
-
-### 路径一：只想尽快写一个查询接口
-
-1. 看 [官方示例](https://github.com/nfwork/dbfound/wiki/dbfound-example)
-2. 看 [dbfound model api](https://github.com/nfwork/dbfound/wiki/dbfound-model-api) 中的 `query / filter / Context`
-3. 写一个最简单的 `model.xml`
-4. 通过 HTTP 或 Java API 调用它
-
-### 路径二：想在 Spring Boot 里正式落地
-
-1. 看 [dbfound-spring-boot-starter](https://github.com/nfwork/dbfound-spring-boot-starter)
-2. 看 [dbfound model api](https://github.com/nfwork/dbfound/wiki/dbfound-model-api)
-3. 看 [dbfound java api](https://github.com/nfwork/dbfound/wiki/dbfound-java-api)
-4. 理解 `modelName / queryName / executeName / Context`
-5. 再看 [dbfound model adapter](https://github.com/nfwork/dbfound/wiki/dbfound-model-adapter)
-
-### 路径三：你维护的是旧版 JSP / 标签项目
-
-1. 看 [dbfound mvc api](https://github.com/nfwork/dbfound/wiki/dbfound-mvc-api)
-2. 看 [dbfound ui api](https://github.com/nfwork/dbfound/wiki/dbfound-ui-api)
-3. 再按需查阅 model api
-
 ---
 
 ## 最小心智模型
