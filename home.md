@@ -112,7 +112,7 @@ adapter主要适合以下场景：
 
 - [dbfound model debug](https://github.com/nfwork/dbfound/wiki/dbfound-model-debug)  
 
-该章节主要介绍如果打印context内容到控制台，以及如何对参数路径进行对照，确认传值与接收是否正常
+该章节主要介绍如何打印context内容到控制台，以及如何对参数路径进行对照，确认传值与接收是否正常
 
 ---
 
