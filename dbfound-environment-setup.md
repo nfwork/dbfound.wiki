@@ -13,7 +13,7 @@
   <dependency>
      <groupId>com.github.nfwork</groupId>
      <artifactId>dbfound</artifactId>
-     <version>3.6.7</version>
+     <version>3.6.8</version>
   </dependency>
 
 </dependencies>
