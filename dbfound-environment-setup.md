@@ -5,7 +5,7 @@
 
 - 首先我们说一下环境基本要求，jdk1.8或更高版本，运行环境tomcat8或更高版本、或其他servlet容器；
 
-- 在创建好maven项目后，我们第一步就是要在pom.xml中引入dbfound依赖（非maven项目就自己把依赖jar导入到lib），因为web项目编译需要，我们也引入了servlet和jsp相关依赖；
+- 在创建好maven项目后，我们第一步就是要在pom.xml中引入dbfound依赖（非maven项目就自己把依赖jar导入到lib）；
 
 ```xml
 <dependencies>
@@ -88,15 +88,11 @@
   <dependency>
      <groupId>com.github.nfwork</groupId>
      <artifactId>dbfound-spring-boot-starter</artifactId>
-     <version>3.6.7</version>
+     <version>3.6.8</version>
   </dependency>
   <dependency>
      <groupId>org.springframework.boot</groupId>
      <artifactId>spring-boot-starter-web</artifactId>
-  </dependency>
-  <dependency>
-     <groupId>org.apache.tomcat.embed</groupId>
-     <artifactId>tomcat-embed-jasper</artifactId>
   </dependency>
  </dependencies>
 ```
