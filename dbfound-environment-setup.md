@@ -76,6 +76,7 @@
 - 这样我们就完成了dbfound的环境搭建；
 - 环境样例demo及源码请从 [https://github.com/nfwork/dbfound-demo](https://github.com/nfwork/dbfound-demo) 下载；
 
+---
 
 ## dbfound+springboot环境搭建
 
@@ -120,6 +121,7 @@ dbfound:
 - 环境样例demo及源码（含dbfoundui）请到 https://github.com/nfwork/dbfound-springboot-demo 下载；
 - 前后端分离，纯api项目请到 https://github.com/nfwork/dbfound-world 下载；
 
+---
 
 ## dbfound配置参数说明
 spring项目配置application.yaml文件，非springboot项目使用dbfound-conf.xml文件进行配置，下面以application.yaml对参数进行说明。如果默认值
