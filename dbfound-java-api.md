@@ -57,8 +57,7 @@ context.setParamData("user_id", userId);
 
 ## ModelEngine 
 - 用于执行 model，非 Spring 项目使用
-- query 返回对象的映射方式默认为 下划线 转 驼峰
-- 可用 @Column （com.nfwork.dbfound.model.reflector） 注解在实体类指定映射的字段名
+- query返回对象默认支持下划线转驼峰，特殊情况可用 @Column （com.nfwork.dbfound.model.reflector） 注解在实体类指定映射的字段名
 
 **方法**
 | 修饰符和类型 | 方法 | 描述 |
@@ -92,8 +91,7 @@ ResponseObject responseObject = ModelEngine.execute(context, "user", "update");
 - 注意： dbfound框架查询，支持数据库字段到JavaBean自动下划线转驼峰，即数据库为user_id，而Java中为userId，无需额外设置。dbfound.system.underscore-to-camel-case是用于返回为Map类型时，是否需要把下划线转为驼峰，与JavaBean对象无关。
 
 ## ModelExecutor
-- dbfound-spring-boot-starter中的类，用于springboot项目，代替 ModelEngine，加入 spring 的事务管理
-- 实例由spring容器管理
+- dbfound-spring-boot-starter中的类，用于springboot项目，代替 ModelEngine，加入spring事务，由spring容器管理
 - query返回对象默认支持下划线转驼峰，特殊情况可用 @Column （com.nfwork.dbfound.model.reflector） 注解在实体类指定映射的字段名
 
 **方法**
