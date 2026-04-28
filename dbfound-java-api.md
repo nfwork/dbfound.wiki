@@ -64,7 +64,7 @@ context.setParamData("user_id", userId);
 | 修饰符和类型 | 方法 | 描述 |
 | --- | --- | --- |
 | public static <T> QueryResponseObject<T> | query(Context context,<br>String modelName,<br>String queryName,<br>String currentPath,<br>boolean autoPaging,<br>Class<T> clazz) | **查询方法**<br>- currentPath：指定 model 获取参数的当前路径（默认为 param）<br>- autoPaging：表示是否分页（默认为 true，但是 context 中没有设置分页参数时不会生效）<br>- clazz：指定返回的类型（默认为 Map<String,Object>）<br>- 注：有重载方法可省略 currentPath、autoPaging、clazz 参数 |
-| public static ResponseObject | batchExecute(Context context,<br>String modelName,<br>String executeName,<br>String sourcePath) | **批量执行操作**<br>- sourcePath：表示批量执行的数组参数的路径（默认为 param.GridData）<br>- 注：有重载方法可省略 sourcePath 参数 |
+| public static ResponseObject | batchExecute(Context context,<br>String modelName,<br>String executeName,<br>String sourcePath) | **批量执行操作**<br>- sourcePath：表示批量执行的数组参数的路径（默认为 param.GridData）<br>- 此方法仅为单纯的for循环处理，不具备sql批处理能力。如果大量数据需要批处理，请使用model api中的batchExecuteSql <br>- 注：有重载方法可省略 sourcePath 参数 |
 | public static ResponseObject | execute(Context context,<br>String modelName,<br>String executeName,<br>String currentPath) | **执行操作**<br>- currentPath：指定当前路径（默认为 param）<br>- 注：有重载方法可省略 currentPath 参数 |
 
 **代码示例**
@@ -102,7 +102,7 @@ ResponseObject responseObject = ModelEngine.execute(context, "user", "update");
 | 修饰符和类型 | 方法 | 描述 |
 | --- | --- | --- |
 | public ResponseObject | execute(Context context, String modelName,<br>String executeName, String currentPath)<br><br>execute(String modelName, String executeName,<br>Object param) | **execute 方法用于执行 execute 标签**<br>- currentPath：指定当前路径<br>- param：设置参数<br>- 注：有重载方法，可省略 currentPath 参数（默认为 param）<br>- 注：context 和 param 需传其一 |
-| public ResponseObject | batchExecute(Context context, String modelName,<br>String executeName, String currentPath)<br><br>batchExecute(String modelName, String executeName,<br>List&lt;?&gt; dataList) | **batchExecute 方法用于批量执行 execute 标签**<br>- currentPath：指定批量执行的数组参数的路径<br>- dataList：设置遍历的数组参数<br>- 注：有重载方法，可省略 currentPath 参数（默认为 param.GridData）<br>- 注：context 和 dataList 需传其一 |
+| public ResponseObject | batchExecute(Context context, String modelName,<br>String executeName, String currentPath)<br><br>batchExecute(String modelName, String executeName,<br>List&lt;?&gt; dataList) | **batchExecute 方法用于批量执行 execute 标签**<br>- currentPath：指定批量执行的数组参数的路径<br>- dataList：设置遍历的数组参数<br>- 注：有重载方法，可省略 currentPath 参数（默认为 param.GridData）<br>- 注：context 和 dataList 需传其一 <br>- 此方法仅为单纯的for循环处理，不具备sql批处理能力。如果大量数据需要批处理，请使用model api中的batchExecuteSql |
 | public &lt;T&gt; List&lt;T&gt; | queryList(Context context, String modelName,<br>String queryName, Class&lt;T&gt; class1)<br><br>queryList(String modelName, String queryName,<br>Object param, Class&lt;T&gt; class1) | **queryList 方法用于执行 query 标签，并返回 List**<br>- class1：指定返回的类型 |
 | public &lt;T&gt; T | queryOne(Context context, String modelName,<br>String queryName, Class&lt;T&gt; class1)<br><br>queryOne(String modelName, String queryName,<br>Object param, Class&lt;T&gt; class1) | **queryOne 方法用于执行 query 标签，并返回单个实体类**<br>- class1：指定返回的类型 |
 | public &lt;T&gt; QueryResponseObject&lt;T&gt; | query(Context context, String modelName,<br>String queryName, String currentPath,<br>boolean autoPaging, Class&lt;T&gt; class1)<br><br>query(String modelName, String queryName,<br>Object param, int start, int limit, Class&lt;T&gt; class1) | **query 方法用于执行 query 标签，并返回 QueryResponseObject**<br>- class1：指定返回的类型 |
