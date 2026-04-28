@@ -94,9 +94,7 @@ ResponseObject responseObject = ModelEngine.execute(context, "user", "update");
 ## ModelExecutor
 - dbfound-spring-boot-starter中的类，用于springboot项目，代替 ModelEngine，加入 spring 的事务管理
 - 实例由spring容器管理
-- 查询参数的映射方式默认为 驼峰 转 下划线
-- query返回对象的映射方式默认为 下划线 转 驼峰
-可用 @Column （com.nfwork.dbfound.model.reflector） 注解在实体类指定映射的字段名
+- query返回对象默认支持下划线转驼峰，特殊情况可用 @Column （com.nfwork.dbfound.model.reflector） 注解在实体类指定映射的字段名
 
 **方法**
 | 修饰符和类型 | 方法 | 描述 |
