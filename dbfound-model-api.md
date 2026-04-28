@@ -470,17 +470,16 @@ context.getLong("outParam.user_id");  //方式二，从context中获取
 
 ## batchSql 标签
 
--   批量执行，数据集可以是参数，也可以从数据库查询
--   sourcePath 和 cursor 不能同时为空
+-   批量循环执行，相当于for语句
 -   batchSql下可以嵌入executeSql、collisionSql等，如逐行对参数进行insert插入，或是逐行对数据格式进行校验
 
 | 属性 | 说明 |
 | --- | --- |
-| sourcePath | 参数路径，参数类型需要为数组|
-| cursor | 查询 sql，返回接口将作为数据集使用 |
-| cursorRootPath | 游标路径，设置了 cursor 时，不能为空 |
+| sourcePath | 参数路径，参数类型需要为数组或List|
 | item | for循环下，子元素；3.5.6开始支持 |
 | index | for循环下，游标；3.5.6开始支持 |
+| cursor | 查询 sql，返回结果将作为数据集使用，已过时 |
+| cursorRootPath | 存放路径，cursor sql执行结果放入context路径，已过时 |
 
 ```xml
 <execute name="copyUserConfig">
