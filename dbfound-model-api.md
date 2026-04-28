@@ -443,7 +443,7 @@ context.getLong("outParam.user_id");  //方式二，从context中获取
 
 ## batchExecuteSql 标签
 
--   动态拼接数组参数，并分批次执行 sql 代码
+-   用于大量数据sql批处理，并支持分批次执行 sql 代码
 -   在 sql 内，**#BATCH\_TEMPLATE\_BEGIN#** 和 **#BATCH\_TEMPLATE\_END#** 内的 sql 块会根据数组参数批量生成，使用逗号分隔
 
 | 属性 | 说明 |
