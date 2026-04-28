@@ -1,5 +1,5 @@
 ## Context
-- 用于定义上下文，参数传递，事务管理等
+- 用于定义上下文，参数传递
 
 **属性**
 | 修饰符和类型 | Field | 描述 |
@@ -15,7 +15,6 @@
 | private Map<String, Object> | cookieDatas | 请求的 cookie 参数 |
 | private Map<String, Object> | headerDatas | 请求的 header 参数 |
 | private Map<String, Object> | outParamDatas | 用于存放自定义数据 outParam 参数，通常是 model 的 query 返回设置的 |
-| private Transaction | transaction | 事务管理，如果需要编程式事务，建议使用 TransactionUtil |
 
 **方法**
 | 修饰符和类型 | 方法 | 描述 |
