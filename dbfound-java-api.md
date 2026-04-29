@@ -132,6 +132,8 @@ ResponseObject responseObject = modelExecutor.execute(context, "user", "update")
 
 ## ResponseObject
 - `model execute` 的响应实体对象，用于表示执行是否成功、响应消息以及返回参数。
+- 通过 `ModelEngine` 或 `ModelExecutor` 调用 `query`、`execute` 方法时，如果能正常返回 `ResponseObject` 或 `QueryResponseObject`，通常就表示执行成功。执行失败一般会直接抛出异常，因此返回对象中的 `success` 通常不会为 `false`。
+- 因此，在 `Java API` 调用场景中，一般不需要通过 `response.getSuccess() == false` 判断执行失败；失败逻辑建议使用异常处理。
 
 | 修饰符和类型 | Field | 描述 |
 | --- | --- | --- |
