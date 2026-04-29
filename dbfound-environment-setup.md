@@ -30,7 +30,7 @@ src/main/resources/
 ```
 
 - `dbfound-conf.xml` 配置文件内容示例如下：
-- 注意：这里配置了`camelCaseToUnderscore=true`要求java对象序列化时，驼峰转化为下划线。但是ResponseObject的outParam、totalCount不受影响，主要为了适配`dbfoundui`，即在纯dbfound项目中，该配置对ResponseObject不生效。spring项目中不受该参数影响，项目使用spring的序列号机制。
+- 注意：这里配置了`camelCaseToUnderscore=true`要求java对象序列化时，驼峰转化为下划线。但是ResponseObject的outParam、totalCount不受影响，主要为了适配`dbfoundui`，即在纯dbfound项目中，该配置对ResponseObject不生效。spring项目中不受该参数影响，项目使用spring的序列化机制。
  
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
