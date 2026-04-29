@@ -217,8 +217,8 @@
          WHERE deleted = 0
         #AND_CLAUSE#
     </sql>
-    <filter name="type_1" condition="${@type} = 1" express="role = 'admin'"/>
-    <filter name="tenant_id" condition="${@ytpe} in (2,3,4)" express="role = 'student'"/>
+    <filter name="type_f1" condition="${@type} = 1" express="role = 'admin'"/>
+    <filter name="type_f2" condition="${@type} in (2,3,4)" express="role = 'student'"/>
 </query>
 ```
 
