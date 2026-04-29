@@ -192,7 +192,7 @@
 	<filter name="user_ids" dataType="collection" express="user_id in (${@user_ids})"/>
 </query>
 ```
--  注意：`filter` 继承于 `param`。声明一个 `filter`，也相当于声明了一个同名 `param`，这个 `param` 可供 `SQL` 语句使用，例如 `express` 语句中的 `type = ${@type}`。
+-  上例中，`filter` 继承于 `param`。声明一个 `filter`，也相当于声明了一个同名 `param`，这个 `param` 可供 `SQL` 语句使用，例如 `express` 语句中的 `type = ${@type}`。user_ids则实现了集合参数的in操作。
 
 ```xml
 <query name="activeUser">
@@ -208,6 +208,22 @@
 ```
 
 - 上例中，`status` 只有在传入有效值时才生效；`tenant_id` 使用 `session` 域参数，并通过 `active="true"` 固定追加租户过滤条件。
+
+```xml
+<query name="activeUser">
+    <sql>
+        SELECT *
+          FROM sys_user
+         WHERE deleted = 0
+        #AND_CLAUSE#
+    </sql>
+    <filter name="type_1" condition="${@type} = 1" express="role = 'admin'"/>
+    <filter name="tenant_id" condition="${@ytpe} in (2,3,4)" express="role = 'student'"/>
+</query>
+```
+
+- 上例中，实现基于type的分组过滤查询，当`type = 1` 查询管理员，当`type in （2,3,4）`时查询学生。
+
 
 ## verifier 标签
 
