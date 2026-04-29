@@ -38,6 +38,7 @@ src/main/resources/
 
  <system>
     <openLog>true</openLog>
+    <camelCaseToUnderscore>true</camelCaseToUnderscore> <!-- java对象序列化时，驼峰转化为下划线 -->
  </system>
 
  <database>
