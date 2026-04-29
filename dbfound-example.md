@@ -109,7 +109,7 @@ CREATE TABLE `user` (
 {
     "success": true,
     "message": "success",
-    "outParam": null
+    "out_param": null
 }
 ```
 ### 3、修改案例
@@ -608,6 +608,11 @@ public class UserAdapter implements QueryAdapter<User> {
   ]
 }
 ```
+
+### 演示案例完整源代码
+请参加项目：https://github.com/nfwork/dbfound-world 
+
+---
 
 
 
