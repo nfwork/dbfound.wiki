@@ -222,7 +222,7 @@
 </query>
 ```
 
-- 上例中，实现基于`role_type`的分组过滤查询，当`type = 1` 查询管理员，当`type in （2,3,4）`时查询学生。
+- 上例中，实现基于`role_type`的分组过滤查询，当`role_type = 1` 查询管理员，当`role_type in （2,3,4）`时查询学生。
 
 
 ## verifier 标签
