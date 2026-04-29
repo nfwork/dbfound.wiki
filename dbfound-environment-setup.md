@@ -1,11 +1,10 @@
-
 ## dbfound环境搭建
 
-- 当前dbfound分两个大版本进行开发，dbfound 3.x系列对应javax-servlet，dbfound 4.x对应yakarta-servlet，下面都以javax为例子说明；
+- 当前 `dbfound` 分为两个主要版本系列：`dbfound 3.x` 对应 `javax-servlet`，`dbfound 4.x` 对应 `jakarta-servlet`。下面示例均以 `javax` 版本为例进行说明；
 
-- 首先我们说一下环境基本要求，jdk1.8或更高版本，运行环境tomcat8或更高版本、或其他servlet容器；
+- 环境基本要求：`JDK 1.8` 或更高版本，运行环境为 `Tomcat 8` 或更高版本，也可以使用其他兼容的 `Servlet` 容器；
 
-- 在创建好maven项目后，我们第一步就是要在pom.xml中引入dbfound依赖（非maven项目就自己把依赖jar导入到lib）；
+- 创建好 `Maven` 项目后，第一步是在 `pom.xml` 中引入 `dbfound` 依赖。非 `Maven` 项目需要手动将相关 `jar` 包导入到 `WEB-INF/lib` 目录；
 
 ```xml
 <dependencies>
@@ -18,9 +17,19 @@
 
 </dependencies>
 ```
-- 在classpath下创建model文件夹，用于存放model xml文件
-- 然后在classpath下创建dbfound-conf.xml；
-- 配置文件dbfound-conf.xml内如如下：
+
+- 在 `classpath` 下创建 `model` 文件夹，用于存放 `model xml` 文件；
+- 然后在 `classpath` 下创建 `dbfound-conf.xml` 配置文件；
+- 一个常见的资源目录结构如下：
+
+```text
+src/main/resources/
++-- dbfound-conf.xml
+`-- model/
+    `-- demo.xml
+```
+
+- `dbfound-conf.xml` 配置文件内容示例如下：
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -50,7 +59,7 @@
 </dbfound>
 ```
 
-- 然后再web.xml中加入dbfound启动配置如下：
+- 然后在 `web.xml` 中加入 `dbfound` 启动配置。该配置会注册 `DispatcherFilter`，用于接管请求并分发到 `dbfound` 的处理流程中：
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -72,17 +81,17 @@
 </web-app>
 ```
 
-- 如果需要使用dbfoundui，我们把DBFoundUI资源包放入到webapp跟目录下面；
-- 这样我们就完成了dbfound的环境搭建；
-- 环境样例demo及源码请从 [https://github.com/nfwork/dbfound-demo](https://github.com/nfwork/dbfound-demo) 下载；
+- 如果需要使用 `dbfoundui`，将 `DBFoundUI` 资源包放入 `webapp` 根目录下；
+- 到这里，普通 `Servlet` 项目的 `dbfound` 环境就搭建完成了；
+- 环境样例 `demo` 及源码请从 [https://github.com/nfwork/dbfound-demo](https://github.com/nfwork/dbfound-demo) 下载；
 
 ---
 
 ## dbfound+springboot环境搭建
 
-- 首先我们说一下环境基本要求，jdk1.8或更高版本，运行环境tomcat8或更高版本、或其他servlet容器；
-- dbfound 3.x系列对应 springboot 2.x，dbfound 4.x系列对应springboot 3.x，使用时注意版本；
-- 在创建好maven项目后，首先引入dbfound-spring-boot-starter依赖，如下：
+- 环境基本要求：`JDK 1.8` 或更高版本，运行环境为 `Tomcat 8` 或更高版本，也可以使用其他兼容的 `Servlet` 容器；
+- `dbfound 3.x` 系列对应 `Spring Boot 2.x`，`dbfound 4.x` 系列对应 `Spring Boot 3.x`，使用时请注意版本匹配；
+- 创建好 `Maven` 项目后，首先引入 `dbfound-spring-boot-starter` 依赖。通常还需要引入 `spring-boot-starter-web`，用于提供基础的 `Web` 运行能力：
 
 ```xml
 <dependencies>
@@ -98,7 +107,7 @@
  </dependencies>
 ```
 
-然后在springboot的配置文件中，加入dbfound的配置：
+然后在 `Spring Boot` 的配置文件中加入 `dbfound` 配置，例如 `application.yaml`：
 
 ```yml
 dbfound:
@@ -115,27 +124,39 @@ dbfound:
       dialect: MySqlDialect
 ```
 
-- 然后在web跟目录webapp下面放入DBFoundUI资源包（如果不使用dbfoundui，该步可以省去）；
-- 在claspath下面创建model文件夹，存放model文件；
-- 这样我们就完成了dbfound+springboot环境搭建；
-- 环境样例demo及源码（含dbfoundui）请到 https://github.com/nfwork/dbfound-springboot-demo 下载；
-- 前后端分离，纯api项目请到 https://github.com/nfwork/dbfound-world 下载；
+- 然后在 `webapp` 根目录下放入 `DBFoundUI` 资源包。如果不使用 `dbfoundui`，该步骤可以省略；
+- 在 `classpath` 下创建 `model` 文件夹，用于存放 `model` 文件；
+- 一个常见的 `Spring Boot` 资源目录结构如下：
+
+```text
+src/main/resources/
++-- application.yaml
+`-- model/
+    `-- demo.xml
+```
+
+- 到这里，`dbfound + Spring Boot` 环境就搭建完成了；
+- 环境样例 `demo` 及源码（含 `dbfoundui`）请到 [https://github.com/nfwork/dbfound-springboot-demo](https://github.com/nfwork/dbfound-springboot-demo) 下载；
+- 前后端分离、纯 `api` 项目请到 [https://github.com/nfwork/dbfound-world](https://github.com/nfwork/dbfound-world) 下载；
 
 ---
 
 ## dbfound配置参数说明
-spring项目配置application.yaml文件，非springboot项目使用dbfound-conf.xml文件进行配置，下面以application.yaml对参数进行说明。如果默认值
+
+`Spring Boot` 项目通常使用 `application.yaml` 文件进行配置，非 `Spring Boot` 项目使用 `dbfound-conf.xml` 文件进行配置。下面以 `application.yaml` 为例说明常用参数及默认值：
+
 ```yaml
 dbfound:
   system:
-    open-log: true #是否打开dbfound日志,默认打开
-    log-with-param-sql: false #是否将完整参数融合打印在sql语句里面，而非 ? ，默认false
-    model-root-path: ${@classpath}/model #model文件的根目录，默认 ${@classpath}/model
-    model-modify-check: false #是否实时检查model xml文件是否更新，实现热加载，默认false
+    open-log: true # 是否打开dbfound日志，默认打开
+    log-with-param-sql: false # 是否将完整参数合并打印到sql语句中，而不是使用 ? 占位，默认false
+    model-root-path: ${@classpath}/model # model文件根目录，默认 ${@classpath}/model
+    model-modify-check: false # 是否实时检查model xml文件更新，用于实现热加载，默认false
+    underscore-to-camel-case: false #查询默认使用map返回数据时，是否需要将下划线转化为驼峰，默认false
   web:
-    open-session: true #是否打开session，默认true。关闭后再不获取session中的数据，如项目中不使用session建议关闭。
-    base-path: ${@contextPath}  #dbfoundui静态资源的跟路径，一般设置为${@contextPath}，也可以不设置。
-    json-string-auto-cover: true #get和post参数，如果是json字符串，是否自动转化为json对象，默认true。
+    open-session: true # 是否打开session，默认true。关闭后不再获取session中的数据，如项目中不使用session建议关闭。
+    base-path: ${@contextPath}  # dbfoundui静态资源的根路径，一般设置为${@contextPath}，也可以不设置。
+    json-string-auto-cover: true # get和post参数如果是json字符串，是否自动转化为json对象，默认true。
   datasource:
     db0:
       url: jdbc:mysql://127.0.0.1:3306/dbfound?useUnicode=true&characterEncoding=utf8&serverTimezone=GMT%2B8
@@ -152,14 +173,15 @@ dbfound:
       provide-name: slave  # 数据库连接池名，第一个一般作为默认，不进行设置。多数据源时，用该字段进行区分。
 ```
 
-**配置技巧**  
-- 通常情况下使用默认参数就可以了，如有特殊要求时再进行配置声明。  
-- 在开发过程中，我们通常在application-dev.yaml配置相应的测试参数，以实现model文件自动热加载
+**配置技巧**
+- 通常情况下使用默认参数即可，有特殊要求时再显式声明配置项；
+- 开发过程中，通常会在 `application-dev.yaml` 中配置测试环境参数，以实现 `model` 文件自动热加载；
+
 ```yaml
 dbfound:
   system:
     model-modify-check: true
-    #在idea环境下设置model文件的路径为src下，避免修改后文件没有自动同步到target，导致热加载失效
+    # 在idea环境下设置model文件的路径为src下，避免修改后文件没有自动同步到target，导致热加载失效
     model-root-path: ${@projectRoot}/src/main/resources/model
 ```
 
