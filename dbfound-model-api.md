@@ -189,10 +189,10 @@
 		#WHERE_CLAUSE#
 	</sql>
 	<filter name="type" dataType="number" express="type = ${@type}"/>
-	<filter name="user_ids" dataType="collection" express="user_id in (${@user_ids})"/>
+	<filter name="ids" dataType="collection" express="id in (${@ids})"/>
 </query>
 ```
--  上例中，`filter` 继承于 `param`。声明一个 `filter`，也相当于声明了一个同名 `param`，这个 `param` 可供 `SQL` 语句使用，例如 `express` 语句中的 `type = ${@type}`。user_ids则实现了集合参数的in操作。
+-  上例中，`filter` 继承于 `param`。声明一个 `filter`，也相当于声明了一个同名 `param`，这个 `param` 可供 `SQL` 语句使用，例如 `express` 语句中的 `type = ${@type}`。`ids`则实现了集合参数的`in`操作。
 
 ```xml
 <query name="activeUser">
@@ -203,11 +203,11 @@
         #AND_CLAUSE#
     </sql>
     <filter name="status" express="status = ${@status}"/>
-    <filter name="tenant_id" scope="session" active="true" express="tenant_id = ${@tenant_id}"/>
+    <filter name="user_id" scope="session" active="true" express="creat_by = ${@user_id}"/>
 </query>
 ```
 
-- 上例中，`status` 只有在传入有效值时才生效；`tenant_id` 使用 `session` 域参数，并通过 `active="true"` 固定追加租户过滤条件。
+- 上例中，`status` 只有在传入有效值时才生效；`user_id` 使用 `session` 域参数，并通过 `active="true"` 固定追加，只能查询自己创建的记录。
 
 ```xml
 <query name="activeUser">
@@ -217,12 +217,12 @@
          WHERE deleted = 0
         #AND_CLAUSE#
     </sql>
-    <filter name="type_f1" condition="${@type} = 1" express="role = 'admin'"/>
-    <filter name="type_f2" condition="${@type} in (2,3,4)" express="role = 'student'"/>
+    <filter name="role_type_f1" condition="${@role_type} = 1" express="role = 'admin'"/>
+    <filter name="role_type_f2" condition="${@role_type} in (2,3,4)" express="role = 'student'"/>
 </query>
 ```
 
-- 上例中，实现基于type的分组过滤查询，当`type = 1` 查询管理员，当`type in （2,3,4）`时查询学生。
+- 上例中，实现基于`role_type`的分组过滤查询，当`type = 1` 查询管理员，当`type in （2,3,4）`时查询学生。
 
 
 ## verifier 标签
