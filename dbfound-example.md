@@ -1,6 +1,7 @@
 ### 准备工作
-创建一个springboot项目，引入dbfound-spring-boot-start依赖，写好启动类；
-创建数据库表user；配置好dbfound数据库链接信息；
+创建一个 `Spring Boot` 项目，引入 `dbfound-spring-boot-start` 依赖，并编写好启动类。
+
+然后创建数据库表 `user`，并配置好 `dbfound` 的数据库连接信息。本文后续示例都会基于这张表展开。
 ```sql
 CREATE TABLE `user` (
   `user_id` int(11) NOT NULL AUTO_INCREMENT,
@@ -14,7 +15,9 @@ CREATE TABLE `user` (
 );
 ```
 ### 1、查询案例
-创建文件user.xml放入到resources下的model目录，定义用户查询接口，可以根据user_name、user_code、time_from、time_to进行查询； limit和start控制分页逻辑；
+在 `resources/model` 目录下创建 `user.xml`，用于定义用户查询接口。
+
+该接口支持按 `user_name`、`user_code`、`time_from`、`time_to` 过滤数据；`limit` 和 `start` 用于控制分页。
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <model xmlns="http://dbfound.googlecode.com/model" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://dbfound.googlecode.com/model https://raw.githubusercontent.com/nfwork/dbfound/master/tags/model.xsd">
@@ -36,7 +39,7 @@ CREATE TABLE `user` (
     </query>
 </model>
 ```
-请求地址http://localhost:8080/user.query 即可调用该接口，demo中采用Content-Type：application/json方式请求；
+请求地址为 `http://localhost:8080/user.query`。示例中使用 `Content-Type: application/json` 方式提交参数：
 ```json
 {
     "user_name" : "小明",
@@ -67,7 +70,9 @@ CREATE TABLE `user` (
 }
 ```
 ### 2、新增案例
-在案例1中创建的user.xml中,创建一个名为add的execute，用来添加用户;正常情况下create_by从登陆session中获取，案例中为了方便直接写死1；
+在案例 1 创建的 `user.xml` 中，新增一个名为 `add` 的 `execute`，用于添加用户。
+
+正常业务中，`create_by` 通常会从登录 `session` 中获取；为了让示例更简单，这里直接写成 `1`。
 ```xml
 <execute name="add">
     <sqls>
@@ -91,7 +96,7 @@ CREATE TABLE `user` (
     </sqls>
 </execute>
 ```
-请求地址http://localhost:8080/user.execute!add 传入如下参数：
+请求地址为 `http://localhost:8080/user.execute!add`，传入如下参数：
 ```json
 {
 	"user_name" : "小明",
@@ -108,7 +113,7 @@ CREATE TABLE `user` (
 }
 ```
 ### 3、修改案例
-创建一个名为update的execute，用来修改用户
+创建一个名为 `update` 的 `execute`，用于根据 `user_id` 修改用户名称。
 ```xml
 <execute name="update">
     <sqls>
@@ -120,7 +125,7 @@ CREATE TABLE `user` (
     </sqls>
 </execute>
 ```
-请求地址http://localhost:8080/user.execute!update ，请求参数如下：
+请求地址为 `http://localhost:8080/user.execute!update`，请求参数如下：
 ```json
 {
 	"user_name" : "小明1",
@@ -128,19 +133,19 @@ CREATE TABLE `user` (
 }
 ```
 ### 4、删除案例
-创建一个名为delete的execute，用来删除用户；这次我们允许批量删除
+创建一个名为 `delete` 的 `execute`，用于删除用户。这里通过 `batchSql` 支持批量删除，每次循环处理 `userList` 中的一条数据。
 ```xml
 <execute name="delete">
     <sqls>
         <batchSql sourcePath="userList">
             <executeSql>
-                delete from sys_user where user_id= ${@user_id} 
+                delete from user where user_id= ${@user_id}
             </executeSql>
         </batchSql>
     </sqls>
 </execute>
 ```
-请求地址 http://localhost:8080/user.execute!delete ,请求参数如下：
+请求地址为 `http://localhost:8080/user.execute!delete`，请求参数如下：
 ```json
 {
 	"userList":[
@@ -149,8 +154,10 @@ CREATE TABLE `user` (
 	]
 }
 ```
-### 5、保存案列
-当user_id为空的时候调用新增，否则调用修改；注意otherwise 需要dbfound-3.0.1后 才支持；
+### 5、保存案例
+创建一个名为 `save` 的 `execute`，用于统一处理新增和修改。
+
+当 `user_id` 为空时调用新增逻辑；否则调用修改逻辑。注意：`otherwiseSql` 需要 `dbfound 3.0.1` 及以上版本才支持。
 ```xml
 <execute name="save">
     <sqls>
@@ -163,9 +170,27 @@ CREATE TABLE `user` (
     </sqls>
 </execute>
 ```
+新增时可以不传 `user_id`：
+```json
+{
+    "user_name" : "小李",
+    "user_code" : "xiaoli",
+    "password"  : "123456123"
+}
+```
+
+修改时传入 `user_id` 即可：
+```json
+{
+    "user_id"   : 1,
+    "user_name" : "小明1"
+}
+```
 
 ### 6、批量导入用户
-创建一个userBatch.xml文件，用来定义导入接口；
+创建 `userBatch.xml` 文件，用于定义批量导入接口。
+
+该示例使用 `batchExecuteSql` 一次性生成批量插入语句；如果 `user_code` 已存在，则通过 `ON DUPLICATE KEY update` 更新用户名。
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <model xmlns="http://dbfound.googlecode.com/model" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://dbfound.googlecode.com/model https://raw.githubusercontent.com/nfwork/dbfound/master/tags/model.xsd">
@@ -192,7 +217,7 @@ CREATE TABLE `user` (
     </execute>
 </model>
 ```
-请求地址http://localhost:8080/userBatch.execute ，请求参数如下：
+请求地址为 `http://localhost:8080/userBatch.execute`，请求参数如下：
 ```json
 {
   "userList":[
@@ -209,9 +234,10 @@ CREATE TABLE `user` (
   ]
 }
 ```
-### 7、批量查询案例 
-有时候一个功能，查询条件有多个下拉框需要从数据库取值；我们可以一次性查询多个返回；
-在userBatch.xml中，添加一个名为batchGet的execute；
+### 7、批量查询案例
+有些页面初始化时，需要同时加载多个下拉框或基础数据。如果逐个请求接口，前端需要发起多次请求；这里可以通过一个 `execute` 一次性返回多组查询结果。
+
+在 `userBatch.xml` 中添加一个名为 `batchGet` 的 `execute`：
 ```xml
 <execute name="batchGet">
     <sqls>
@@ -220,8 +246,9 @@ CREATE TABLE `user` (
     </sqls>
 </execute>
 ```
-请求接口地址：http://localhost:8080/userBatch.execute!batchGet
-返回接口如下：
+请求接口地址为 `http://localhost:8080/userBatch.execute!batchGet`。
+
+返回结果如下：
 ```json
 {
     "success": true,
@@ -262,8 +289,10 @@ CREATE TABLE `user` (
     }
 }
 ```
-### 8、批量添加 有user_id就修改，没有就新增；
-在userBatch.xml 新增一个名为batchAdd的execute，定义批量添加接口；注意新增和修改调用之前user.xml中定义的方法
+### 8、批量添加 有 `user_id` 就修改，没有就新增；
+在 `userBatch.xml` 中新增一个名为 `batchAdd` 的 `execute`，用于批量保存用户。
+
+每条数据都会先判断是否存在 `user_id`：有 `user_id` 时调用 `user.xml` 中的 `update`，没有 `user_id` 时调用 `user.xml` 中的 `add`。
 ```xml
 <execute name="batchAdd">
 <sqls>
@@ -278,7 +307,7 @@ CREATE TABLE `user` (
 </sqls>
 </execute>
 ```
-请求地址http://localhost:8080/userBatch.execute!batchAdd 请求参数如下：
+请求地址为 `http://localhost:8080/userBatch.execute!batchAdd`，请求参数如下：
 ```json
 {
 	"userList":[
@@ -294,11 +323,15 @@ CREATE TABLE `user` (
 	]
 }
 ```
-### 9、dbfound内置批量新增GridData
-当提交数据中包含了一个GridData的数组，则会触发dbfound内置的批量新增；
-同时内置了一个addOrUpdate的特定execute名，根据属性 _status 动态判断是新增，还是修改；
-_status为old则表面是老数据进行修改，为new则表示新数据进行新增；分别调用model中 名为 add 和 update的execute方法；
-拿user.xml举例，请求 http://localhost:8080/user.execute!addOrUpdate 请求参数如下：
+### 9、`dbfound` 内置批量新增 `GridData`
+当提交数据中包含 `GridData` 数组时，会触发 `dbfound` 内置的批量保存能力。
+
+框架内置了一个特殊的 `execute` 名称：`addOrUpdate`。它会根据每条数据的 `_status` 属性动态判断是新增还是修改：
+
+- `_status` 为 `new` 时，表示新增数据，会调用当前 `model` 中名为 `add` 的 `execute`。
+- `_status` 为 `old` 时，表示已有数据，会调用当前 `model` 中名为 `update` 的 `execute`。
+
+以 `user.xml` 为例，请求地址为 `http://localhost:8080/user.execute!addOrUpdate`，请求参数如下：
 ```json
 {
   "GridData": [
@@ -318,7 +351,10 @@ _status为old则表面是老数据进行修改，为new则表示新数据进行�
 }
 ```
 
-### 10、多表插入 第一张表自动生成主键id，作为第二张表的外键
+### 10、多表插入 第一张表自动生成主键 `id`，作为第二张表的外键
+有些业务需要先插入主表，再把主表生成的主键作为子表外键继续插入。可以通过 `generatedKeyParam` 获取第一条 `executeSql` 生成的主键，并写入到输出参数 `user_id` 中。
+
+下面示例中，先向 `user` 表插入数据，再将生成的 `user_id` 写入 `table2`：
 ```xml
 <execute name="addTwoTable">
     <param name="user_id" ioType="out"/>
@@ -344,9 +380,28 @@ _status为old则表面是老数据进行修改，为new则表示新数据进行�
     </sqls>
 </execute>
 ```
+请求参数示例：
+```json
+{
+    "user_name" : "小明",
+    "user_code" : "xiaoming",
+    "password"  : "123456123"
+}
+```
+
+执行成功后，`outParam.user_id` 中会包含新生成的用户主键：
+```json
+{
+    "success": true,
+    "message": "success",
+    "outParam": {
+        "user_id": 1
+    }
+}
+```
 
 ### 11、集合参数
-dbfound 2.6.1后支持 dataType="collection" 用于处理sql集合类赋值，如in场景；
+`dbfound 2.6.1` 之后支持 `dataType="collection"`，用于处理 `SQL` 中的集合参数，常见场景是 `in` 查询。
 ```xml
 <query name="getByIds">
     <sql>
@@ -361,13 +416,13 @@ dbfound 2.6.1后支持 dataType="collection" 用于处理sql集合类赋值，�
     </sql>
 </query>
 ```
-请求参数如下
+请求参数如下：
 ```json
 {
 	"ids":[14,15]
 }
 ```
-返回结果
+返回结果如下：
 ```json
 {
     "success": true,
@@ -392,13 +447,17 @@ dbfound 2.6.1后支持 dataType="collection" 用于处理sql集合类赋值，�
     "totalCounts": 2
 }
 ```
-注意： 对于普通类型的集合直接使用即可，如果是对象类集合，则需要额外指定下属性路径；比如集合中位一个User对象，业务是需要取值user_id这个属性；
+注意：普通类型的集合可以直接使用。如果集合元素是对象，则需要额外指定属性路径。
+
+例如集合中每个元素都是一个 `User` 对象，但实际查询只需要取 `user_id`，可以这样声明：
 ```xml
 <param name="ids" dataType="collection" innerPath="user_id"/>
 ```
 
 ### 12、适配器
-框架为query和execute提供了适配器，用于数据适配；
+框架为 `query` 和 `execute` 提供了适配器，用于在执行前后进行数据适配。
+
+下面示例为 `query` 配置了 `UserAdapter`，并在查询完成后将 `tags` 字符串拆分成数组，方便前端直接使用。
 ```xml
 <query adapter="com.dbfound.world.UserAdapter">
     <sql>
@@ -439,7 +498,10 @@ public class UserAdapter implements QueryAdapter<User> {
     }
 }
 ```
-### 13、caseWhen条件判断案列
+### 13、`caseWhen` 条件判断案例
+`caseSql` 可以用于多分支条件判断，效果类似程序中的 `if / else if / else`。
+
+下面示例会根据 `flag` 的值调用不同的 `execute`：
 ```xml
 <execute name="caseWhen">
     <sqls>
@@ -457,8 +519,19 @@ public class UserAdapter implements QueryAdapter<User> {
     </sqls>
 </execute>
 ```
+请求参数示例：
+```json
+{
+    "flag": 1,
+    "user_name" : "小明",
+    "user_code" : "xiaoming",
+    "password"  : "123456123"
+}
+```
 
-### 14、id集合删除，并返回成功删除的条数
+### 14、`id` 集合删除，并返回成功删除的条数
+通过 `affectedCountParam` 可以把 `SQL` 影响的行数写入输出参数。下面示例会批量删除指定 `user_id`，并返回实际删除成功的条数。
+
 ```xml
 <execute name="deleteByList">
     <param name="delete_num" ioType="out" dataType="number" />
@@ -469,13 +542,13 @@ public class UserAdapter implements QueryAdapter<User> {
     </sqls>
 </execute>
 ```
-请求参数
+请求参数如下：
 ```json
 {
   "user_id_list":[1,2,3,18]
 }
 ```
-响应体
+响应体如下：
 ```json
 {
     "success": true,
@@ -487,8 +560,10 @@ public class UserAdapter implements QueryAdapter<User> {
 }
 ```
 
-### 15、查询返回List Integer数据
--  通常情况下，查询返回的是一个对象；偶尔也有只需要一个list简单类型的情况；3.3.5后开始支持；
+### 15、查询返回 `List<Integer>` 数据
+通常情况下，`query` 返回的是对象列表；但有些场景只需要返回简单类型列表，例如只返回一组用户 `ID`。
+
+`dbfound 3.3.5` 之后开始支持这种写法，可以通过 `entity` 指定返回元素类型：
 ```xml
 <query name="getAll" entity="java.lang.Integer">
     <sql>
@@ -496,7 +571,7 @@ public class UserAdapter implements QueryAdapter<User> {
     </sql>
 </query>
 ```
-返回如下
+返回如下：
 ```json
 {
     "datas": [
@@ -515,9 +590,10 @@ public class UserAdapter implements QueryAdapter<User> {
 }
 ```
 
-### 16、excel数据导出
-- 所有的query对象，都支持excel导出；拿user.xml中的 默认query（query没有name)举例；我们只需要将 .query 换成 .export即可。
-- 访问地址：http://localhost:8080/user.export 就可以将数据导出了；需要传入导出参数制定excel列信息；
+### 16、`Excel` 数据导出
+所有 `query` 对象都支持 `Excel` 导出。以 `user.xml` 中的默认 `query`（即没有配置 `name` 的 `query`）为例，只需要将请求地址中的 `.query` 换成 `.export` 即可。
+
+访问地址为 `http://localhost:8080/user.export`。导出时需要传入查询参数和 `Excel` 列配置：
 ```json
 {
   "parameters": {
