@@ -55,7 +55,7 @@ CREATE TABLE `user` (
 {
     "success": true,
     "message": "success",
-    "outParam": null,
+    "out_param": null,
     "datas": [
         {
             "create_by": 1,
@@ -66,7 +66,7 @@ CREATE TABLE `user` (
             "create_date": "2021-08-01 00:00:00"
         }
     ],
-    "totalCounts": 1
+    "total_counts": 1
 }
 ```
 ### 2、新增案例
@@ -253,7 +253,7 @@ CREATE TABLE `user` (
 {
     "success": true,
     "message": "success",
-    "outParam": {
+    "out_param": {
         "data2": [
             {
                 "create_by": 1,
@@ -394,7 +394,7 @@ CREATE TABLE `user` (
 {
     "success": true,
     "message": "success",
-    "outParam": {
+    "out_param": {
         "user_id": 1
     }
 }
@@ -427,7 +427,7 @@ CREATE TABLE `user` (
 {
     "success": true,
     "message": "success",
-    "outParam": {},
+    "out_param": {},
     "datas": [
         {
             "create_by": 1,
@@ -444,7 +444,7 @@ CREATE TABLE `user` (
             "create_date": "2022-07-09 09:02:22"
         }
     ],
-    "totalCounts": 2
+    "total_counts": 2
 }
 ```
 注意：普通类型的集合可以直接使用。如果集合元素是对象，则需要额外指定属性路径。
@@ -554,7 +554,7 @@ public class UserAdapter implements QueryAdapter<User> {
     "success": true,
     "message": "success",
     "code": null,
-    "outParam": {
+    "out_param": {
         "delete_num": 1
     }
 }
@@ -586,7 +586,7 @@ public class UserAdapter implements QueryAdapter<User> {
     ],
     "success": true,
     "message": "success",
-    "totalCounts": 8
+    "total_counts": 8
 }
 ```
 
