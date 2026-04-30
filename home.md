@@ -91,15 +91,15 @@
 
 ### 3. 扩展能力
 
-- [dbfound model sqlPart](https://github.com/nfwork/dbfound/wiki/dbfound-model-sqlPart)
-- [dbfound model collection param](https://github.com/nfwork/dbfound/wiki/dbfound-model-collection-param)
-- [dbfound model adapter](https://github.com/nfwork/dbfound/wiki/dbfound-model-adapter)
+- [dbfound model sqlPart](https://github.com/nfwork/dbfound/wiki/dbfound-model-sqlPart)  
+主要介绍`sqlPart`使用
+- [dbfound model collection param](https://github.com/nfwork/dbfound/wiki/dbfound-model-collection-param)  
+主要介绍`集合参数`使用
+- [dbfound excel export](https://github.com/nfwork/dbfound/wiki/dbfound-excel-export)  
+主要介绍`dbfound`数据导出，支持（xlsx、xls、csv）
+- [dbfound model adapter](https://github.com/nfwork/dbfound/wiki/dbfound-model-adapter)  
+主要介绍`adapter`使用，主要适合以下场景(查询前参数预处理、查询后结果增强、execute 前后做权限校验、日志记录或补充逻辑）
 
-adapter主要适合以下场景：
-
-- 查询前参数预处理
-- 查询后结果增强
-- execute 前后做权限校验、日志记录或补充逻辑
 
 ### 4. MVC / JSP 场景
 
