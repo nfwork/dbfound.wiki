@@ -1,8 +1,8 @@
 ## dbfound环境搭建
 
-- 当前 `dbfound` 分为两个主要版本系列：`dbfound 3.x` 对应 `javax-servlet`，`dbfound 4.x` 对应 `jakarta-servlet`。下面示例均以 `javax` 版本为例进行说明；
+- 当前 `dbfound` 分为两个主要版本系列：`dbfound 3.x` 对应 `javax-servlet`，`dbfound 4.x` 对应 `jakarta-servlet`。下面示例均以 `jakarta` 版本为例进行说明；
 
-- 环境基本要求：`JDK 1.8` 或更高版本，运行环境为 `Tomcat 8` 或更高版本，也可以使用其他兼容的 `Servlet` 容器；
+- 环境基本要求：`JDK 11` 或更高版本，运行环境为 `Tomcat 10` 或更高版本，也可以使用其他兼容的 `Servlet` 容器；
 
 - 创建好 `Maven` 项目后，第一步是在 `pom.xml` 中引入 `dbfound` 依赖。非 `Maven` 项目需要手动将相关 `jar` 包导入到 `WEB-INF/lib` 目录；
 
@@ -12,7 +12,7 @@
   <dependency>
      <groupId>com.github.nfwork</groupId>
      <artifactId>dbfound</artifactId>
-     <version>3.6.8</version>
+     <version>4.4.0</version>
   </dependency>
 
 </dependencies>
@@ -91,7 +91,7 @@ src/main/resources/
 
 ## dbfound+springboot环境搭建
 
-- 环境基本要求：`JDK 1.8` 或更高版本，运行环境为 `Tomcat 8` 或更高版本，也可以使用其他兼容的 `Servlet` 容器；
+- 环境基本要求：`JDK 17` 或更高版本，运行环境为 `Tomcat 10` 或更高版本，也可以使用其他兼容的 `Servlet` 容器；
 - `dbfound 3.x` 系列对应 `Spring Boot 2.x`，`dbfound 4.x` 系列对应 `Spring Boot 3.x`，使用时请注意版本匹配；
 - 创建好 `Maven` 项目后，首先引入 `dbfound-spring-boot-starter` 依赖。通常还需要引入 `spring-boot-starter-web`，用于提供基础的 `Web` 运行能力：
 
@@ -100,7 +100,7 @@ src/main/resources/
   <dependency>
      <groupId>com.github.nfwork</groupId>
      <artifactId>dbfound-spring-boot-starter</artifactId>
-     <version>3.6.8</version>
+     <version>4.4.0</version>
   </dependency>
   <dependency>
      <groupId>org.springframework.boot</groupId>
