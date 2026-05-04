@@ -636,3 +636,22 @@ context.getLong("outParam.user_id");  //方式二，从context中获取
 </execute>
 ```
 更多用法请参考 https://github.com/nfwork/dbfound/wiki/dbfound-model-debug
+
+
+## model http api 访问控制
+
+- 通常情况下所有的`query`和`execute`都可以通过http接口访问，3.x版本3.7.0（4.x版本4.4.0）之后支持配置`dbfound.web.api-allow-urls`来配置白名单，配置后只有配置的api才能通过http访问。该参数不配置的情况,所有的都可以访问。
+
+```yaml
+dbfound:
+  web:
+    api-allow-urls: 
+      - /sys/user.query
+      - /sys/user.execute!add
+      - /sys/role.query
+      - /sys/function.query
+      - /sys/function.export
+      - /sys/function.execute!add
+```
+
+
