@@ -71,7 +71,7 @@ dbfound:
 ```
 
 ## Java API 调用
-- Java 调用方式详情参加`java api`中`ModelExecutor`用法说明与使用案例。
+- Java 调用方式详情参考`java api`中`ModelExecutor`用法说明与使用案例。
 - Java 参数传递参考`java api`中`Context`用法说明与使用案例。
 
 ---
