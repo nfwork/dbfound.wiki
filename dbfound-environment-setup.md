@@ -1,8 +1,8 @@
-## dbfound环境搭建
+## dbfound 环境搭建
 
-- 当前 `dbfound` 分为两个主要版本系列：`dbfound 3.x` 对应 `javax-servlet`，`dbfound 4.x` 对应 `jakarta-servlet`。下面示例均以 `jakarta` 版本为例进行说明；
+- 当前 `dbfound` 分为两个主要版本系列：`dbfound 3.x` 对应 `javax-servlet`，`dbfound 4.x` 对应 `jakarta-servlet`，下面示例均以 `jakarta` 版本为例进行说明。
 
-### dbfound springboot项目搭建
+### dbfound springboot 项目搭建
 
 - 环境基本要求：`JDK 17` 或更高版本，运行环境为 `Tomcat 10` 或更高版本，也可以使用其他兼容的 `Servlet` 容器；
 - `dbfound 3.x` 系列对应 `Spring Boot 2.x`，`dbfound 4.x` 系列对应 `Spring Boot 3.x`，使用时请注意版本匹配；
@@ -55,7 +55,7 @@ src/main/resources/
 - 前后端分离、纯 `api` 项目请到 [https://github.com/nfwork/dbfound-world](https://github.com/nfwork/dbfound-world) 下载；
 
 
-### dbfound 原生web项目
+### dbfound 原生 web 项目搭建
 - 环境基本要求：`JDK 11` 或更高版本，运行环境为 `Tomcat 10` 或更高版本，也可以使用其他兼容的 `Servlet` 容器；
 
 - 创建好 `Maven` 项目后，第一步是在 `pom.xml` 中引入 `dbfound` 依赖。非 `Maven` 项目需要手动将相关 `jar` 包导入到 `WEB-INF/lib` 目录；
@@ -93,12 +93,12 @@ src/main/resources/
 
  <database>
     <dataSourceConnectionProvide className="com.zaxxer.hikari.HikariDataSource" dialect="MySqlDialect">
-	<properties>
-	    <property name="driverClassName" value="com.mysql.cj.jdbc.Driver" />
-	    <property name="jdbcUrl" value="jdbc:mysql://127.0.0.1/dbfound?useUnicode=true&amp;characterEncoding=utf8" />
-	    <property name="username" value="dbfound" />
-	    <property name="password" value="dbfound" />
-	</properties>
+        <properties>
+            <property name="driverClassName" value="com.mysql.cj.jdbc.Driver" />
+            <property name="jdbcUrl" value="jdbc:mysql://127.0.0.1/dbfound?useUnicode=true&amp;characterEncoding=utf8" />
+            <property name="username" value="dbfound" />
+            <property name="password" value="dbfound" />
+        </properties>
      </dataSourceConnectionProvide>
   </database>
 
