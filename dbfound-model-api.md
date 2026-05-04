@@ -1,3 +1,5 @@
+# Model调用说明
+
 ## model http api 调用
 可以通过 `HTTP` 接口直接调用 `model` 内的 `query` 和 `execute` 对象，从而快速暴露 `HTTP API` 接口。
 - **请求地址：** `query` 请求地址为：`{modelName}.query` 或 `{modelName}.query!{queryName}`；`execute` 请求地址为：`{modelName}.execute` 或 `{modelName}.execute!{executeName}`。
@@ -5,7 +7,7 @@
 - **请求示例：** 例如 `user.xml` 文件放在 `model` 根目录的 `sys` 目录下，则 `modelName` 为 `sys/user`。当 `model` 中只有一个匿名 `query` 对象时，可使用 `http://localhost:8080/sys/user.query` 调用该接口；如果 `model` 内有多个 `query` 对象，则需要使用不同的 `name` 区分，例如 `name="list"` 时，使用 `http://localhost:8080/sys/user.query!list` 调用。`execute` 请求地址风格一致。
 
 ## model http api 访问控制
-- 通常情况下所有的`query`和`execute`都可以通过http接口访问，3.x版本3.7.0（4.x版本4.4.0）之后支持配置参数`dbfound.web.api-allow-urls`来配置白名单，配置后只有配置了的api才能通过http访问。该参数不配置的情况,所有的都可以访问。
+- 通常情况下所有的`query`和`execute`都可以通过http接口访问，3.x版本3.7.0（4.x版本4.4.0）之后支持配置参数`dbfound.web.api-allow-urls`来配置白名单，配置后只有配置了的api才能通过http访问。该参数不配置的情况，所有的都可以访问。该参数不影响java api调用。
 
 ```yaml
 dbfound:
@@ -67,6 +69,14 @@ dbfound:
 <param name="user_name" dataType="varchar" sourcePath="param.user.name" /> <!-- 路径：param.user.name ，可以找到数据-->
 <param name="current_user_code" dataType="varchar" scope="session" /> <!-- 路径：session.current_user_code，可以找到数据 -->
 ```
+
+## Java API 调用
+- Java 调用方式详情参加`java api`中`ModelExecutor`用法说明与使用案例。
+- Java 参数传递参加`java api`中`Context`用法说明与使用案例。
+
+---
+
+# 标签用法说明
 
 ## model 标签
 
