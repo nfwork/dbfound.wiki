@@ -1,8 +1,23 @@
-## model http 调用
+## model http api 调用
 可以通过 `HTTP` 接口直接调用 `model` 内的 `query` 和 `execute` 对象，从而快速暴露 `HTTP API` 接口。
 - **请求地址：** `query` 请求地址为：`{modelName}.query` 或 `{modelName}.query!{queryName}`；`execute` 请求地址为：`{modelName}.execute` 或 `{modelName}.execute!{executeName}`。
 - **请求方式：** `HTTP` 请求可以使用 `form` 表单，也可以使用 `application/json` 方式。
 - **请求示例：** 例如 `user.xml` 文件放在 `model` 根目录的 `sys` 目录下，则 `modelName` 为 `sys/user`。当 `model` 中只有一个匿名 `query` 对象时，可使用 `http://localhost:8080/sys/user.query` 调用该接口；如果 `model` 内有多个 `query` 对象，则需要使用不同的 `name` 区分，例如 `name="list"` 时，使用 `http://localhost:8080/sys/user.query!list` 调用。`execute` 请求地址风格一致。
+
+## model http api 访问控制
+- 通常情况下所有的`query`和`execute`都可以通过http接口访问，3.x版本3.7.0（4.x版本4.4.0）之后支持配置参数`dbfound.web.api-allow-urls`来配置白名单，配置后只有配置了的api才能通过http访问。该参数不配置的情况,所有的都可以访问。
+
+```yaml
+dbfound:
+  web:
+    api-allow-urls: 
+      - /sys/user.query
+      - /sys/user.execute!add
+      - /sys/role.query
+      - /sys/function.query
+      - /sys/function.export
+      - /sys/function.execute!add
+```
 
 ## model 数据交互
 
@@ -637,21 +652,5 @@ context.getLong("outParam.user_id");  //方式二，从context中获取
 ```
 更多用法请参考 https://github.com/nfwork/dbfound/wiki/dbfound-model-debug
 
-
-## model http api 访问控制
-
-- 通常情况下所有的`query`和`execute`都可以通过http接口访问，3.x版本3.7.0（4.x版本4.4.0）之后支持配置`dbfound.web.api-allow-urls`来配置白名单，配置后只有配置的api才能通过http访问。该参数不配置的情况,所有的都可以访问。
-
-```yaml
-dbfound:
-  web:
-    api-allow-urls: 
-      - /sys/user.query
-      - /sys/user.execute!add
-      - /sys/role.query
-      - /sys/function.query
-      - /sys/function.export
-      - /sys/function.execute!add
-```
 
 
