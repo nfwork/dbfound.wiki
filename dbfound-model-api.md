@@ -1,4 +1,4 @@
-# Model调用说明
+# Model调用
 
 ## model http api 调用
 可以通过 `HTTP` 接口直接调用 `model` 内的 `query` 和 `execute` 对象，从而快速暴露 `HTTP API` 接口。
@@ -76,7 +76,7 @@ dbfound:
 
 ---
 
-# 标签用法说明
+# 标签用法
 
 ## model 标签
 
