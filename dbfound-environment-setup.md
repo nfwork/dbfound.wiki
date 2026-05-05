@@ -174,4 +174,8 @@ dbfound:
     model-root-path: ${@projectRoot}/src/main/resources/model
 ```
 
+- 当`${@projectRoot}`无法正确定位文件路径时，我们也可以直接使用绝对路径，改用jvm参数的配置方式
+```properties
+-Ddbfound.system.model-root-path=/Users/john/git/dbfound-world/src/main/resources/model
+```
 
