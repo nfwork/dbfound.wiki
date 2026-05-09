@@ -115,6 +115,54 @@ public class DeleteRecordAdapter implements ExecuteAdapter {
     }
 }
 ```
-- 例子中，我们先确认当前登录用户是不是amdin，如果不行则报错处理。删除后打印了一行日志，记录删除情况。
+- 例子中，我们先确认当前登录用户是不是admin，如果不是则报错处理。删除后打印了一行日志，记录删除情况。
 
+
+#### 场景四
+
+在高频查询接口且数据很少变化，这些希望对查询添加cache功能，避免每次都去查数据库。  
+在`dbfound 3.7.1 或（4.4.1）`之后，`Adapter`扩展了`handleQuery`方法，注解解决缓存类似问题。
+
+```xml
+<query name="info" adapter="com.dbfound.world.adapter.UserInfoCacheAdapter">
+	<sql>
+		SELECT
+			u.user_id,
+			u.user_name,
+			u.user_code
+		FROM user u
+		where user_id = ${@user_id}
+	</sql>
+	<verifier express="isNull(${@user_id})" message="user_id 不能为空" />
+</query>
+```
+
+```java
+
+@Component
+public class UserInfoCacheAdapter implements MapQueryAdapter {
+
+    private final Cache<String, QueryResponseObject<Map<String, Object>>> userInfoCache = Caffeine.newBuilder()
+            .expireAfterWrite(1, TimeUnit.MINUTES)
+            .initialCapacity(50)
+            .maximumSize(500)
+            .build();
+    @Override
+    public QueryResponseObject<Map<String, Object>> handleQuery(Context context, Map<String, Param> params) {
+        String userId = context.getString("param.user_id");
+        QueryResponseObject<Map<String, Object>> info = userInfoCache.getIfPresent(userId);
+        if(info!=null){
+            LogUtil.info("get user info from cache, user_id: " + userId);
+        }
+        return info; // 如果info不为空，将直接返回info，query停止执行
+    }
+
+    @Override
+    public void afterQuery(Context context, Map<String, Param> params, QueryResponseObject<Map<String, Object>> responseObject) {
+        String userId = context.getString("param.user_id");
+        userInfoCache.put(userId, responseObject);
+    }
+}
+
+```
 
