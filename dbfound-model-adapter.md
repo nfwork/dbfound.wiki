@@ -120,7 +120,7 @@ public class DeleteRecordAdapter implements ExecuteAdapter {
 
 #### 场景四
 
-在高频查询接口且数据很少变化，这些希望对查询添加cache功能，避免每次都去查数据库。  
+在高频查询接口且数据很少变化，希望对查询添加cache缓存功能，避免每次都去查数据库。  
 在`dbfound 3.7.1 或（4.4.1）`之后，`Adapter`扩展了`handleQuery`方法，注解解决缓存类似问题。
 
 ```xml
@@ -165,4 +165,6 @@ public class UserInfoCacheAdapter implements MapQueryAdapter {
 }
 
 ```
+
+- 注意：`handleQuery`方法，如果返回结果info不为空，将直接返回info，query停止继续向下执行
 
