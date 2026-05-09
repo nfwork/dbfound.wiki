@@ -2,7 +2,7 @@
 
 主要用于对model功能适配增强，分为QueryAdapter和ExecuteAdapter两类
 
-#### 场景一
+#### 场景一：参数预处理
 在调用query之前，我们需要对个别参数进行特定的处理，解决参数格式转化问题
 
 ```xml
@@ -44,7 +44,7 @@ public class CollectionParamAdapter implements ObjectQueryAdapter {
 
 
 
-#### 场景二
+#### 场景二：格式化输出
 
 在调用query之后，我们需要对返回的数据进行定制化处理，以实现格式化输出。
 
@@ -81,7 +81,7 @@ public class UserAdapter implements QueryAdapter<User> {
 - 例子中tags保存在数据库中是一个逗号分割的字符串，返回前端接口时，我们需要转换为tagArray数组。
 - 注意这里我们在适配器里面指定了泛型为User，所以查询回来的结果会是User对象。
 
-#### 场景三
+#### 场景三：权限校验与行为日志
 
 在调用删除之前，我们需要确认用户权限，并记录行为日志
 
@@ -118,7 +118,7 @@ public class DeleteRecordAdapter implements ExecuteAdapter {
 - 例子中，我们先确认当前登录用户是不是admin，如果不是则报错处理。删除后打印了一行日志，记录删除情况。
 
 
-#### 场景四
+#### 场景四：缓存处理
 
 在高频查询接口且数据很少变化，希望对查询添加cache缓存功能，避免每次都去查数据库。  
 在`dbfound 3.7.1 或（4.4.1）`之后，`Adapter`扩展了`handleQuery`方法，注解解决缓存类似问题。
