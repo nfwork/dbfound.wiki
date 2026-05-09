@@ -194,6 +194,7 @@ Map<String, Map<String, Object>> userMap = response.getMap("user_id");
 
 | 修饰符和类型 | 方法 | 描述 |
 | --- | --- | --- |
+| default QueryResponseObject | handleQuery(Context context,<br>Map&lt;String, Param&gt; params) | `beforeQuery` 执行前调用，当return不为null时，直接返回结果，停止向下运行 |
 | default void | beforeQuery(Context context,<br>Map&lt;String, Param&gt; params) | `query SQL` 执行前调用，可用于补充或修改查询参数 |
 | default void | beforeCount(Context context,<br>Map&lt;String, Param&gt; params,<br>Count count) | `count SQL` 执行前调用，可用于调整 `count SQL` |
 | default void | afterQuery(Context context,<br>Map&lt;String, Param&gt; params,<br>QueryResponseObject&lt;T&gt; responseObject) | `query SQL` 执行后调用，可用于加工查询结果 |
@@ -201,6 +202,7 @@ Map<String, Map<String, Object>> userMap = response.getMap("user_id");
 **使用场景介绍**
 - 实现 `QueryAdapter` 时需要填写泛型。如果不需要指定泛型，可改为实现 `MapQueryAdapter`，默认使用 `Map`。
 - `beforeCount` 可以修改 `Count SQL`，适合复杂 `SQL` 的分页统计优化。
+- `handleQuery` 可以用于缓存处理，如果命中缓存则直接返回，`3.7.1(或4.4.1)`后开始支持
 
 ```java
 public class CountAdapter implements MapQueryAdapter {
