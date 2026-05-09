@@ -147,9 +147,13 @@ public class UserInfoCacheAdapter implements MapQueryAdapter {
             .initialCapacity(50)
             .maximumSize(500)
             .build();
+
     @Override
     public QueryResponseObject<Map<String, Object>> handleQuery(Context context, Map<String, Param> params) {
         String userId = context.getString("param.user_id");
+        if (DataUtil.isNull(userId)){
+            return null;
+        }
         QueryResponseObject<Map<String, Object>> info = userInfoCache.getIfPresent(userId);
         if(info!=null){
             LogUtil.info("get user info from cache, user_id: " + userId);
