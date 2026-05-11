@@ -9,8 +9,8 @@
 | private int | pageLimit | 查询的分页大小 |
 | private long | pageStart | 查询的分页游标 |
 | private String | currentPath | 当前数据路径 |
-| private String | currentModel | 当前执行的mode名称l |
-| private String | currentModelAction | 当前执行的model中的query或execute名称 |
+| private String | currentModel | 当前执行的mode名称 |
+| private String | currentModelAction | 当前执行的query或execute名称 |
 
 **方法**
 | 修饰符和类型 | 方法 | 描述 |
