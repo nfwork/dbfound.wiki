@@ -8,13 +8,9 @@
 | public final HttpServletResponse | response | 当前响应对象 |
 | private int | pageLimit | 查询的分页大小 |
 | private long | pageStart | 查询的分页游标 |
-| private final Map<String, Object> | rootDatas | 所有参数空间的根数据 |
-| private Map<String, Object> | paramDatas | `request parameter` 参数 |
-| private Map<String, Object> | requestDatas | `request attribute` 参数 |
-| private Map<String, Object> | sessionDatas | `session` 参数 |
-| private Map<String, Object> | cookieDatas | `cookie` 参数 |
-| private Map<String, Object> | headerDatas | `header` 参数 |
-| private Map<String, Object> | outParamDatas | 自定义 `outParam` 返回参数，通常由 `model` 的 `query`/`execute` 返回设置 |
+| private String | currentPath | 当前数据路径 |
+| private String | currentModel | 当前执行的mode名称l |
+| private String | currentModelAction | 当前执行的model中的query或execute名称 |
 
 **方法**
 | 修饰符和类型 | 方法 | 描述 |
