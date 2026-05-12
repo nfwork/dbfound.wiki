@@ -98,7 +98,7 @@
 - [dbfound excel export](https://github.com/nfwork/dbfound/wiki/dbfound-excel-export)  
 主要介绍`dbfound`数据导出，支持（xlsx、xls、csv）
 - [dbfound model adapter](https://github.com/nfwork/dbfound/wiki/dbfound-model-adapter)  
-主要介绍`adapter`使用，适合以下场景(查询前参数预处理、查询后结果增强、execute 前后做权限校验、日志记录或补充逻辑）
+主要介绍`adapter`使用，适合以下场景(查询前参数预处理、查询后结果增强、query查询缓存、execute 前后做权限校验、日志记录或补充逻辑）
 
 
 ### 4. MVC / JSP 场景
