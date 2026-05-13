@@ -121,7 +121,7 @@ public class DeleteRecordAdapter implements ExecuteAdapter {
 #### 场景四：缓存处理
 
 在高频查询接口且数据很少变化，希望对查询添加cache缓存功能，避免每次都去查数据库。  
-在`dbfound 3.7.1 或（4.4.1）`之后，`Adapter`扩展了`handleQuery`方法，注解解决缓存类似问题。
+在`dbfound 3.7.1 或（4.4.1）`之后，`Adapter`扩展了`handleQuery`方法，主要用于解决缓存类似问题。
 
 ```xml
 <query name="info" adapter="com.dbfound.world.adapter.UserInfoCacheAdapter">
