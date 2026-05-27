@@ -64,7 +64,7 @@ src/main/resources/
   <dependency>
      <groupId>com.github.nfwork</groupId>
      <artifactId>dbfound</artifactId>
-     <version>4.4.2</version>
+     <version>4.4.3</version>
   </dependency>
 ```
 
