@@ -14,7 +14,7 @@
 ```java
 
 @ActionMapping("sys/role")
-public class RoleControl implements ActionController {
+public class RoleController implements ActionController {
 
 	public ResponseObject query(Context context) throws Exception {
 		return ModelEngine.query(context, "sys/role", null);
