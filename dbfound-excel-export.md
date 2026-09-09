@@ -1,6 +1,6 @@
 ## Excel 数据导出
 
-`dbfound` 的所有 `query` 都可以通过 HTTP API 直接导出为文件。导出接口复用 `model` 中已有的 `query` 定义，查询条件、`filter`、`param`、`adapter` 等逻辑与普通 `.query` 请求一致；区别是请求地址使用 `.export`，响应结果不再是 JSON，而是浏览器可下载的文件。
+`dbfound` 所有 `query` 都可以通过 HTTP API 直接导出为文件。导出接口复用 `model` 中已有的 `query` 定义，查询条件、`filter`、`param`、`adapter` 等逻辑与普通 `.query` 请求一致；区别是请求地址使用 `.export`，响应结果不再是 JSON，而是浏览器可下载的文件。
 
 相关示例可以参考 [dbfound example](https://github.com/nfwork/dbfound/wiki/dbfound-example) 中的 Excel 导出示例；如果需要在 Java 代码中手动导出，可以参考 [dbfound java api](https://github.com/nfwork/dbfound/wiki/dbfound-java-api) 中的 `ExcelWriter`。
 
